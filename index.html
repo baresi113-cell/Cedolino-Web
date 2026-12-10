@@ -271,7 +271,7 @@ async function pinKeys(pin){
   if(sec.wk){if(!dk)await dkSet(await aesDec(await kekFrom(pin,sec.ks),ub64(sec.wk)));return}
   await dkSet(rnd(32));sec.ks=hex(rnd(16));sec.wk=b64u(await aesEnc(await kekFrom(pin,sec.ks),dkRaw));await bioStore();saveSec();await svQ;await encAll();await pdfRecode(null,dk)}
 loadPlain();
-const save=()=>{const id=pid;
+const save=()=>{const id=pid;clearTimeout(save.h);save.h=setTimeout(()=>{try{portalHave()}catch(e){}},400);
   if(dk){const txt=JSON.stringify(slips);svQ=svQ.then(()=>encS(txt)).then(c=>{try{localStorage.setItem(SKi(id,1),c);localStorage.removeItem(SKi(id,0))}catch(e){}}).catch(()=>{});return}
   try{if(localStorage.getItem(SKi(id,1))!=null)return;localStorage.setItem(SKi(id,0),JSON.stringify(slips))}catch(e){}};
 
@@ -1241,7 +1241,8 @@ async function shFlush(){
 const PS=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PortalSync||null};
 let pc=null,pf=null,pPoll=null;
 const DAYS=v=>Array.from({length:31},(_,i)=>`<option value="${i+1}" ${v==i+1?"selected":""}>${i+1}</option>`).join("");
-async function portalImport(){const P=PS();if(!P)return;try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
+function portalHave(){const P=PS();if(!P||!P.setHave)return;const months=[...new Set(slips.filter(s=>s.y&&s.m).map(s=>s.tipo?s.y+"-"+s.tipo:s.y+"-"+String(s.m).padStart(2,"0")))];try{P.setHave({months})}catch(e){}}
+async function portalImport(){const P=PS();if(!P)return;portalHave();try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
 async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc&&!pf)pf={url:pc.url||"",user:pc.user||"",pw:"",enabled:pc.enabled,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false}}
 async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
 const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
@@ -1307,10 +1308,11 @@ async function portalNow(show){
   const P=PS();if(!P)return;
   const dirty=pf&&((pf.url||"").trim()!=pc.url||(pf.user||"").trim()!=pc.user||pf.pw||pf.enabled!=pc.enabled||pf.hours!=pc.hours||pf.dayFrom!=pc.dayFrom||pf.dayTo!=pc.dayTo||pf.stopFound!=pc.stopFound);
   if((dirty||!pc.hasPassword)&&!(await portalSave(true)))return;
+  portalHave();
   try{await P.syncNow({show:!!show})}catch(e){toast("Non riesco ad avviare il controllo");return}
   pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast(show?"Il portale si apre sopra l'app: guarda cosa succede":"Controllo del portale avviato");const t0=Date.now();
   const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal"||sx=="plog")portalRefresh();
-    if(pc&&pc.running&&Date.now()-t0<210000){pPoll=setTimeout(step,2000);return}
+    if(pc&&pc.running&&Date.now()-t0<330000){pPoll=setTimeout(step,2000);return}
     pPoll=null;if(sx=="plog")plogLoad();await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
   pPoll=setTimeout(step,1500)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
