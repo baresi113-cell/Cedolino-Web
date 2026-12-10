@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cedolino">
+<meta name="apple-mobile-web-app-title" content="Paga+">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Cedolino</title>
+<title>Paga+</title>
 <meta name="claude:search" content="App per leggere le buste paga italiane in PDF: mostra netto, lordo, trattenute, ferie, permessi e TFR con grafici e confronti tra mesi e anni. Si caricano i PDF e l'app li legge da sola. Stile pulito tipo iOS, con tema chiaro e scuro. Detta anche lettore cedolini o analisi stipendio.">
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--tx:#000;--mu:#8a8a8e;--ac:#007aff;--ac2:#5e5ce6;--tint:rgba(0,122,255,.12);--ln:rgba(60,60,67,.16);--fill:rgba(118,118,128,.12);--nav:rgba(249,249,249,.88);--sh:none;--up:#34c759;--dn:#ff3b30;--or:#ff9500;--tl:#30b0c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -224,6 +224,24 @@ button.gs{border:0;background:none;font:inherit}
 .tul i{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
 .tdots{display:flex;gap:7px;margin:10px 0 18px;position:relative}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--fill);transition:width .3s var(--sp),background .3s}.tdots i.on{width:22px;border-radius:5px;background:var(--ac)}
 .tut .btn{max-width:380px;position:relative}
+
+/* ---------- Paga+: nero e lime ---------- */
+:root{--ac:#4d7a00;--ac2:#6f9e00;--tint:rgba(77,122,0,.12);--onac:#fff;--lime:#C6F432}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(198,244,50,.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(198,244,50,.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}
+.btn,.mc.on,.chip.on,.yr .chip.on,.mi i{color:var(--onac)}
+.mi i svg{stroke:currentColor}
+.di.on .ck::after{border-color:var(--onac)}
+.hero{background:linear-gradient(145deg,var(--hg1,#26330c) 0%,var(--hg2,#141414) 58%,var(--hg3,#0b0b0b) 100%)}
+.hero::before{background:radial-gradient(closest-side at 30% 30%,rgba(198,244,50,.26),transparent 62%),radial-gradient(closest-side at 74% 70%,rgba(198,244,50,.12),transparent 60%),radial-gradient(closest-side at 64% 22%,rgba(255,255,255,.08),transparent 58%)}
+.tic,.lav{background:var(--hg1,#141414);border:1.5px solid var(--hgb,rgba(198,244,50,.55));box-shadow:0 24px 44px -24px var(--ac)}
+.tic svg,.lav svg{stroke:var(--hgs,#C6F432)}
+.tic.lg{background:none;border:0;box-shadow:0 24px 44px -20px rgba(198,244,50,.45);border-radius:36px;overflow:hidden}.tic.lg .plogo{width:124px;height:124px}
+.pbrand{display:flex;align-items:center;gap:10px;margin:0 4px}.pbrand .plogo{width:34px;height:34px;flex:none}
+.pchip i{background:var(--ac);color:var(--onac)}
+.hero{box-shadow:0 16px 34px -20px rgba(198,244,50,.35)}
+.sw.on{background:var(--ac)}
+.lav{box-shadow:0 14px 30px -16px rgba(198,244,50,.45)}
 </style>
 </head>
 <body>
@@ -244,7 +262,8 @@ function hap(p){try{if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
 function togPriv(){priv=!priv;try{localStorage.setItem("priv",priv?"1":"0")}catch(e){}hap();draw()}
 let ak="",ck=false;const rc=k=>ak==k?" re":"";
 let slips=[],tab="ov",yr=null,sel=null,msg="";
-let cfg={hd:8,mens:13,theme:"auto",acc:0,bkRem:true};try{Object.assign(cfg,JSON.parse(localStorage.getItem("cfg")||"{}"))}catch(e){}
+let cfg={hd:8,mens:13,theme:"dark",acc:0,bkRem:true};try{Object.assign(cfg,JSON.parse(localStorage.getItem("cfg")||"{}"))}catch(e){}
+if(!cfg.pp){cfg.pp=1;cfg.theme="dark";cfg.acc=0;try{localStorage.setItem("cfg",JSON.stringify(cfg))}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem("cfg",JSON.stringify(cfg))}catch(e){}};
 let profs=[{id:"p0",name:"Principale"}],pid="p0";
 try{const p=JSON.parse(localStorage.getItem("profs")||"null");if(Array.isArray(p)&&p.length&&p.every(x=>x&&x.id&&x.name)){profs=p;if(!profs.some(x=>x.id=="p0"))profs.unshift({id:"p0",name:"Principale"})}const c=localStorage.getItem("pid");if(c&&profs.some(x=>x.id==c))pid=c}catch(e){}
@@ -706,7 +725,7 @@ function load(){
   <div class="ps"><h1>Carica</h1><label class="drop">Tocca per scegliere uno o più PDF<br><span class="mu">I dati restano solo su questo telefono</span>
   <input type="file" accept="application/pdf" multiple hidden onchange="upload(this.files)"></label>
   <div class="mu" style="margin-top:14px">${msg}</div>
-  <div class="mu" style="margin-top:14px">Funziona con PDF digitali, non con scansioni o foto. Se un campo non viene riconosciuto puoi correggerlo a mano nel Dettaglio. Con "Auto-riconoscimento" l'app prova i formati e sceglie il migliore.${NSHARE()?"<br><br>Puoi anche aprire la busta da un'altra app (il portale aziendale, l'email, i file) e toccare <b>Condividi → Cedolino</b>: viene letta e salvata subito.":""}</div></div>`}
+  <div class="mu" style="margin-top:14px">Funziona con PDF digitali, non con scansioni o foto. Se un campo non viene riconosciuto puoi correggerlo a mano nel Dettaglio. Con "Auto-riconoscimento" l'app prova i formati e sceglie il migliore.${NSHARE()?"<br><br>Puoi anche aprire la busta da un'altra app (il portale aziendale, l'email, i file) e toccare <b>Condividi → Paga+</b>: viene letta e salvata subito.":""}</div></div>`}
 const IC={ov:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/>',home:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',year:'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 const NAV=[["ov","Home"],["home","Dettaglio"],["year","Annuale"]],TT={ov:"Panoramica",home:"Dettaglio",year:"Annuale",up:"Carica"};let lt=null;
 let mo=false,dm=false,em=false,bm=false,ss=false,dsel=new Set(),dc=false,tmT=null;
@@ -716,7 +735,7 @@ function drawO(){
   const el=document.getElementById("o");if(!el)return;let h="",st=0;
   try{const q=el.querySelector(".sl");if(q&&lastSx==sx)st=q.scrollTop}catch(e){}
   if(mo){const n=slips.length,ys=new Set(slips.map(x=>x.y)).size,p=curProf();
-    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div style="font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0 4px">Cedolino</div>
+    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div class="pbrand"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="#C6F432" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="#0E0E0E" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:26px;font-weight:700;letter-spacing:-.03em">Paga+</div></div>
     <button class="pchip" onclick="sxOpen('prof')" aria-label="Cambia profilo"><i>${esc(p.name.slice(0,1).toUpperCase())}</i>${esc(p.name)}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--mu)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mu" style="margin:-4px 4px 12px">${n?`${n} ${n==1?"busta":"buste"} · ${ys} ${ys>1?"anni":"anno"}`:"Nessuna busta salvata"}</div>`
     +MI("fq='';fo=null;sxOpen('find')","Cerca voce","Trova una voce in tutte le buste",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')
@@ -773,7 +792,7 @@ async function doBackup(){
   if(!slips.length){toast("Nessuna busta da salvare");return}
   const d=new Date(),p=n=>String(n).padStart(2,"0"),pr=curProf(),name=`cedolino-backup-${pr.id=="p0"?"":pr.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"}${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
   const txt=JSON.stringify({app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))},null,1);
-  try{if(await shareFile(name,txt,"application/json","Backup Cedolino")){try{localStorage.setItem("lastBk",d.toISOString())}catch(e){}toast("Backup pronto");draw()}}catch(e){toast("Backup non riuscito")}
+  try{if(await shareFile(name,txt,"application/json","Backup Paga+")){try{localStorage.setItem("lastBk",d.toISOString())}catch(e){}toast("Backup pronto");draw()}}catch(e){toast("Backup non riuscito")}
 }
 async function doImport(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
@@ -815,14 +834,14 @@ async function bioAvail(){
   return null}
 async function bioEnroll(){
   const t=await bioAvail();if(!t)throw new Error("na");
-  if(t=="n"){const n=nbio();await n.verifyIdentity({reason:"Attiva l'accesso biometrico",title:"Cedolino",subtitle:"Conferma con impronta o volto",negativeButtonText:"Annulla"});let kc=false;
+  if(t=="n"){const n=nbio();await n.verifyIdentity({reason:"Attiva l'accesso biometrico",title:"Paga+",subtitle:"Conferma con impronta o volto",negativeButtonText:"Annulla"});let kc=false;
     if(dkRaw){try{if(n.setCredentials){await n.setCredentials({username:"cedolino",password:b64u(dkRaw),server:BSRV});kc=true}}catch(e){}if(!kc)throw new Error("na")}
     return{t,kc}}
-  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Cedolino"},user:{id:rnd(16),name:"cedolino",displayName:"Cedolino"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});
+  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Paga+"},user:{id:rnd(16),name:"cedolino",displayName:"Paga+"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});
   return{t,id:b64(c.rawId),k:dkRaw?b64u(dkRaw):null}}
 async function bioCheck(){
   if(!sec||!sec.bio)return false;
-  if(sec.bio.t=="n"){const n=nbio();if(!n)return false;await n.verifyIdentity({reason:"Sblocca Cedolino",title:"Cedolino",subtitle:"Accedi con impronta o volto",negativeButtonText:"Usa il PIN"});
+  if(sec.bio.t=="n"){const n=nbio();if(!n)return false;await n.verifyIdentity({reason:"Sblocca Paga+",title:"Paga+",subtitle:"Accedi con impronta o volto",negativeButtonText:"Usa il PIN"});
     if(sec.wk&&!dk){if(!sec.bio.kc||!n.getCredentials)return false;const c=await n.getCredentials({server:BSRV});if(!c||!c.password)return false;await dkSet(ub64(c.password))}return true}
   await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:ub64(sec.bio.id)}],userVerification:"required",timeout:60000}});
   if(sec.wk&&!dk){if(!sec.bio.k)return false;await dkSet(ub64(sec.bio.k))}return true}
@@ -959,13 +978,13 @@ async function pdfOpen(id){
 function pdfSheet(){return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>PDF originale</b><button onclick="pdfShare()">Condividi</button></div><div class="sl" id="pdfv"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Apertura…</div></div></div>`}
 async function pdfShare(){if(!pv||!pv.bytes){toast("PDF non disponibile");return}try{await shareFile(/\.pdf$/i.test(pv.name)?pv.name:pv.name+".pdf",pv.bytes,"application/pdf","Busta paga")}catch(e){toast("Condivisione non riuscita")}}
 /* ---------- impostazioni e tema ---------- */
-const ACCS=[["Blu",null],["Viola","#7d5cf0","#a24be8","#c04bd0"],["Verde","#18a070","#0f9aa0","#0b7fb0"],["Arancione","#f0802a","#f0503c","#e0407a"],["Rosa","#e8508f","#b04be8","#7d5cf0"]];
+const ACCS=[["Lime",null],["Viola","#7d5cf0","#a24be8","#c04bd0"],["Verde","#18a070","#0f9aa0","#0b7fb0"],["Arancione","#f0802a","#f0503c","#e0407a"],["Rosa","#e8508f","#b04be8","#7d5cf0"]];
 function applyTheme(){
   try{const r=document.documentElement,a=ACCS[cfg.acc]||ACCS[0];
     if(cfg.theme=="light"||cfg.theme=="dark")r.setAttribute("data-theme",cfg.theme);else if(r.getAttribute("data-theme")&&window.self===window.top)r.removeAttribute("data-theme");
     const set=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
-    if(a[1]){const h=a[1],n=parseInt(h.slice(1),16);set("--ac",h);set("--ac2",a[2]);set("--tint",`rgba(${n>>16},${n>>8&255},${n&255},.15)`);set("--hg1",a[1]);set("--hg2",a[2]);set("--hg3",a[3])}
-    else["--ac","--ac2","--tint","--hg1","--hg2","--hg3"].forEach(k=>set(k,null));
+    if(a[1]){const h=a[1],n=parseInt(h.slice(1),16);set("--ac",h);set("--ac2",a[2]);set("--tint",`rgba(${n>>16},${n>>8&255},${n&255},.15)`);set("--hg1",a[1]);set("--hg2",a[2]);set("--hg3",a[3]);set("--onac","#fff");set("--hgs","#fff");set("--hgb","transparent")}
+    else["--ac","--ac2","--tint","--hg1","--hg2","--hg3","--onac","--hgs","--hgb"].forEach(k=>set(k,null));
   }catch(e){}}
 function setCfg(k,v){cfg[k]=v;saveCfg();if(k=="theme"||k=="acc")applyTheme();hap();lt=null;draw()}
 function cfgSheet(){
@@ -976,7 +995,7 @@ function cfgSheet(){
   <div class="opc"><b>Mensilità all'anno</b><small>Con 14 l'app gestisce anche la quattordicesima</small>${seg("mens",[[13,"13"],[14,"14"]])}</div></div></div>
   <div class="ps"><h1>Aspetto</h1><div class="card" style="padding:4px 18px">
   <div class="opc"><b>Tema</b><small>Automatico segue le impostazioni del telefono</small>${seg("theme",[["auto","Automatico"],["light","Chiaro"],["dark","Scuro"]])}</div>
-  <div class="opc"><b>Colore</b><small>${ACCS[cfg.acc]?ACCS[cfg.acc][0]:"Blu"}</small><div class="sws">${ACCS.map((a,i)=>`<button class="${cfg.acc==i?"on":""}" style="background:linear-gradient(145deg,${a[1]||"#0a84ff"},${a[2]||"#5e5ce6"})" onclick="setCfg('acc',${i})" aria-label="${a[0]}"></button>`).join("")}</div></div></div></div>
+  <div class="opc"><b>Colore</b><small>${ACCS[cfg.acc]?ACCS[cfg.acc][0]:"Lime"}</small><div class="sws">${ACCS.map((a,i)=>`<button class="${cfg.acc==i?"on":""}" style="background:${a[1]?`linear-gradient(145deg,${a[1]},${a[2]})`:"#C6F432"}" onclick="setCfg('acc',${i})" aria-label="${a[0]}"></button>`).join("")}</div></div></div></div>
   <div class="ps"><h1>Altro</h1><div class="card" style="padding:4px 18px">
   <div class="op" onclick="setCfg('bkRem',!cfg.bkRem)"><span><b>Promemoria backup</b><small>Ti avvisa in Home se non fai un backup da 30 giorni</small></span><span class="sw ${cfg.bkRem?"on":""}"></span></div>
   <div class="op" onclick="closeUI();tutOpen()"><span><b>Rivedi il tutorial</b><small>Il giro delle funzioni dell'app</small></span>${CHEV}</div></div></div>
@@ -1162,7 +1181,7 @@ function expPdfBytes(){
   const tx=(f,sz,x,t)=>{c+=`BT /${f} ${sz} Tf ${x} ${y} Td ${T(t)} Tj ET\n`},ln=()=>{c+=`0.75 G 0.5 w 40 ${y-4} m 555 ${y-4} l S\n`};
   const row=(a,b)=>{tx(b?"F3":"F2",9,40,a[0].slice(0,24).padEnd(24)+a.slice(1).map((v,i)=>String(v).padStart(i<3?13:10)).join(""))};
   const head=()=>{row(["Periodo","Lordo","Trattenute","Netto","Ferie h","Perm. h","TFR"],1);ln();y-=17};
-  const np=first=>{if(c)pages.push(c);c="";y=800;if(first){tx("F1",18,40,"Cedolino - Riepilogo buste paga");y-=20;tx("F4",10.5,40,(ey=="all"?"Tutti gli anni":"Anno "+ey)+(curProf().id!="p0"?" - "+curProf().name:"")+" - creato il "+new Date().toLocaleDateString("it-IT"));y-=30}head()};
+  const np=first=>{if(c)pages.push(c);c="";y=800;if(first){tx("F1",18,40,"Paga+ - Riepilogo buste paga");y-=20;tx("F4",10.5,40,(ey=="all"?"Tutti gli anni":"Anno "+ey)+(curProf().id!="p0"?" - "+curProf().name:"")+" - creato il "+new Date().toLocaleDateString("it-IT"));y-=30}head()};
   const sm=(A,k)=>A.reduce((t,s)=>t+(s[k]||0),0);np(true);
   const ys=[...new Set(S.map(s=>s.y))];
   ys.forEach(Y=>{const A=S.filter(s=>s.y==Y);
@@ -1170,7 +1189,7 @@ function expPdfBytes(){
     if(y<60)np(false);y-=2;row(["Totale "+Y,MF(sm(A,"lordo")),MF(sm(A,"lordo")-sm(A,"netto")),MF(sm(A,"netto")),"","",""],1);ln();y-=24});
   if(ys.length>1){if(y<60)np(false);row(["Totale generale",MF(sm(S,"lordo")),MF(sm(S,"lordo")-sm(S,"netto")),MF(sm(S,"netto")),"","",""],1);y-=24}
   if(y<80)np(false);const M=S.filter(s=>!s.tipo&&s.netto!=null);y-=6;tx("F4",10,40,`Buste: ${S.length}   Netto medio mensile: ${M.length?MF(sm(M,"netto")/M.length):"-"} €   Lordo medio mensile: ${M.length?MF(sm(M,"lordo")/M.length):"-"} €`);
-  y-=18;tx("F4",8.5,40,"Dati letti dalle buste paga caricate nell'app Cedolino. Non sostituisce i documenti ufficiali.");
+  y-=18;tx("F4",8.5,40,"Dati letti dalle buste paga caricate nell'app Paga+. Non sostituisce i documenti ufficiali.");
   pages.push(c);return pdfDoc(pages)}
 async function expPdf(){if(!expRows().length){toast("Nessuna busta da esportare");return}try{if(await shareFile(expName("pdf"),expPdfBytes(),"application/pdf","Riepilogo buste paga"))toast("Riepilogo pronto")}catch(e){toast("Esportazione non riuscita")}}
 function expSheet(){
@@ -1190,7 +1209,7 @@ function bkBanner(){
   return`<div class="bn"><span>${d==null?"Non hai ancora fatto un backup delle tue buste.":`Non fai un backup da ${d} giorni.`}</span><button onclick="bkOpen()">Backup</button><button class="x" onclick="bkSnz=true;draw()" aria-label="Più tardi">Più tardi</button></div>`}
 /* ---------- tutorial della prima apertura ---------- */
 const TUT=[
-["Benvenuto in Cedolino","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
+["Benvenuto in Paga+","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
 ["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android le scarica anche da solo dal portale aziendale, o le ricevi con Condividi","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
 ["Home: tutto a colpo d'occhio","Grafici, ferie e permessi residui, TFR e previsioni di fine anno.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Scorri il dito sui grafici per leggere i valori","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
 ["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["Ti avvisa se manca una voce o compare una trattenuta nuova","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
@@ -1201,7 +1220,7 @@ function drawT(){const el=document.getElementById("tu");if(!el)return;
   if(tu==null){el.innerHTML="";return}
   const s=TUT[tu],lastS=tu==TUT.length-1;
   el.innerHTML=`<div class="tut"><button class="sk" onclick="tutEnd()">${lastS?"":"Salta"}</button>
-  <div class="tsl ${tud}"><div class="tic"><svg viewBox="0 0 24 24">${s[2]}</svg></div><h2>${s[0]}</h2><p>${s[1]}</p>${s[3].length?`<div class="tul">${s[3].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div>`:""}</div>
+  <div class="tsl ${tud}">${tu==0?`<div class="tic lg"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="#C6F432" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="#0E0E0E" stroke-width="2.4" stroke-linecap="round"/></svg></div>`:`<div class="tic"><svg viewBox="0 0 24 24">${s[2]}</svg></div>`}<h2>${s[0]}</h2><p>${s[1]}</p>${s[3].length?`<div class="tul">${s[3].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div>`:""}</div>
   <div class="tdots">${TUT.map((_,i)=>`<i class="${i==tu?"on":""}"></i>`).join("")}</div>
   <button class="btn" onclick="tutGo(1)">${lastS?(slips.length?"Inizia":"Carica la prima busta"):"Avanti"}</button></div>`}
 function tutOpen(){tu=0;tud="r";drawT()}
@@ -1227,7 +1246,7 @@ async function shRead(f){
   return ub64(d).buffer}
 function shReceive(ev){
   const fs=(ev&&ev.files||[]).filter(f=>/pdf/i.test(f.mimeType||"")||/\.pdf$/i.test(f.name||""));
-  if(!fs.length){if(ev&&ev.files&&ev.files.length)toast("Cedolino legge solo buste paga in PDF");return}
+  if(!fs.length){if(ev&&ev.files&&ev.files.length)toast("Paga+ legge solo buste paga in PDF");return}
   shQ.push(...fs);shFlush()}
 async function shFlush(){
   if(shBusy||!shQ.length||lk||(sec&&hasE()&&!dk))return;
@@ -1259,7 +1278,7 @@ function portalSheet(){
   if(!pc||!pf)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
   const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><input class="fi" style="margin:8px 0 0" type="${type}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value"></div>`;
   return`<div class="sheet">${head}<div class="sl">
-  <div class="mu" style="margin:0 6px 12px">Cedolino entra da solo nel portale Zucchetti Infinity della tua azienda, scarica le buste paga nuove e ti avvisa con una notifica.</div>
+  <div class="mu" style="margin:0 6px 12px">Paga+ entra da solo nel portale Zucchetti Infinity della tua azienda, scarica le buste paga nuove e ti avvisa con una notifica.</div>
   <div class="ps"><h1>Accesso</h1><div class="card" style="padding:4px 18px">${F("Indirizzo del portale","url","url","https://www.myinfinityportal.it/…/jsp/home.jsp")}${F("Nome utente","user","text","Il tuo utente del portale")}${F("Password","pw","password",pc.hasPassword?"Salvata · lascia vuoto per non cambiarla":"La password del portale")}</div></div>
   <div class="ps"><h1>Controllo automatico</h1><div class="card" style="padding:4px 18px">
   <div class="op" onclick="pf.enabled=!pf.enabled;drawO()"><span><b>Scarica le buste in automatico</b><small>Anche ad app chiusa, quando c'è connessione</small></span><span class="sw ${pf.enabled?"on":""}"></span></div>
@@ -1274,7 +1293,7 @@ function portalSheet(){
   <div class="card" style="padding:4px 18px;margin-top:10px"><div class="op" onclick="plogOpen()"><span><b>Diario del controllo</b><small>Ogni passaggio con l'ora e le schermate del portale</small></span>${CHEV}</div></div></div>
   <div class="ps"><h1>Perché funzioni bene</h1><div class="card" style="padding:4px 18px">
   ${pc.notifications?"":`<div class="op" onclick="portalNotif()"><span><b>Attiva le notifiche</b><small>Per sapere quando arriva una busta nuova</small></span>${CHEV}</div>`}
-  <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Cedolino → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
+  <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Paga+ → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
   <div class="mu" style="margin:14px 8px">La password resta solo su questo telefono, cifrata nell'archivio sicuro di Android, e non entra nei backup. Al primo errore di accesso il controllo si ferma, per non bloccarti l'account. Le buste scaricate così non risultano come "lette" sul portale: se l'azienda chiede la presa visione, aprile anche dal portale.</div>
   ${pc.hasPassword?`<button class="link" style="margin:0 8px 30px" onclick="portalForget()">Rimuovi i dati di accesso</button>`:""}
   </div></div>`}
@@ -1323,7 +1342,7 @@ setTimeout(portalImport,1500);
 let ex=false,guard=false;
 const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null};
 function drawX(){const el=document.getElementById("ex");if(!el)return;
-  el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Cedolino?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
+  el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Paga+?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
 function goBack(){
   if(ex){ex=false;drawX();return}
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
