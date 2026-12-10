@@ -703,7 +703,7 @@ function load(){
   <div class="ps"><h1>Carica</h1><label class="drop">Tocca per scegliere uno o più PDF<br><span class="mu">I dati restano solo su questo telefono</span>
   <input type="file" accept="application/pdf" multiple hidden onchange="upload(this.files)"></label>
   <div class="mu" style="margin-top:14px">${msg}</div>
-  <div class="mu" style="margin-top:14px">Funziona con PDF digitali, non con scansioni o foto. Se un campo non viene riconosciuto puoi correggerlo a mano nel Dettaglio. Con "Auto-riconoscimento" l'app prova i formati e sceglie il migliore.</div></div>`}
+  <div class="mu" style="margin-top:14px">Funziona con PDF digitali, non con scansioni o foto. Se un campo non viene riconosciuto puoi correggerlo a mano nel Dettaglio. Con "Auto-riconoscimento" l'app prova i formati e sceglie il migliore.${NSHARE()?"<br><br>Puoi anche aprire la busta da un'altra app (il portale aziendale, l'email, i file) e toccare <b>Condividi → Cedolino</b>: viene letta e salvata subito.":""}</div></div>`}
 const IC={ov:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/>',home:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',year:'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 const NAV=[["ov","Home"],["home","Dettaglio"],["year","Annuale"]],TT={ov:"Panoramica",home:"Dettaglio",year:"Annuale",up:"Carica"};let lt=null;
 let mo=false,dm=false,em=false,bm=false,ss=false,dsel=new Set(),dc=false,tmT=null;
@@ -828,7 +828,7 @@ const locked=()=>Date.now()<fail.until;
 function drawL(){
   const el=document.getElementById("lk");if(!el)return;
   clearTimeout(lkT);
-  if(!lk){el.innerHTML="";try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
+  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
   try{document.body.style.overflow="hidden"}catch(e){}
   if(lk.mode=="forgot"){
     el.innerHTML=`<div class="lock"><div class="lt"></div><div class="lav"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -1186,7 +1186,7 @@ function bkBanner(){
 /* ---------- tutorial della prima apertura ---------- */
 const TUT=[
 ["Benvenuto in Cedolino","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
-["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
+["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android puoi anche condividere un PDF verso Cedolino da qualsiasi app","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
 ["Home: tutto a colpo d'occhio","Grafici, ferie e permessi residui, TFR e previsioni di fine anno.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Scorri il dito sui grafici per leggere i valori","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
 ["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["Ti avvisa se manca una voce o compare una trattenuta nuova","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
 ["Annuale e strumenti","I totali anno per anno, più gli strumenti nel menu in alto a sinistra.",'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',["Simulatore del netto a partire dal lordo annuo","Ricerca di una voce in tutte le buste","Esportazione in PDF o in tabella per Excel"]],
@@ -1210,6 +1210,27 @@ function tip(e){e.stopPropagation();const el=e.currentTarget,w=el.closest(".cw")
 function clrViz(){document.querySelectorAll(".tip").forEach(d=>d.style.display="none");document.querySelectorAll(".xh,.hd").forEach(x=>x.style.opacity=0);document.querySelectorAll(".has").forEach(x=>x.classList.remove("has"))}
 if(document.addEventListener)document.addEventListener("click",clrViz);
 let tx=0,ty=0;
+/* ---------- Condividi verso Cedolino (Android) ---------- */
+let shQ=[],shBusy=false;
+const NSHARE=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.CapacitorShareTarget||null};
+async function shRead(f){
+  const C=window.Capacitor,u=f.uri||"";
+  if(/^data:/.test(u))return(await fetch(u)).arrayBuffer();
+  try{const r=await fetch(C.convertFileSrc?C.convertFileSrc(u):u);if(r.ok)return await r.arrayBuffer()}catch(e){}
+  const F=C.Plugins&&C.Plugins.Filesystem;if(!F)throw new Error("file non leggibile");
+  const d=(await F.readFile({path:u})).data;if(typeof d!="string")return await d.arrayBuffer();
+  return ub64(d).buffer}
+function shReceive(ev){
+  const fs=(ev&&ev.files||[]).filter(f=>/pdf/i.test(f.mimeType||"")||/\.pdf$/i.test(f.name||""));
+  if(!fs.length){if(ev&&ev.files&&ev.files.length)toast("Cedolino legge solo buste paga in PDF");return}
+  shQ.push(...fs);shFlush()}
+async function shFlush(){
+  if(shBusy||!shQ.length||lk||(sec&&hasE()&&!dk))return;
+  shBusy=true;const fs=shQ.splice(0);
+  try{const files=[];for(const f of fs){try{const b=await shRead(f);files.push({name:f.name||"busta.pdf",arrayBuffer:async()=>b.slice(0)})}catch(e){toast("Non riesco a leggere "+(f.name||"il file"))}}
+    if(files.length){tu=null;try{localStorage.setItem("tut","1")}catch(e){}drawT();closeUI();tab="up";draw();await upload(files)}}
+  finally{shBusy=false;if(shQ.length)shFlush()}}
+(function(){const S=NSHARE();if(S&&S.addListener){try{S.addListener("shareReceived",shReceive)}catch(e){}}})();
 /* ---------- Tasto indietro ---------- */
 let ex=false,guard=false;
 const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null};
