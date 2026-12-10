@@ -734,9 +734,9 @@ function drawO(){
   try{if(st){const q=el.querySelector(".sl");if(q)q.scrollTop=st}}catch(e){}
   try{document.body.style.overflow=mo||dm||em||bm||ss||sx||lk?"hidden":""}catch(e){}
 }
-const SX={portal:()=>portalSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
+const SX={portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
 function menu(){mo=true;drawO()}
-function closeUI(){if(sx=="portal")portalStop();mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
+function closeUI(){if(sx=="portal"||sx=="plog"){portalStop();plogStop()}mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
 function delOpen(){mo=false;dm=true;dsel=new Set();dc=false;drawO()}
 function delSheet(){
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Annulla</button><b>Elimina buste</b><button id="dall" onclick="delAll()">Tutte</button></div>
@@ -1268,7 +1268,9 @@ function portalSheet(){
   <div class="mu" style="margin-top:8px">${pf.dayFrom==1&&pf.dayTo==31?"Tutti i giorni":`Ogni ${pf.hours==24?"giorno":pf.hours+" ore"} dal ${pf.dayFrom} al ${pf.dayTo} del mese`}</div></div>
   <div class="op" onclick="pf.stopFound=!pf.stopFound;drawO()"><span><b>Fermati quando arriva la busta</b><small>Dopo la busta del mese non controlla più fino al mese successivo</small></span><span class="sw ${pf.stopFound?"on":""}"></span></div></div></div>
   <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" id="pnow" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
-  <div class="ps"><h1>Stato</h1><div class="card" id="pst" style="padding:8px 18px">${portalStatus()}</div></div>
+  <button class="btn s" id="pnow2" style="width:100%;margin-top:10px" ${pc.running?"disabled":""} onclick="portalNow(true)">Controlla e guarda il portale</button>
+  <div class="ps"><h1>Stato</h1><div class="card" id="pst" style="padding:8px 18px">${portalStatus()}</div>
+  <div class="card" style="padding:4px 18px;margin-top:10px"><div class="op" onclick="plogOpen()"><span><b>Diario del controllo</b><small>Ogni passaggio con l'ora e le schermate del portale</small></span>${CHEV}</div></div></div>
   <div class="ps"><h1>Perché funzioni bene</h1><div class="card" style="padding:4px 18px">
   ${pc.notifications?"":`<div class="op" onclick="portalNotif()"><span><b>Attiva le notifiche</b><small>Per sapere quando arriva una busta nuova</small></span>${CHEV}</div>`}
   <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Cedolino → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
@@ -1284,17 +1286,32 @@ async function portalSave(quiet){
     if(pf.enabled&&!pc.notifications){try{await P.requestNotifications()}catch(e){}}
     pc=await P.getConfig();drawO();if(!quiet)toast(pf.enabled?"Salvato: controllo automatico attivo":"Salvato");return true}
   catch(e){toast("Salvataggio non riuscito");return false}}
-function portalRefresh(){const a=document.getElementById("pst"),b=document.getElementById("pnow");if(!a){drawO();return}a.innerHTML=portalStatus();if(b)b.disabled=!!(pc&&pc.running)}
+function portalRefresh(){if(sx=="plog"){plogLoad();return}const a=document.getElementById("pst");if(!a){drawO();return}a.innerHTML=portalStatus();["pnow","pnow2"].forEach(i=>{const b=document.getElementById(i);if(b)b.disabled=!!(pc&&pc.running)})}
+let plog=null,plogBig=null,pLT=null;
+function plogStop(){clearTimeout(pLT);pLT=null}
+async function plogLoad(){try{const r=await PS().getLog();plog=(r&&r.items)||[]}catch(e){plog=[]}if(sx=="plog")drawO()}
+function plogOpen(){sx="plog";plog=null;plogBig=null;drawO();plogLoad();plogStop();plogTick()}
+function plogTick(){if(sx!="plog")return;pLT=setTimeout(async()=>{pLT=null;if(sx!="plog")return;try{pc=await PS().getConfig()}catch(e){}if(pc&&pc.running)await plogLoad();plogTick()},2500)}
+function plogSheet(){
+  const head=`<div class="sh2"><button onclick="plogStop();sx='portal';drawO()">Indietro</button><b>Diario del controllo</b><span style="min-width:78px"></span></div>`;
+  if(!plog)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
+  const t0=plog.length?plog[0].t:0,src=x=>{try{return window.Capacitor.convertFileSrc(x)}catch(e){return x}};
+  const rows=plog.map((e,i)=>{const d=new Date(e.t),hh=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),rel=Math.round((e.t-t0)/1000);
+    return`<div style="padding:10px 0;border-bottom:.5px solid var(--sep)"><div class="mu" style="font-size:12px">${hh} · +${rel} s</div><div style="margin-top:2px;word-break:break-word">${esc(e.m)}</div>${e.img?`<img src="${src(e.img)}" onclick="plogBig=${i};drawO()" style="display:block;margin-top:8px;width:${plogBig==i?"100%":"46%"};border-radius:10px;border:.5px solid var(--sep);background:#fff">`:""}</div>`}).join("");
+  return`<div class="sheet">${head}<div class="sl">
+  <div class="mu" style="margin:0 6px 12px">${pc&&pc.running?`<span class="spin"></span>Controllo in corso: il diario si aggiorna da solo.`:"Ultimo controllo. Tocca una schermata per ingrandirla."} Il diario e le schermate restano solo su questo telefono e si cancellano al controllo successivo.</div>
+  <div class="card" style="padding:4px 18px">${rows||`<div class="mu" style="padding:14px 0">Nessun controllo registrato. Tocca Controlla ora.</div>`}</div>
+  <button class="btn s" style="width:100%;margin:14px 0 30px" onclick="plogLoad()">Aggiorna</button></div></div>`}
 function portalStop(){clearTimeout(pPoll);pPoll=null}
-async function portalNow(){
+async function portalNow(show){
   const P=PS();if(!P)return;
   const dirty=pf&&((pf.url||"").trim()!=pc.url||(pf.user||"").trim()!=pc.user||pf.pw||pf.enabled!=pc.enabled||pf.hours!=pc.hours||pf.dayFrom!=pc.dayFrom||pf.dayTo!=pc.dayTo||pf.stopFound!=pc.stopFound);
   if((dirty||!pc.hasPassword)&&!(await portalSave(true)))return;
-  try{await P.syncNow()}catch(e){toast("Non riesco ad avviare il controllo");return}
-  pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast("Controllo del portale avviato");const t0=Date.now();
-  const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal")portalRefresh();
+  try{await P.syncNow({show:!!show})}catch(e){toast("Non riesco ad avviare il controllo");return}
+  pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast(show?"Il portale si apre sopra l'app: guarda cosa succede":"Controllo del portale avviato");const t0=Date.now();
+  const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal"||sx=="plog")portalRefresh();
     if(pc&&pc.running&&Date.now()-t0<210000){pPoll=setTimeout(step,2000);return}
-    pPoll=null;await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
+    pPoll=null;if(sx=="plog")plogLoad();await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
   pPoll=setTimeout(step,1500)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
 async function portalForget(){try{await PS().forget()}catch(e){}pf={url:pc.url,user:"",pw:"",enabled:false,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false};try{pc=await PS().getConfig()}catch(e){}drawO();toast("Dati di accesso rimossi")}
@@ -1310,6 +1327,7 @@ function goBack(){
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
   if(gl){gl=null;drawO();return}
   if(tu!=null){if(tu>0)tutGo(-1);else tutEnd();return}
+  if(sx=="plog"){plogStop();sx="portal";drawO();return}
   if(dm||em||bm||ss||sx){dm=false;em=false;bm=false;ss=false;sx=null;eb=null;drawO();return}
   if(mo){mo=false;drawO();return}
   if(pk){pk=false;draw();return}
