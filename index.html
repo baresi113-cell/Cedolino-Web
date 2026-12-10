@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Cedolino</title>
+<meta name="claude:search" content="App per leggere le buste paga italiane in PDF: mostra netto, lordo, trattenute, ferie, permessi e TFR con grafici e confronti tra mesi e anni. Si caricano i PDF e l'app li legge da sola. Stile pulito tipo iOS, con tema chiaro e scuro. Detta anche lettore cedolini o analisi stipendio.">
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--tx:#000;--mu:#8a8a8e;--ac:#007aff;--ac2:#5e5ce6;--tint:rgba(0,122,255,.12);--ln:rgba(60,60,67,.16);--fill:rgba(118,118,128,.12);--nav:rgba(249,249,249,.88);--sh:none;--up:#34c759;--dn:#ff3b30;--or:#ff9500;--tl:#30b0c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#fff;--mu:#98989f;--ac:#0a84ff;--ac2:#5e5ce6;--tint:rgba(10,132,255,.2);--ln:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--nav:rgba(30,30,30,.86);--up:#30d158;--dn:#ff453a;--or:#ff9f0a;--tl:#40c8e0}}
@@ -430,17 +431,19 @@ function parseModel(R,name,mod){
   const z=parseZ(R,name);if(z.voci.length>=3)return[z,"Zucchetti"];
   const g=parseG(R,name);return scoreS(g)>=scoreS(z)?[g,"Altri software"]:[z,"Zucchetti"];
 }
-async function upload(files){
-  let ok=0,ko=[],fi=0;const used={},fn=files.length;
+async function upload(files,opt){
+  opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length;
   for(const f of files){fi++;msg=`<span class="spin"></span>Lettura ${fi} di ${fn}…`;draw();try{
     const buf=await f.arrayBuffer(),[s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
     if(s.lordo==null&&s.netto==null){ko.push(f.name);continue}
     if(!s.y){s.y=new Date().getFullYear();s.m=0}
+    if(opt.skip&&s.m&&slips.some(x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||""))){sk++;continue}
     const dup=x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||"")&&s.m;slips.filter(dup).forEach(x=>pdfDel(x.id));
     slips=slips.filter(x=>!dup(x));slips.push(s);if(await pdfPut(s.id,buf))s.pdf=true;ok++;used[mn]=(used[mn]||0)+1;
   }catch(e){ko.push(f.name+" ("+(e.message||e)+")")}}
   slips.sort((a,b)=>ord(b)-ord(a));save();
   msg=ok+" buste lette"+(ok?" ("+Object.entries(used).map(([k,v])=>k+(v>1?" ×"+v:"")).join(", ")+")":"")+(ko.length?". Non riconosciute (forse scansioni o formato diverso): "+ko.join(", "):"");
+  if(opt.portal){msg="";if(ok){sel=slips[0].id;yr=slips[0].y;lt=null;hap([10,40,10])}draw();toast(ok?(ok==1?"1 busta nuova dal portale":ok+" buste nuove dal portale"):sk?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale");return}
   if(ok){tab="ov";sel=slips[0].id;yr=slips[0].y;lt=null;hap([10,40,10])}draw();if(ok)toast(ok==1?"1 busta letta":ok+" buste lette");
 }
 const ord=s=>s.y*16+(s.tipo=="13a"?14:s.tipo=="14a"?6.5:s.m);
@@ -722,6 +725,7 @@ function drawO(){
     +MI("editOpen()","Modifica panoramica","Mostra, nascondi e riordina",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')
     +MI("bkOpen()","Backup","Salva o ripristina i dati",'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4 4 0 0 1-.5 9"/><path d="M12 12v8M9 17l3 3 3-3"/>')
     +MI("secOpen()","Sicurezza","PIN, cifratura e biometria",'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')
+    +(PS()?MI("portalOpen()","Portale aziendale","Scarica le buste in automatico",'<path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5M12 9v.5"/>'):"")
     +MI("sxOpen('cfg')","Impostazioni","Tema, mensilità, ore al giorno",'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>')
     +MI("delOpen()","Elimina buste","Seleziona e cancella",'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',"d")+`</aside>`}
   if(dm)h+=delSheet();if(em)h+=editSheet();if(bm)h+=bkSheet();if(ss)h+=secSheet();if(sx&&SX[sx])h+=SX[sx]();if(gl)h+=gloCard();
@@ -729,9 +733,9 @@ function drawO(){
   try{if(st){const q=el.querySelector(".sl");if(q)q.scrollTop=st}}catch(e){}
   try{document.body.style.overflow=mo||dm||em||bm||ss||sx||lk?"hidden":""}catch(e){}
 }
-const SX={cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
+const SX={portal:()=>portalSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
 function menu(){mo=true;drawO()}
-function closeUI(){mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
+function closeUI(){if(sx=="portal")portalStop();mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
 function delOpen(){mo=false;dm=true;dsel=new Set();dc=false;drawO()}
 function delSheet(){
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Annulla</button><b>Elimina buste</b><button id="dall" onclick="delAll()">Tutte</button></div>
@@ -1186,7 +1190,7 @@ function bkBanner(){
 /* ---------- tutorial della prima apertura ---------- */
 const TUT=[
 ["Benvenuto in Cedolino","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
-["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android puoi anche condividere un PDF verso Cedolino da qualsiasi app","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
+["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android le scarica anche da solo dal portale aziendale, o le ricevi con Condividi","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
 ["Home: tutto a colpo d'occhio","Grafici, ferie e permessi residui, TFR e previsioni di fine anno.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Scorri il dito sui grafici per leggere i valori","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
 ["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["Ti avvisa se manca una voce o compare una trattenuta nuova","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
 ["Annuale e strumenti","I totali anno per anno, più gli strumenti nel menu in alto a sinistra.",'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',["Simulatore del netto a partire dal lordo annuo","Ricerca di una voce in tutte le buste","Esportazione in PDF o in tabella per Excel"]],
@@ -1227,10 +1231,73 @@ function shReceive(ev){
 async function shFlush(){
   if(shBusy||!shQ.length||lk||(sec&&hasE()&&!dk))return;
   shBusy=true;const fs=shQ.splice(0);
-  try{const files=[];for(const f of fs){try{const b=await shRead(f);files.push({name:f.name||"busta.pdf",arrayBuffer:async()=>b.slice(0)})}catch(e){toast("Non riesco a leggere "+(f.name||"il file"))}}
-    if(files.length){tu=null;try{localStorage.setItem("tut","1")}catch(e){}drawT();closeUI();tab="up";draw();await upload(files)}}
+  try{const files=[],pids=[],portal=fs.every(f=>f.pid);for(const f of fs){try{const b=await shRead(f);files.push({name:f.name||"busta.pdf",arrayBuffer:async()=>b.slice(0)});if(f.pid)pids.push(f.pid)}catch(e){if(f.pid)pids.push(f.pid);toast("Non riesco a leggere "+(f.name||"il file"))}}
+    if(files.length){if(portal)await upload(files,{skip:true,portal:true});else{tu=null;try{localStorage.setItem("tut","1")}catch(e){}drawT();closeUI();tab="up";draw();await upload(files)}}
+    if(pids.length&&PS())try{await PS().clearInbox({ids:pids})}catch(e){}}
   finally{shBusy=false;if(shQ.length)shFlush()}}
 (function(){const S=NSHARE();if(S&&S.addListener){try{S.addListener("shareReceived",shReceive)}catch(e){}}})();
+/* ---------- Portale aziendale (Android): download automatico delle buste ---------- */
+const PS=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PortalSync||null};
+let pc=null,pf=null,pPoll=null;
+const DAYS=v=>Array.from({length:31},(_,i)=>`<option value="${i+1}" ${v==i+1?"selected":""}>${i+1}</option>`).join("");
+async function portalImport(){const P=PS();if(!P)return;try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
+async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc&&!pf)pf={url:pc.url||"",user:pc.user||"",pw:"",enabled:pc.enabled,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false}}
+async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
+const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
+function portalStatus(){
+  if(!pc)return"";if(pc.running)return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span></div>`;
+  if(!pc.lastRun)return`<div class="mu" style="padding:6px 0">Nessun controllo fatto finora.${pc.enabled&&!pc.inWindow?` In pausa fino al giorno ${pc.dayFrom} del mese.`:""}</div>`;
+  const d=new Date(pc.lastRun),w=d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+  const ok=pc.lastCode=="ok",t=ok?(pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Nessuna busta nuova"):(PCODE[pc.lastCode]||pc.lastMsg||"Errore");
+  const win=pc.enabled&&!pc.locked?(pc.foundThisMonth&&pc.stopFound?`<div class="mu" style="padding:4px 0 8px">Busta di questo mese già arrivata: riprende il mese prossimo dal giorno ${pc.dayFrom}.</div>`:!pc.inWindow?`<div class="mu" style="padding:4px 0 8px">In pausa fino al giorno ${pc.dayFrom} del mese.</div>`:`<div class="mu" style="padding:4px 0 8px">Controllo attivo ogni ${pc.hours==24?"giorno":pc.hours+" ore"}.</div>`):"";
+  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small></span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")}
+function portalSheet(){
+  const head=`<div class="sh2"><button onclick="portalStop();closeUI()">Chiudi</button><b>Portale aziendale</b><span style="min-width:78px"></span></div>`;
+  if(!PS())return`<div class="sheet">${head}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
+  if(!pc||!pf)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
+  const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><input class="fi" style="margin:8px 0 0" type="${type}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value"></div>`;
+  return`<div class="sheet">${head}<div class="sl">
+  <div class="mu" style="margin:0 6px 12px">Cedolino entra da solo nel portale Zucchetti Infinity della tua azienda, scarica le buste paga nuove e ti avvisa con una notifica.</div>
+  <div class="ps"><h1>Accesso</h1><div class="card" style="padding:4px 18px">${F("Indirizzo del portale","url","url","https://www.myinfinityportal.it/…/jsp/home.jsp")}${F("Nome utente","user","text","Il tuo utente del portale")}${F("Password","pw","password",pc.hasPassword?"Salvata · lascia vuoto per non cambiarla":"La password del portale")}</div></div>
+  <div class="ps"><h1>Controllo automatico</h1><div class="card" style="padding:4px 18px">
+  <div class="op" onclick="pf.enabled=!pf.enabled;drawO()"><span><b>Scarica le buste in automatico</b><small>Anche ad app chiusa, quando c'è connessione</small></span><span class="sw ${pf.enabled?"on":""}"></span></div>
+  <div class="opc"><b>Ogni quanto controllare</b><small>Un controllo più frequente usa un po' più batteria</small><div class="seg">${[[3,"3 ore"],[6,"6 ore"],[12,"12 ore"],[24,"1 giorno"]].map(o=>`<button class="${pf.hours==o[0]?"on":""}" onclick="pf.hours=${o[0]};drawO()">${o[1]}</button>`).join("")}</div></div>
+  <div class="opc"><b>In quali giorni del mese</b><small>Fuori da questi giorni l'app non apre il portale</small>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select onchange="pf.dayFrom=+this.value;drawO()">${DAYS(pf.dayFrom)}</select><span>al</span><select onchange="pf.dayTo=+this.value;drawO()">${DAYS(pf.dayTo)}</select></div>
+  <div class="mu" style="margin-top:8px">${pf.dayFrom==1&&pf.dayTo==31?"Tutti i giorni":`Ogni ${pf.hours==24?"giorno":pf.hours+" ore"} dal ${pf.dayFrom} al ${pf.dayTo} del mese`}</div></div>
+  <div class="op" onclick="pf.stopFound=!pf.stopFound;drawO()"><span><b>Fermati quando arriva la busta</b><small>Dopo la busta del mese non controlla più fino al mese successivo</small></span><span class="sw ${pf.stopFound?"on":""}"></span></div></div></div>
+  <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
+  <div class="ps"><h1>Stato</h1><div class="card" style="padding:8px 18px">${portalStatus()}</div></div>
+  <div class="ps"><h1>Perché funzioni bene</h1><div class="card" style="padding:4px 18px">
+  ${pc.notifications?"":`<div class="op" onclick="portalNotif()"><span><b>Attiva le notifiche</b><small>Per sapere quando arriva una busta nuova</small></span>${CHEV}</div>`}
+  <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Cedolino → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
+  <div class="mu" style="margin:14px 8px">La password resta solo su questo telefono, cifrata nell'archivio sicuro di Android, e non entra nei backup. Al primo errore di accesso il controllo si ferma, per non bloccarti l'account. Le buste scaricate così non risultano come "lette" sul portale: se l'azienda chiede la presa visione, aprile anche dal portale.</div>
+  ${pc.hasPassword?`<button class="link" style="margin:0 8px 30px" onclick="portalForget()">Rimuovi i dati di accesso</button>`:""}
+  </div></div>`}
+async function portalSave(quiet){
+  const P=PS();if(!P||!pf)return false;const u=(pf.url||"").trim();
+  if(!/^https:\/\/[^\s]+$/i.test(u)){toast("Inserisci l'indirizzo del portale (https://…)");return false}
+  if(!(pf.user||"").trim()){toast("Inserisci il nome utente");return false}
+  if(!pc.hasPassword&&!pf.pw){toast("Inserisci la password");return false}
+  try{await P.setConfig({url:u,user:pf.user.trim(),password:pf.pw||"",enabled:!!pf.enabled,hours:pf.hours||6,dayFrom:pf.dayFrom||1,dayTo:pf.dayTo||31,stopFound:!!pf.stopFound});pf.pw="";
+    if(pf.enabled&&!pc.notifications){try{await P.requestNotifications()}catch(e){}}
+    pc=await P.getConfig();drawO();if(!quiet)toast(pf.enabled?"Salvato: controllo automatico attivo":"Salvato");return true}
+  catch(e){toast("Salvataggio non riuscito");return false}}
+function portalStop(){clearTimeout(pPoll);pPoll=null}
+async function portalNow(){
+  const P=PS();if(!P)return;
+  const dirty=pf&&((pf.url||"").trim()!=pc.url||(pf.user||"").trim()!=pc.user||pf.pw||pf.enabled!=pc.enabled||pf.hours!=pc.hours||pf.dayFrom!=pc.dayFrom||pf.dayTo!=pc.dayTo||pf.stopFound!=pc.stopFound);
+  if((dirty||!pc.hasPassword)&&!(await portalSave(true)))return;
+  try{await P.syncNow()}catch(e){toast("Non riesco ad avviare il controllo");return}
+  pc.running=true;drawO();toast("Controllo del portale avviato");const t0=Date.now();
+  const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal")drawO();
+    if(pc&&pc.running&&Date.now()-t0<240000){pPoll=setTimeout(step,3000);return}
+    pPoll=null;await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
+  pPoll=setTimeout(step,4000)}
+async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
+async function portalForget(){try{await PS().forget()}catch(e){}pf={url:pc.url,user:"",pw:"",enabled:false,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false};try{pc=await PS().getConfig()}catch(e){}drawO();toast("Dati di accesso rimossi")}
+if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(portalImport,600)});
+setTimeout(portalImport,1500);
 /* ---------- Tasto indietro ---------- */
 let ex=false,guard=false;
 const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null};
