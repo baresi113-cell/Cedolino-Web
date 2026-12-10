@@ -729,7 +729,8 @@ function drawO(){
     +MI("sxOpen('cfg')","Impostazioni","Tema, mensilità, ore al giorno",'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>')
     +MI("delOpen()","Elimina buste","Seleziona e cancella",'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',"d")+`</aside>`}
   if(dm)h+=delSheet();if(em)h+=editSheet();if(bm)h+=bkSheet();if(ss)h+=secSheet();if(sx&&SX[sx])h+=SX[sx]();if(gl)h+=gloCard();
-  el.innerHTML=h;lastSx=sx;
+  const k=(mo?"m":"")+sx,same=lastK==k;el.innerHTML=h;lastSx=sx;lastK=k;
+  if(same)el.querySelectorAll(".sheet,.drawer,.scrim").forEach(x=>x.style.animation="none");
   try{if(st){const q=el.querySelector(".sl");if(q)q.scrollTop=st}}catch(e){}
   try{document.body.style.overflow=mo||dm||em||bm||ss||sx||lk?"hidden":""}catch(e){}
 }
@@ -919,7 +920,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pn=v=>{v=String(v).trim();if(!v)return null;if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=parseFloat(v);return isFinite(n)?n:null};
 const iv=v=>v==null?"":String(v).replace(".",",");
 const CHEV='<span class="chev"></span>';
-let sx=null,lastSx=null;
+let sx=null,lastSx=null,lastK=null;
 function sxOpen(k){mo=false;sx=k;drawO()}
 /* ---------- condivisione file ---------- */
 async function shareFile(name,data,mime,title){
@@ -1245,12 +1246,12 @@ async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc
 async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
 const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
 function portalStatus(){
-  if(!pc)return"";if(pc.running)return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span></div>`;
+  if(!pc)return"";if(pc.running){const sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0;return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span><span class="mu">${sec?sec+" s":""}</span></div>${pc.step?`<div class="mu" style="padding:0 0 8px">${esc(pc.step)}</div>`:""}`}
   if(!pc.lastRun)return`<div class="mu" style="padding:6px 0">Nessun controllo fatto finora.${pc.enabled&&!pc.inWindow?` In pausa fino al giorno ${pc.dayFrom} del mese.`:""}</div>`;
   const d=new Date(pc.lastRun),w=d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
   const ok=pc.lastCode=="ok",t=ok?(pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Nessuna busta nuova"):(PCODE[pc.lastCode]||pc.lastMsg||"Errore");
   const win=pc.enabled&&!pc.locked?(pc.foundThisMonth&&pc.stopFound?`<div class="mu" style="padding:4px 0 8px">Busta di questo mese già arrivata: riprende il mese prossimo dal giorno ${pc.dayFrom}.</div>`:!pc.inWindow?`<div class="mu" style="padding:4px 0 8px">In pausa fino al giorno ${pc.dayFrom} del mese.</div>`:`<div class="mu" style="padding:4px 0 8px">Controllo attivo ogni ${pc.hours==24?"giorno":pc.hours+" ore"}.</div>`):"";
-  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small></span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")}
+  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small>${!ok&&pc.lastMsg&&pc.lastMsg!=t?`<small>${esc(pc.lastMsg)}</small>`:""}</span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")}
 function portalSheet(){
   const head=`<div class="sh2"><button onclick="portalStop();closeUI()">Chiudi</button><b>Portale aziendale</b><span style="min-width:78px"></span></div>`;
   if(!PS())return`<div class="sheet">${head}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
@@ -1266,8 +1267,8 @@ function portalSheet(){
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select onchange="pf.dayFrom=+this.value;drawO()">${DAYS(pf.dayFrom)}</select><span>al</span><select onchange="pf.dayTo=+this.value;drawO()">${DAYS(pf.dayTo)}</select></div>
   <div class="mu" style="margin-top:8px">${pf.dayFrom==1&&pf.dayTo==31?"Tutti i giorni":`Ogni ${pf.hours==24?"giorno":pf.hours+" ore"} dal ${pf.dayFrom} al ${pf.dayTo} del mese`}</div></div>
   <div class="op" onclick="pf.stopFound=!pf.stopFound;drawO()"><span><b>Fermati quando arriva la busta</b><small>Dopo la busta del mese non controlla più fino al mese successivo</small></span><span class="sw ${pf.stopFound?"on":""}"></span></div></div></div>
-  <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
-  <div class="ps"><h1>Stato</h1><div class="card" style="padding:8px 18px">${portalStatus()}</div></div>
+  <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" id="pnow" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
+  <div class="ps"><h1>Stato</h1><div class="card" id="pst" style="padding:8px 18px">${portalStatus()}</div></div>
   <div class="ps"><h1>Perché funzioni bene</h1><div class="card" style="padding:4px 18px">
   ${pc.notifications?"":`<div class="op" onclick="portalNotif()"><span><b>Attiva le notifiche</b><small>Per sapere quando arriva una busta nuova</small></span>${CHEV}</div>`}
   <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Cedolino → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
@@ -1283,17 +1284,18 @@ async function portalSave(quiet){
     if(pf.enabled&&!pc.notifications){try{await P.requestNotifications()}catch(e){}}
     pc=await P.getConfig();drawO();if(!quiet)toast(pf.enabled?"Salvato: controllo automatico attivo":"Salvato");return true}
   catch(e){toast("Salvataggio non riuscito");return false}}
+function portalRefresh(){const a=document.getElementById("pst"),b=document.getElementById("pnow");if(!a){drawO();return}a.innerHTML=portalStatus();if(b)b.disabled=!!(pc&&pc.running)}
 function portalStop(){clearTimeout(pPoll);pPoll=null}
 async function portalNow(){
   const P=PS();if(!P)return;
   const dirty=pf&&((pf.url||"").trim()!=pc.url||(pf.user||"").trim()!=pc.user||pf.pw||pf.enabled!=pc.enabled||pf.hours!=pc.hours||pf.dayFrom!=pc.dayFrom||pf.dayTo!=pc.dayTo||pf.stopFound!=pc.stopFound);
   if((dirty||!pc.hasPassword)&&!(await portalSave(true)))return;
   try{await P.syncNow()}catch(e){toast("Non riesco ad avviare il controllo");return}
-  pc.running=true;drawO();toast("Controllo del portale avviato");const t0=Date.now();
-  const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal")drawO();
-    if(pc&&pc.running&&Date.now()-t0<240000){pPoll=setTimeout(step,3000);return}
+  pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast("Controllo del portale avviato");const t0=Date.now();
+  const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal")portalRefresh();
+    if(pc&&pc.running&&Date.now()-t0<210000){pPoll=setTimeout(step,2000);return}
     pPoll=null;await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
-  pPoll=setTimeout(step,4000)}
+  pPoll=setTimeout(step,1500)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
 async function portalForget(){try{await PS().forget()}catch(e){}pf={url:pc.url,user:"",pw:"",enabled:false,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false};try{pc=await PS().getConfig()}catch(e){}drawO();toast("Dati di accesso rimossi")}
 if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(portalImport,600)});
