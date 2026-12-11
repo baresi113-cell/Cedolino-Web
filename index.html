@@ -1261,7 +1261,8 @@ const PS=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativeP
 let pc=null,pf=null,pPoll=null;
 const DAYS=v=>Array.from({length:31},(_,i)=>`<option value="${i+1}" ${v==i+1?"selected":""}>${i+1}</option>`).join("");
 function portalHave(){const P=PS();if(!P||!P.setHave)return;const months=[...new Set(slips.filter(s=>s.y&&s.m).map(s=>s.tipo?s.y+"-"+s.tipo:s.y+"-"+String(s.m).padStart(2,"0")))];try{P.setHave({months})}catch(e){}}
-async function portalImport(){const P=PS();if(!P)return;portalHave();try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
+async function pMoreCheck(){const P=PS();if(!P||pPoll||pMore)return;try{const c=await P.getConfig();if(pPoll)return;if(c&&!c.running&&c.lastCode=="ok"&&c.lastLeft>0&&String(c.lastRun)!=localStorage.getItem("pms")){localStorage.setItem("pms",String(c.lastRun));pc=c;pMore=c.lastLeft;drawX();if(sx=="portal")portalRefresh()}}catch(e){}}
+async function portalImport(){const P=PS();if(!P)return;portalHave();setTimeout(pMoreCheck,1500);try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
 async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc&&!pf)pf={url:pc.url||"",user:pc.user||"",pw:"",enabled:pc.enabled,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false}}
 async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
 const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
@@ -1271,7 +1272,7 @@ function portalStatus(){
   const d=new Date(pc.lastRun),w=d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
   const ok=pc.lastCode=="ok",t=ok?(pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Nessuna busta nuova"):(PCODE[pc.lastCode]||pc.lastMsg||"Errore");
   const win=pc.enabled&&!pc.locked?(pc.foundThisMonth&&pc.stopFound?`<div class="mu" style="padding:4px 0 8px">Busta di questo mese già arrivata: riprende il mese prossimo dal giorno ${pc.dayFrom}.</div>`:!pc.inWindow?`<div class="mu" style="padding:4px 0 8px">In pausa fino al giorno ${pc.dayFrom} del mese.</div>`:`<div class="mu" style="padding:4px 0 8px">Controllo attivo ogni ${pc.hours==24?"giorno":pc.hours+" ore"}.</div>`):"";
-  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small>${!ok&&pc.lastMsg&&pc.lastMsg!=t?`<small>${esc(pc.lastMsg)}</small>`:""}</span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")}
+  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small>${!ok&&pc.lastMsg&&pc.lastMsg!=t?`<small>${esc(pc.lastMsg)}</small>`:""}</span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")+(ok&&pc.lastLeft>0&&!pc.running?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Altre ${pc.lastLeft} buste da scaricare</b><small>In un controllo ne scarica al massimo 45.</small></span></div><button class="btn s" style="width:100%;margin:4px 0 12px" onclick="portalNow()">Continua il download</button>`:"")}
 function portalSheet(){
   const head=`<div class="sh2"><button onclick="portalStop();closeUI()">Chiudi</button><b>Portale aziendale</b><span style="min-width:78px"></span></div>`;
   if(!PS())return`<div class="sheet">${head}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
@@ -1341,10 +1342,14 @@ setTimeout(portalImport,1500);
 /* ---------- Tasto indietro ---------- */
 let ex=false,guard=false;
 const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null};
+let pMore=0;
+function pMoreGo(){pMore=0;drawX();if(sx!="portal")portalOpen();setTimeout(()=>portalNow(),400)}
 function drawX(){const el=document.getElementById("ex");if(!el)return;
+  if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}
   el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Paga+?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
 function goBack(){
   if(ex){ex=false;drawX();return}
+  if(pMore){pMore=0;drawX();return}
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
   if(gl){gl=null;drawO();return}
   if(tu!=null){if(tu>0)tutGo(-1);else tutEnd();return}
