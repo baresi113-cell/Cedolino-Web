@@ -242,6 +242,32 @@ button.gs{border:0;background:none;font:inherit}
 .hero{box-shadow:0 16px 34px -20px rgba(198,244,50,.35)}
 .sw.on{background:var(--ac)}
 .lav{box-shadow:0 14px 30px -16px rgba(198,244,50,.45)}
+
+/* ---------- Micro-interazioni Paga+ ---------- */
+.big .pd{display:inline-block;animation:npop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes npop{from{transform:translateY(55%) scale(.6);opacity:0;filter:blur(3px)}}
+.bsw{display:inline-block;animation:bsw .32s ease both}@keyframes bsw{from{transform:translateY(90%);opacity:0}}
+.okp{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;animation:okf 1.25s ease forwards}
+.okp i{width:78px;height:78px;border-radius:50%;background:var(--ac);display:flex;align-items:center;justify-content:center;animation:okc .45s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 18px 40px -16px var(--ac)}
+.okp svg{width:40px;height:40px}.okp path{fill:none;stroke:var(--onac);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:okd .35s .25s ease forwards}
+.okp b{font-size:15px;font-weight:600;background:var(--card);padding:6px 12px;border-radius:12px}
+@keyframes okc{from{transform:scale(0)}}@keyframes okd{to{stroke-dashoffset:0}}@keyframes okf{0%,80%{opacity:1}100%{opacity:0}}
+.shk2{animation:shk .42s}.fi.bad{box-shadow:0 0 0 2px #ff453a inset}
+.toast{white-space:normal;max-width:88vw;width:max-content;text-align:left;line-height:1.35}
+.toast .ti{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;margin-right:8px;vertical-align:-4px;font-size:12px;font-weight:700}
+.toast .ti.ok{background:var(--ac);color:var(--onac)}.toast .ti.er{background:#ff453a;color:#fff}.toast.er.on{animation:tshk .42s}@keyframes tshk{0%,100%{transform:translate(-50%,0)}20%,60%{transform:translate(calc(-50% - 9px),0)}40%,80%{transform:translate(calc(-50% + 9px),0)}}
+.skl{background:var(--card);border-radius:18px;padding:16px;margin-top:4px}
+.skl div{height:12px;border-radius:6px;margin:9px 0;background:linear-gradient(90deg,var(--fill) 0%,rgba(198,244,50,.18) 50%,var(--fill) 100%);background-size:200% 100%;animation:skm 1.1s linear infinite}
+@keyframes skm{to{background-position:-200% 0}}
+.shtx{background:linear-gradient(90deg,var(--mu,#8e8e93) 0%,var(--mu,#8e8e93) 35%,var(--tx,#fff) 50%,var(--mu,#8e8e93) 65%,var(--mu,#8e8e93) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:skm 1.6s linear infinite}
+.addb svg{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.addb.op svg{transform:rotate(135deg)}
+.plx{position:fixed;inset:0;z-index:45}.plx .pb{position:absolute;display:flex;align-items:center;gap:8px;background:var(--ac);color:var(--onac);border:0;border-radius:22px;padding:11px 16px;font-size:15px;font-weight:600;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(-14px) scale(.6);transition:transform .42s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.plx.on .pb{opacity:1;transform:none}.plx .pb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye.sw svg{animation:eys .38s cubic-bezier(.2,1.4,.4,1)}@keyframes eys{from{transform:scale(0) rotate(-90deg)}}
+.big.sw{animation:bblur .4s ease}@keyframes bblur{from{filter:blur(8px);opacity:.4}}
+.di .ck{transition:background .2s,border-color .2s}.di.on .ck{animation:ckp .32s cubic-bezier(.2,1.5,.4,1)}@keyframes ckp{50%{transform:scale(1.18)}}
+.di.on .ck::after{animation:ckd .26s .05s both}@keyframes ckd{from{opacity:0;transform:rotate(45deg) translate(-1px,-1px) scale(.2)}}
+@media(prefers-reduced-motion:reduce){.big .pd,.bsw,.okp,.okp i,.okp path,.skl div,.shtx,.eye.sw svg,.big.sw,.di.on .ck,.di.on .ck::after,.toast.er.on{animation:none!important}.okp path{stroke-dashoffset:0}.shtx{color:inherit!important;background:none}}
 </style>
 </head>
 <body>
@@ -259,7 +285,7 @@ const EF=n=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
 const E=n=>n==null||isNaN(n)?"–":priv?"•••• €":EF(n);
 const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
 function hap(p){try{if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
-function togPriv(){priv=!priv;try{localStorage.setItem("priv",priv?"1":"0")}catch(e){}hap();draw()}
+function togPriv(){priv=!priv;try{localStorage.setItem("priv",priv?"1":"0")}catch(e){}hap();heroLast=null;draw();document.querySelectorAll(".hero .eye,.hero .big").forEach(e=>{e.classList.remove("sw");void e.offsetWidth;e.classList.add("sw")})}
 let ak="",ck=false;const rc=k=>ak==k?" re":"";
 let slips=[],tab="ov",yr=null,sel=null,msg="";
 let cfg={hd:8,mens:13,theme:"dark",acc:0,bkRem:true};try{Object.assign(cfg,JSON.parse(localStorage.getItem("cfg")||"{}"))}catch(e){}
@@ -452,7 +478,7 @@ function parseModel(R,name,mod){
 }
 async function upload(files,opt){
   opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length;
-  for(const f of files){fi++;msg=`<span class="spin"></span>Lettura ${fi} di ${fn}…`;draw();try{
+  for(const f of files){fi++;msg=`<div class="skl"><div style="width:45%"></div><div style="width:80%"></div><div style="width:65%"></div><span class="mu shtx">Lettura ${fi} di ${fn}…</span></div>`;draw();try{
     const buf=await f.arrayBuffer(),[s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
     if(s.lordo==null&&s.netto==null){ko.push(f.name);continue}
     if(!s.y){s.y=new Date().getFullYear();s.m=0}
@@ -462,8 +488,8 @@ async function upload(files,opt){
   }catch(e){ko.push(f.name+" ("+(e.message||e)+")")}}
   slips.sort((a,b)=>ord(b)-ord(a));save();
   msg=ok+" buste lette"+(ok?" ("+Object.entries(used).map(([k,v])=>k+(v>1?" ×"+v:"")).join(", ")+")":"")+(ko.length?". Non riconosciute (forse scansioni o formato diverso): "+ko.join(", "):"");
-  if(opt.portal){msg="";if(ok){sel=slips[0].id;yr=slips[0].y;lt=null;hap([10,40,10])}draw();toast(ok?(ok==1?"1 busta nuova dal portale":ok+" buste nuove dal portale"):sk?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale");return}
-  if(ok){tab="ov";sel=slips[0].id;yr=slips[0].y;lt=null;hap([10,40,10])}draw();if(ok)toast(ok==1?"1 busta letta":ok+" buste lette");
+  if(opt.portal){msg="";if(ok){sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta nuova":ok+" buste nuove");else toast(sk?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale",sk?"":"er");return}
+  if(ok){tab="ov";sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta letta":ok+" buste lette");else toast("Nessuna busta letta","er");
 }
 const ord=s=>s.y*16+(s.tipo=="13a"?14:s.tipo=="14a"?6.5:s.m);
 const TL=s=>s.tipo=="13a"?"13ª":s.tipo=="14a"?"14ª":null;
@@ -730,7 +756,11 @@ const IC={ov:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.
 const NAV=[["ov","Home"],["home","Dettaglio"],["year","Annuale"]],TT={ov:"Panoramica",home:"Dettaglio",year:"Annuale",up:"Carica"};let lt=null;
 let mo=false,dm=false,em=false,bm=false,ss=false,dsel=new Set(),dc=false,tmT=null;
 const MI=(k,t,sb,svg,c)=>`<button class="mi ${c||""}" onclick="${k}"><i><svg viewBox="0 0 24 24">${svg}</svg></i><span><b>${t}</b><small>${sb}</small></span></button>`;
-function toast(t){const e=document.getElementById("t");if(!e)return;e.textContent=t;e.className="toast on";clearTimeout(tmT);tmT=setTimeout(()=>{e.className="toast"},2800)}
+function okPop(t){if(RM()){toast(t,"ok");return}const d=document.createElement("div");d.className="okp";d.innerHTML=`<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${t?`<b>${esc(t)}</b>`:""}`;document.body.appendChild(d);hap&&hap([10,40,10]);setTimeout(()=>d.remove(),1300)}
+function swapTxt(b,t){if(!b)return;b.innerHTML=`<span class="bsw">${t}</span>`}
+function flashBtn(sel,t,back,ms){const b=document.querySelector(sel);if(!b)return;swapTxt(b,t);clearTimeout(b._ft);b._ft=setTimeout(()=>{b._ft=0;b._st=back;if(b.isConnected)swapTxt(b,back)},ms||1700)}
+function shake(el){if(!el)return;el.classList.remove("shk2");void el.offsetWidth;el.classList.add("shk2");setTimeout(()=>el.classList.remove("shk2"),500)}
+function toast(t,k){const e=document.getElementById("t");if(!e)return;e.innerHTML=(k=="ok"?'<span class="ti ok">✓</span>':k=="er"?'<span class="ti er">!</span>':"")+esc(t);e.className="toast on"+(k=="er"?" er":"");if(k=="er")hap&&hap([30,50,30]);clearTimeout(tmT);tmT=setTimeout(()=>{e.className="toast"},2800)}
 function drawO(){
   const el=document.getElementById("o");if(!el)return;let h="",st=0;
   try{const q=el.querySelector(".sl");if(q&&lastSx==sx)st=q.scrollTop}catch(e){}
@@ -792,7 +822,7 @@ async function doBackup(){
   if(!slips.length){toast("Nessuna busta da salvare");return}
   const d=new Date(),p=n=>String(n).padStart(2,"0"),pr=curProf(),name=`cedolino-backup-${pr.id=="p0"?"":pr.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"}${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
   const txt=JSON.stringify({app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))},null,1);
-  try{if(await shareFile(name,txt,"application/json","Backup Paga+")){try{localStorage.setItem("lastBk",d.toISOString())}catch(e){}toast("Backup pronto");draw()}}catch(e){toast("Backup non riuscito")}
+  try{if(await shareFile(name,txt,"application/json","Backup Paga+")){try{localStorage.setItem("lastBk",d.toISOString())}catch(e){}okPop("Backup pronto");draw()}}catch(e){toast("Backup non riuscito","er")}
 }
 async function doImport(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
@@ -883,7 +913,7 @@ async function lkDone(){
     if(subtle()){try{if(!dk){await dkSet(rnd(32));fresh=true}const ks=hex(rnd(16)),wk=b64u(await aesEnc(await kekFrom(v,ks),dkRaw));sec.ks=ks;sec.wk=wk;if(fresh)await bioStore()}catch(e){if(fresh){dk=null;dkRaw=null}delete sec.ks;delete sec.wk}}
     saveSec();fail={n:0,until:0};saveFail();
     if(fresh&&dk){try{await svQ;await encAll();await pdfRecode(null,dk)}catch(e){}}
-    lk.st="ok";drawL();setTimeout(()=>{lk=null;drawL();drawO();toast(was?"PIN aggiornato":dk?"PIN attivato: i dati sono cifrati":"PIN attivato")},300);return}
+    lk.st="ok";drawL();setTimeout(()=>{lk=null;drawL();drawO();okPop(was?"PIN aggiornato":"PIN attivato");if(dk&&!was)setTimeout(()=>toast("I dati sono cifrati","ok"),1300)},300);return}
   const h=await hashPin(v,sec.salt,sec.h[0]=="f"&&sec.h.length<40);
   if(h==sec.h){fail={n:0,until:0};saveFail();let kerr=false;
     try{await pinKeys(v)}catch(e){kerr=true}
@@ -1267,7 +1297,7 @@ async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc
 async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
 const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
 function portalStatus(){
-  if(!pc)return"";if(pc.running){const sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0;return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span><span class="mu">${sec?sec+" s":""}</span></div>${pc.step?`<div class="mu" style="padding:0 0 8px">${esc(pc.step)}</div>`:""}`}
+  if(!pc)return"";if(pc.running){const sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0;return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span><span class="mu">${sec?sec+" s":""}</span></div>${pc.step?`<div class="mu" style="padding:0 0 8px"><span class="shtx">${esc(pc.step)}</span></div>`:""}`}
   if(!pc.lastRun)return`<div class="mu" style="padding:6px 0">Nessun controllo fatto finora.${pc.enabled&&!pc.inWindow?` In pausa fino al giorno ${pc.dayFrom} del mese.`:""}</div>`;
   const d=new Date(pc.lastRun),w=d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
   const ok=pc.lastCode=="ok",t=ok?(pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Nessuna busta nuova"):(PCODE[pc.lastCode]||pc.lastMsg||"Errore");
@@ -1277,7 +1307,7 @@ function portalSheet(){
   const head=`<div class="sh2"><button onclick="portalStop();closeUI()">Chiudi</button><b>Portale aziendale</b><span style="min-width:78px"></span></div>`;
   if(!PS())return`<div class="sheet">${head}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
   if(!pc||!pf)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
-  const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><input class="fi" style="margin:8px 0 0" type="${type}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value"></div>`;
+  const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><input class="fi" id="pfi-${k}" style="margin:8px 0 0" type="${type}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value"></div>`;
   return`<div class="sheet">${head}<div class="sl">
   <div class="mu" style="margin:0 6px 12px">Paga+ entra da solo nel portale Zucchetti Infinity della tua azienda, scarica le buste paga nuove e ti avvisa con una notifica.</div>
   <div class="ps"><h1>Accesso</h1><div class="card" style="padding:4px 18px">${F("Indirizzo del portale","url","url","https://www.myinfinityportal.it/…/jsp/home.jsp")}${F("Nome utente","user","text","Il tuo utente del portale")}${F("Password","pw","password",pc.hasPassword?"Salvata · lascia vuoto per non cambiarla":"La password del portale")}</div></div>
@@ -1300,14 +1330,15 @@ function portalSheet(){
   </div></div>`}
 async function portalSave(quiet){
   const P=PS();if(!P||!pf)return false;const u=(pf.url||"").trim();
-  if(!/^https:\/\/[^\s]+$/i.test(u)){toast("Inserisci l'indirizzo del portale (https://…)");return false}
-  if(!(pf.user||"").trim()){toast("Inserisci il nome utente");return false}
-  if(!pc.hasPassword&&!pf.pw){toast("Inserisci la password");return false}
+  const bad=(k,t)=>{const el=document.getElementById("pfi-"+k);if(el){el.classList.add("bad");shake(el.closest(".card")||el);el.oninput=((o)=>function(){this.classList.remove("bad");if(o)o.call(this)})(el.oninput)}toast(t,"er");return false};
+  if(!/^https:\/\/[^\s]+$/i.test(u))return bad("url","Inserisci l'indirizzo del portale (https://…)");
+  if(!(pf.user||"").trim())return bad("user","Inserisci il nome utente");
+  if(!pc.hasPassword&&!pf.pw)return bad("pw","Inserisci la password");
   try{await P.setConfig({url:u,user:pf.user.trim(),password:pf.pw||"",enabled:!!pf.enabled,hours:pf.hours||6,dayFrom:pf.dayFrom||1,dayTo:pf.dayTo||31,stopFound:!!pf.stopFound});pf.pw="";
     if(pf.enabled&&!pc.notifications){try{await P.requestNotifications()}catch(e){}}
-    pc=await P.getConfig();drawO();if(!quiet)toast(pf.enabled?"Salvato: controllo automatico attivo":"Salvato");return true}
-  catch(e){toast("Salvataggio non riuscito");return false}}
-function portalRefresh(){if(sx=="plog"){plogLoad();return}const a=document.getElementById("pst");if(!a){drawO();return}a.innerHTML=portalStatus();["pnow","pnow2"].forEach(i=>{const b=document.getElementById(i);if(b)b.disabled=!!(pc&&pc.running)})}
+    pc=await P.getConfig();drawO();if(!quiet){flashBtn('[onclick="portalSave()"]',"Salvato ✓","Salva");toast(pf.enabled?"Controllo automatico attivo":"Salvato","ok")}return true}
+  catch(e){toast("Salvataggio non riuscito","er");return false}}
+function portalRefresh(){if(sx=="plog"){plogLoad();return}const a=document.getElementById("pst");if(!a){drawO();return}a.innerHTML=portalStatus();const run=!!(pc&&pc.running);[["pnow","Controlla ora"],["pnow2","Controlla e guarda il portale"]].forEach(([i,t])=>{const b=document.getElementById(i);if(!b)return;const want=run?"Controllo in corso…":t;if(b._st!==want&&!b._ft){b._st=want;swapTxt(b,want)}b.disabled=run})}
 let plog=null,plogBig=null,pLT=null;
 function plogStop(){clearTimeout(pLT);pLT=null}
 async function plogLoad(){try{const r=await PS().getLog();plog=(r&&r.items)||[]}catch(e){plog=[]}if(sx=="plog")drawO()}
@@ -1320,7 +1351,7 @@ function plogSheet(){
   const rows=plog.map((e,i)=>{const d=new Date(e.t),hh=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),rel=Math.round((e.t-t0)/1000);
     return`<div style="padding:10px 0;border-bottom:.5px solid var(--sep)"><div class="mu" style="font-size:12px">${hh} · +${rel} s</div><div style="margin-top:2px;word-break:break-word">${esc(e.m)}</div>${e.img?`<img src="${src(e.img)}" onclick="plogBig=${i};drawO()" style="display:block;margin-top:8px;width:${plogBig==i?"100%":"46%"};border-radius:10px;border:.5px solid var(--sep);background:#fff">`:""}</div>`}).join("");
   return`<div class="sheet">${head}<div class="sl">
-  <div class="mu" style="margin:0 6px 12px">${pc&&pc.running?`<span class="spin"></span>Controllo in corso: il diario si aggiorna da solo.`:"Ultimo controllo. Tocca una schermata per ingrandirla."} Il diario e le schermate restano solo su questo telefono e si cancellano al controllo successivo.</div>
+  <div class="mu" style="margin:0 6px 12px">${pc&&pc.running?`<span class="spin"></span><span class="shtx">Controllo in corso</span>: il diario si aggiorna da solo.`:"Ultimo controllo. Tocca una schermata per ingrandirla."} Il diario e le schermate restano solo su questo telefono e si cancellano al controllo successivo.</div>
   <div class="card" style="padding:4px 18px">${rows||`<div class="mu" style="padding:14px 0">Nessun controllo registrato. Tocca Controlla ora.</div>`}</div>
   <button class="btn s" style="width:100%;margin:14px 0 30px" onclick="plogLoad()">Aggiorna</button></div></div>`}
 function portalStop(){clearTimeout(pPoll);pPoll=null}
@@ -1333,7 +1364,9 @@ async function portalNow(show){
   pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast(show?"Il portale si apre sopra l'app: guarda cosa succede":"Controllo del portale avviato");const t0=Date.now();
   const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal"||sx=="plog")portalRefresh();
     if(pc&&pc.running&&Date.now()-t0<330000){pPoll=setTimeout(step,2000);return}
-    pPoll=null;if(sx=="plog")plogLoad();await portalImport();if(pc&&pc.lastCode&&pc.lastCode!="ok")toast(PCODE[pc.lastCode]||"Controllo non riuscito")};
+    pPoll=null;if(sx=="plog")plogLoad();await portalImport();
+    if(pc&&pc.lastCode&&pc.lastCode!="ok"){toast(PCODE[pc.lastCode]||"Controllo non riuscito","er");shake(document.getElementById("pst"))}
+    else if(pc&&pc.lastCode=="ok"){const n=pc.lastNew||0;["pnow","pnow2"].forEach(i=>{const b=document.getElementById(i);if(b){b._st=null;b._ft=0}});flashBtn("#pnow",n?(n==1?"1 busta nuova ✓":n+" buste nuove ✓"):"Già tutto aggiornato ✓","Controlla ora",2200);if(!n)toast("Nessuna busta nuova sul portale","ok")}};
   pPoll=setTimeout(step,1500)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
 async function portalForget(){try{await PS().forget()}catch(e){}pf={url:pc.url,user:"",pw:"",enabled:false,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false};try{pc=await PS().getConfig()}catch(e){}drawO();toast("Dati di accesso rimossi")}
@@ -1348,6 +1381,7 @@ function drawX(){const el=document.getElementById("ex");if(!el)return;
   if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}
   el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Paga+?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
 function goBack(){
+  if(plusOn){plusClose();return}
   if(ex){ex=false;drawX();return}
   if(pMore){pMore=0;drawX();return}
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
@@ -1372,8 +1406,19 @@ function exitGo(){ex=false;drawX();const A=NAPP();if(A&&A.exitApp){A.exitApp();r
 if(document.addEventListener){document.addEventListener("pointerup",rel);document.addEventListener("pointercancel",rel)}
 if(document.addEventListener){document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(tab=="home"&&!sx&&!mo&&!dm&&!em&&!bm&&!ss&&!gl&&!lk&&tu==null&&Math.abs(dx)>70&&Math.abs(dy)<45&&!(e.target.closest&&e.target.closest(".chips,input")))go(dx<0?1:-1)},{passive:true})}
 const TO=["ov","home","year","up"];let io=null;
+let heroLast=null;
+let plusOn=false;
+function plusTog(){const P=PS();if(!P){navTo("up");return}plusOn?plusClose():plusOpen()}
+function plusOpen(){const b=document.getElementById("addb");if(!b)return;const r=b.getBoundingClientRect();plusOn=true;b.classList.add("op");hap&&hap();
+  const d=document.createElement("div");d.className="plx";d.id="plx";d.onclick=e=>{if(e.target==d)plusClose()};
+  const R0=innerWidth-r.right,T0=r.bottom+10;
+  d.innerHTML=`<button class="pb" style="right:${R0}px;top:${T0}px;transition-delay:0ms" onclick="plusClose();navTo('up')"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>PDF dal telefono</button><button class="pb" style="right:${R0}px;top:${T0+54}px;transition-delay:50ms" onclick="plusClose();portalOpen()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Dal portale aziendale</button>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")))}
+function plusClose(){plusOn=false;const b=document.getElementById("addb");if(b)b.classList.remove("op");const d=document.getElementById("plx");if(!d)return;d.classList.remove("on");setTimeout(()=>d.remove(),260)}
+function popIn(el,txt){el.innerHTML=[...txt].map((c,i)=>`<span class="pd" style="animation-delay:${i*28}ms">${c==" "?"&nbsp;":esc(c)}</span>`).join("");el.setAttribute("aria-label",txt)}
 function countUp(el){
   const v=+el.dataset.cu,f=el.dataset.f;if(!isFinite(v)||priv||RM())return;
+  if(el.classList.contains("big")&&el.closest(".hero")){const txt=f=="n"?fmt(v):f=="s"?(v>=0?"+":"")+N2(v)+" €":EF(v);if(heroLast===txt){el.textContent=txt;return}heroLast=txt;popIn(el,txt);return}
   const F=x=>f=="n"?fmt(Math.round(x*100)/100):f=="s"?(v>=0?"+":"")+N2(x)+" €":EF(x),t0=performance.now(),D=850;
   const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=F(v*e);if(p<1&&el.isConnected)requestAnimationFrame(st);else el.textContent=F(v)};
   requestAnimationFrame(st)}
@@ -1392,7 +1437,7 @@ function reveal(w,dir){
 function navTo(k){if(tab==k)return;hap();tab=k;draw()}
 function draw(){
   const ent=lt!==tab,dir=!ent||lt==null?0:TO.indexOf(tab)>TO.indexOf(lt)?1:-1,M=document.getElementById("m");
-  M.innerHTML=`<div class="title"><button class="ham" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>${TT[tab]}</span>${tab!="up"?`<button class="addb" onclick="navTo('up')" aria-label="Carica buste paga"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Carica</button>`:""}</div><div id="vw" class="${an}${ak=="view"?" re":""}">`+(tab=="ov"?overview():tab=="home"?home():tab=="year"?annual():load())+"</div>";an="";
+  M.innerHTML=`<div class="title"><button class="ham" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>${TT[tab]}</span>${tab!="up"?`<button class="addb" id="addb" onclick="plusTog()" aria-label="Carica buste paga"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Carica</button>`:""}</div><div id="vw" class="${an}${ak=="view"?" re":""}">`+(tab=="ov"?overview():tab=="home"?home():tab=="year"?annual():load())+"</div>";an="";
   const N=document.getElementById("n"),ix=NAV.findIndex(n=>n[0]==tab);
   try{
     if(!N.querySelector(".pill"))N.innerHTML=`<i class="pill"></i>`+NAV.map(([k,t])=>`<button onclick="navTo('${k}')"><svg viewBox="0 0 24 24">${IC[k]}</svg>${t}</button>`).join("");
