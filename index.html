@@ -268,17 +268,28 @@ button.gs{border:0;background:none;font:inherit}
 .di .ck{transition:background .2s,border-color .2s}.di.on .ck{animation:ckp .32s cubic-bezier(.2,1.5,.4,1)}@keyframes ckp{50%{transform:scale(1.18)}}
 .di.on .ck::after{animation:ckd .26s .05s both}@keyframes ckd{from{opacity:0;transform:rotate(45deg) translate(-1px,-1px) scale(.2)}}
 @media(prefers-reduced-motion:reduce){.big .pd,.bsw,.okp,.okp i,.okp path,.skl div,.shtx,.eye.sw svg,.big.sw,.di.on .ck,.di.on .ck::after,.toast.er.on{animation:none!important}.okp path{stroke-dashoffset:0}.shtx{color:inherit!important;background:none}}
+
+/* ---------- Ritocchi grafici: leggibilita', tocco, colori dei grafici ---------- */
+:root{--dn:#d1281f;--mu:#6c6c72;--s1:#4D7A00;--s2:#E8862A;--s3:#1478C8;--s4:#A3A3AC;--s5:#A0185F;--s7:#1478C8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#C6F432;--s2:#FF7A59;--s3:#3FA9F5;--s4:#E6E6EB;--s5:#FF5FA8;--s7:#3FA9F5}}
+:root[data-theme="dark"]{--s1:#C6F432;--s2:#FF7A59;--s3:#3FA9F5;--s4:#E6E6EB;--s5:#FF5FA8;--s7:#3FA9F5}
+.gs{position:relative;opacity:.8}.gs::after{content:"";position:absolute;inset:-12px}
+.link{min-height:44px;padding:10px 4px}
+.sh2 button{min-height:44px}
+.seg button{min-height:40px}
+.ps select,.sheet select{min-height:40px}
+.eye{width:40px;height:40px}
 </style>
 </head>
 <body>
 <main id="m"></main>
 <nav id="n"></nav>
 <div id="o"></div><div id="lk"></div><div id="tu"></div><div id="ex"></div><div id="t" class="toast"></div><input type="file" id="imp" accept=".json,application/json" hidden onchange="doImport(this)">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script type="module">import * as L from "./lib/pdf6.min.js";L.GlobalWorkerOptions.workerSrc=new URL("lib/pdf6.worker.min.js",location.href).href;window.pdfjsLib=L;window.dispatchEvent(new Event("pdfjs-ready"))</script>
 <script>
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
-const NUM=/-?\d{1,3}(?:\.\d{3})*,\d{2}(?!\d)|-?\d+,\d{2}(?!\d)/g;try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
+const NUM=/-?\d{1,3}(?:\.\d{3})*,\d{2}(?!\d)|-?\d+,\d{2}(?!\d)/g;/* pdf.js si carica come modulo: aspetto che sia pronto prima di usarlo */
+const pdfReady=()=>window.pdfjsLib?Promise.resolve(window.pdfjsLib):new Promise((ok,ko)=>{const t=setTimeout(()=>ko(new Error("Lettore PDF non caricato: controlla la connessione")),15000);window.addEventListener("pdfjs-ready",()=>{clearTimeout(t);ok(window.pdfjsLib)},{once:true})});
 const P=s=>parseFloat(s.replace(/\./g,"").replace(",","."));
 let priv=false;try{priv=localStorage.getItem("priv")=="1"}catch(e){}
 const EF=n=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
@@ -308,15 +319,20 @@ async function kekFrom(pin,saltHex){const base=await crypto.subtle.importKey("ra
 async function dkSet(raw){dkRaw=new Uint8Array(raw);dk=await crypto.subtle.importKey("raw",dkRaw,"AES-GCM",false,["encrypt","decrypt"])}
 async function encAll(){for(const p of profs){try{const t=localStorage.getItem(SKi(p.id,0));if(t!=null){localStorage.setItem(SKi(p.id,1),await encS(t));localStorage.removeItem(SKi(p.id,0))}}catch(e){}}}
 async function decAll(){let ok=true;for(const p of profs){try{const c=localStorage.getItem(SKi(p.id,1));if(c!=null){localStorage.setItem(SKi(p.id,0),await decS(c));localStorage.removeItem(SKi(p.id,1))}}catch(e){ok=false}}return ok}
-function loadPlain(){try{slips=JSON.parse(localStorage.getItem(SKi(pid,0))||"[]")}catch(e){slips=[]}if(!Array.isArray(slips))slips=[]}
-async function loadCur(){if(hasE()){if(!dk){slips=[];return false}try{slips=JSON.parse(await decS(localStorage.getItem(SKi(pid,1))))}catch(e){slips=[];return false}}else loadPlain();if(!Array.isArray(slips))slips=[];slips.sort((a,b)=>ord(b)-ord(a));return true}
+/* Testi letti dai PDF o dai backup: tolgo i caratteri che potrebbero diventare codice nella pagina */
+const SAFE=t=>String(t).replace(/[<>"`\\]/g,"").replace(/'/g,"’").replace(/[\u0000-\u001f]/g," ");
+function safeS(s){if(!s||typeof s!="object")return s;const w=v=>typeof v=="string"?SAFE(v):Array.isArray(v)?v.map(w):v&&typeof v=="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,w(x)])):v;
+  const o=w(s);o.id=typeof s.id=="number"&&isFinite(s.id)?s.id:/^[\w.-]{1,40}$/.test(String(s.id))?String(s.id):Date.now()+Math.random();
+  if(o.tipo!="13a"&&o.tipo!="14a")o.tipo="";o.y=+o.y||0;o.m=+o.m||0;return o}
+function loadPlain(){try{slips=JSON.parse(localStorage.getItem(SKi(pid,0))||"[]")}catch(e){slips=[]}if(!Array.isArray(slips))slips=[];slips=slips.filter(x=>x&&typeof x=="object").map(safeS)}
+async function loadCur(){if(hasE()){if(!dk){slips=[];return false}try{slips=JSON.parse(await decS(localStorage.getItem(SKi(pid,1))))}catch(e){slips=[];return false}}else loadPlain();if(!Array.isArray(slips))slips=[];slips=slips.filter(x=>x&&typeof x=='object').map(safeS);slips.sort((a,b)=>ord(b)-ord(a));return true}
 async function bioStore(){if(!sec||!sec.bio||!dkRaw)return;if(sec.bio.t=="w"){sec.bio.k=b64u(dkRaw);return}const n=nbio();let kc=false;try{if(n&&n.setCredentials){await n.setCredentials({username:"cedolino",password:b64u(dkRaw),server:BSRV});kc=true}}catch(e){}if(kc)sec.bio.kc=true;else sec.bio=null}
 async function pinKeys(pin){
   if(!subtle())return;
   if(sec.wk){if(!dk)await dkSet(await aesDec(await kekFrom(pin,sec.ks),ub64(sec.wk)));return}
   await dkSet(rnd(32));sec.ks=hex(rnd(16));sec.wk=b64u(await aesEnc(await kekFrom(pin,sec.ks),dkRaw));await bioStore();saveSec();await svQ;await encAll();await pdfRecode(null,dk)}
 loadPlain();
-const save=()=>{const id=pid;clearTimeout(save.h);save.h=setTimeout(()=>{try{portalHave()}catch(e){}},400);
+const save=()=>{const id=pid;clearTimeout(save.h);save.h=setTimeout(()=>{try{portalHave()}catch(e){}try{widgetUpd()}catch(e){}try{autoBk()}catch(e){}},400);
   if(dk){const txt=JSON.stringify(slips);svQ=svQ.then(()=>encS(txt)).then(c=>{try{localStorage.setItem(SKi(id,1),c);localStorage.removeItem(SKi(id,0))}catch(e){}}).catch(()=>{});return}
   try{if(localStorage.getItem(SKi(id,1))!=null)return;localStorage.setItem(SKi(id,0),JSON.stringify(slips))}catch(e){}};
 
@@ -329,7 +345,8 @@ function mkRows(its){
 function splitW(its){const o=[];its.forEach(i=>{const s=i.s;if(!/\s/.test(s.trim())){o.push(Object.assign({},i,{s:s.trim()}));return}
   const cw=(i.r-i.x)/Math.max(1,s.length),re=/\S+/g;let m;while((m=re.exec(s)))o.push({s:m[0],x:i.x+m.index*cw,r:i.x+(m.index+m[0].length)*cw,y:i.y})});return o}
 async function readPdf(file){
-  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let R=[];
+  const pdfjsLib=await pdfReady();
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;let R=[];
   for(let p=1;p<=pdf.numPages;p++){
     const tc=await (await pdf.getPage(p)).getTextContent();
     R=R.concat(mkRows(splitW(tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str,x:i.transform[4],r:i.transform[4]+i.width,y:i.transform[5]})))));
@@ -372,6 +389,18 @@ function tfrBlock(R){
   R[i+1].it.forEach(x=>{const m=x.s.trim().match(/^-?\d{1,3}(?:\.\d{3})*,\d{2}$/);if(!m)return;let k=null;labs.forEach(([n,lx])=>{if(lx<=x.x+2)k=n});if(k)o[k]=P(m[0])});
   return o;
 }
+/* Elementi della retribuzione e prossimo scatto (Zucchetti) */
+const ELN={"MINIMO":"Minimo contrattuale","SCATTI":"Scatti di anzianità","SUP.ASS.":"Superminimo assorbibile","SUPERMINIMO":"Superminimo","SUP.N.ASS.":"Superminimo non assorbibile","CONTING.":"Contingenza","CONTINGENZA":"Contingenza","E.D.R.":"EDR","EDR":"EDR","TERZO ELEM.":"Terzo elemento","IND.FUNZ.":"Indennità di funzione","AD PERS.":"Assegno ad personam","AD PERSONAM":"Assegno ad personam"};
+function elRetr(R){
+  const i=R.findIndex(r=>r.it.some(x=>x.s=="MINIMO")&&r.it.every(x=>!/\d/.test(x.s)));let el=null,tot=null,nsc=null;
+  if(i>=0){const H=R[i].it.map(x=>({s:x.s,x:x.x}));
+    for(let j=i+1;j<Math.min(R.length,i+6);j++){const nums=R[j].it.filter(x=>/^-?[\d.]+,\d+$/.test(x.s));if(!nums.length)continue;
+      el=[];nums.forEach(n=>{let h=null;H.forEach(c=>{if(c.x<=n.x+4)h=c});if(h){const v=P(n.s);if(v)el.push([ELN[h.s]||(h.s[0]+h.s.slice(1).toLowerCase()),v,h.s])}});break}}
+  const k=R.findIndex(r=>/PROSSIMO\s*S?CATTO/i.test(r.t.replace(/s(?=CATTO)/,"")));
+  if(k>=0){const hx=R[k].it[0].x;for(let j=k;j<Math.min(R.length,k+3);j++){R[j].it.forEach(x=>{const d=x.s.match(/^(\d{1,2})[-\/](20\d\d)$/);if(d&&!nsc&&x.x<hx+80&&+d[1]>=1&&+d[1]<=12)nsc=d[2]+"-"+String(d[1]).padStart(2,"0");
+      if(j>k&&/^[\d.]+,\d+$/.test(x.s)&&x.x>300&&tot==null)tot=P(x.s)})}}
+  return{el:el&&el.length?el:null,elTot:tot,nsc};
+}
 function parseZ(R,name){
   const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=PERIOD(X);
   const{V,T}=columns(R);let eur=null,ass=null,cm=null;
@@ -384,7 +413,7 @@ function parseZ(R,name){
     netto:eur??findAmt(L,/netto.?del.?mese|netto.?in.?busta|netto.?a.?pagare/i),
     voci:V,tratt:T,tipo:T13(X,V),
     ferie:balances(L,/^\s*ferie\b/i),perm:balances(L,/^\s*perm\S*/i),rol:balances(L,/^\s*rol\b/i),
-    tfr:qm,ass,tf:(tb||qm!=null)?Object.assign({qm,cm},tb||{}):null};
+    tfr:qm,ass,tf:(tb||qm!=null)?Object.assign({qm,cm},tb||{}):null,...elRetr(R)};
 }
 function parseG(R,name){
   const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=PERIOD(X);let lordo=null,netto=null,tr=null;
@@ -479,8 +508,8 @@ function parseModel(R,name,mod){
 async function upload(files,opt){
   opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length;
   for(const f of files){fi++;msg=`<div class="skl"><div style="width:45%"></div><div style="width:80%"></div><div style="width:65%"></div><span class="mu shtx">Lettura ${fi} di ${fn}…</span></div>`;draw();try{
-    const buf=await f.arrayBuffer(),[s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
-    if(s.lordo==null&&s.netto==null){ko.push(f.name);continue}
+    const buf=await f.arrayBuffer();let [s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
+    s=safeS(s);if(s.lordo==null&&s.netto==null){ko.push(SAFE(f.name));continue}
     if(!s.y){s.y=new Date().getFullYear();s.m=0}
     if(opt.skip&&s.m&&slips.some(x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||""))){sk++;continue}
     const dup=x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||"")&&s.m;slips.filter(dup).forEach(x=>pdfDel(x.id));
@@ -556,7 +585,7 @@ function cmp(){
   if(slips.length<2)return`<div class="card mu">Carica almeno due buste per confrontarle.</div>`;
   if(!slips.find(x=>x.id==cA))cA=slips[1].id;if(!slips.find(x=>x.id==cB))cB=slips[0].id;
   const A=slips.find(x=>x.id==cA),B=slips.find(x=>x.id==cB),key=l=>l.replace(/\b20\d\d\b/g,"").replace(/\s+/g," ").trim();
-  const pick=(v,k)=>`<select onchange="${k}=this.value;draw()" style="flex:1;min-width:0">${slips.map(x=>`<option value="${x.id}" ${x.id==v?"selected":""}>${lab(x)}</option>`).join("")}</select>`;
+  const pick=(v,k)=>`<select aria-label="Busta da confrontare" onchange="${k}=this.value;draw()" style="flex:1;min-width:0">${slips.map(x=>`<option value="${x.id}" ${x.id==v?"selected":""}>${lab(x)}</option>`).join("")}</select>`;
   const R=(l,a,b,up)=>{const d=(b||0)-(a||0),z=Math.abs(d)<.005,c=z?"var(--mu)":(d>0)==up?"var(--up)":"var(--dn)";return`<div class="cr"><span class="cl">${l}</span><span>${n2(a)}</span><span>${n2(b)}</span><span style="color:${c}">${z?"–":(d>0?"+":"")+n2(d)}</span></div>`};
   const S=(t,fa,fb,up)=>{const m={},add=(w,k,x)=>{const e=m[k]=m[k]||{a:null,b:null};e[w]=(e[w]||0)+x};(fa||[]).forEach(x=>add("a",key(x[0]),x[1]));(fb||[]).forEach(x=>add("b",key(x[0]),x[1]));const ks=Object.keys(m);return ks.length?`<div class="k" style="margin:18px 0 2px">${t}</div>`+ks.map(k=>R(k,m[k].a,m[k].b,up)).join(""):""};
   const tt=s=>s.lordo!=null&&s.netto!=null?s.lordo-s.netto:null;
@@ -572,7 +601,7 @@ function spark(vs){vs=vs.filter(v=>v!=null);if(vs.length<3||priv)return"";const 
   return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:.35"/><stop offset="1" style="stop-color:#fff;stop-opacity:0"/></linearGradient></defs><path class="ar" d="${smooth(p)}L${W-2},${H}L2,${H}Z" fill="url(#gsp)"/><path class="ln" pathLength="1" d="${smooth(p)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
 const ring=(p,c)=>{p=Math.max(0,Math.min(100,p||0));return`<svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.915"/><circle class="pr" cx="18" cy="18" r="15.915" pathLength="100" stroke="${c}" stroke-dasharray="${p.toFixed(1)} 100"/></svg>`};
 const avail=a=>{if(!a||a.length<3)return null;const tot=a.length>=4?(a[0]||0)+(a[1]||0):a[0];return tot>0?last(a)/tot*100:null};
-const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"]];
+const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"],["scatti","Scatti di anzianità"]];
 let pan=[];try{pan=JSON.parse(localStorage.getItem("pan")||"[]")}catch(e){}
 if(!Array.isArray(pan))pan=[];pan=pan.filter(p=>p&&SECS.some(x=>x[0]==p.id));SECS.forEach(x=>{if(!pan.some(p=>p.id==x[0]))pan.push({id:x[0],on:true})});
 const savePan=()=>{try{localStorage.setItem("pan",JSON.stringify(pan))}catch(e){}};
@@ -589,7 +618,39 @@ const permA=s=>s.perm&&s.perm.length?s.perm:s.rol||[];
 const permL=s=>s.perm&&s.perm.length?"Permessi PAR":s.rol&&s.rol.length?"Permessi ROL":"Permessi";
 function sDisp(){const s=slips.find(x=>x.ferie.length||x.perm.length||(x.rol||[]).length)||slips[0];
   return ps("Disponibili al "+lab(s),`<div class="grid"><div class="card"><div class="rcd"><div><div class="k">Ferie</div><div class="v"${cu(last(s.ferie),"n")}>${fmt(last(s.ferie))}</div></div>${avail(s.ferie)!=null?ring(avail(s.ferie),"var(--ac)"):""}</div><div class="mu">ore${gg(last(s.ferie))}</div></div>
-  <div class="card"><div class="rcd"><div><div class="k">${permL(s)}</div><div class="v"${cu(last(permA(s)),"n")}>${fmt(last(permA(s)))}</div></div>${avail(permA(s))!=null?ring(avail(permA(s)),"var(--or)"):""}</div><div class="mu">ore${avail(permA(s))!=null?" · "+fmt(Math.round(avail(permA(s))))+"% disponibile":""}</div></div></div>`)}
+  <div class="card"><div class="rcd"><div><div class="k">${permL(s)}</div><div class="v"${cu(last(permA(s)),"n")}>${fmt(last(permA(s)))}</div></div>${avail(permA(s))!=null?ring(avail(permA(s)),"var(--or)"):""}</div><div class="mu">ore${avail(permA(s))!=null?" · "+fmt(Math.round(avail(permA(s))))+"% disponibile":""}</div></div></div>${fpForecast(s)}`)}
+/* Ferie e permessi: previsione a fine anno e avvisi sulle scadenze */
+function fpParts(a){if(!a||a.length<3)return null;const q=a.length>=4?{ap:a[0],mat:a[1],god:a[2],sal:a[a.length-1]}:{ap:null,mat:a[0],god:a[1],sal:a[a.length-1]};return [q.mat,q.god,q.sal].every(v=>v!=null&&isFinite(v))?q:null}
+function fpForecast(s){
+  const m=s.m||0;if(m<1||m>12)return"";const r=12-m,h=v=>fmt(Math.round(v*10)/10)+" ore"+gg(v),rows=[],warn=[];
+  const one=(nome,a,isFerie)=>{const q=fpParts(a);if(!q)return;const acc=q.mat/m,pace=q.god/m,fine=q.sal+acc*r,ritmo=Math.max(0,q.sal+(acc-pace)*r);
+    rows.push(`<div class="gh"><span>${nome}</span><span></span></div><div class="row"><span>Ne maturi in media</span><span>${fmt(Math.round(acc*10)/10)} ore al mese</span></div>`+(r?`<div class="row"><span>A dicembre, se non ne usi altre</span><span>${h(fine)}</span></div><div class="row"><span>A dicembre, al ritmo di quest'anno</span><span>${h(ritmo)}</span></div>`:""));
+    if(isFerie&&q.ap>0){const apLeft=Math.max(0,q.ap-q.god);if(apLeft>0.5)warn.push(["w",`Ferie degli anni passati: ${h(apLeft)} ancora da usare`,`Per legge le ferie oltre le due settimane dell'anno vanno godute entro 18 mesi dalla fine dell'anno in cui maturano: per quelle del ${s.y-1} di solito entro il 30 giugno ${s.y+1}. Il tuo contratto può prevedere regole diverse.`])}
+    if(isFerie&&m>=9){const due=(cfg.hd||8)*10;if(q.god<due)warn.push(["w",`Quest'anno hai usato ${h(q.god)} di ferie`,`Per legge almeno due settimane (circa ${fmt(due)} ore) vanno godute nell'anno in cui maturano. Restano ${12-m} mesi.`]);else warn.push(["g","Due settimane di ferie dell'anno già godute",`Hai usato ${h(q.god)} nel ${s.y}.`])}
+    if(isFerie&&r&&fine>(cfg.hd||8)*30)warn.push(["w","A fine anno avresti molte ferie da parte",`Se non ne usi, a dicembre saresti a ${h(fine)}: conviene programmarle.`])};
+  one("Ferie",s.ferie,true);one(permL(s),permA(s),false);
+  if(!rows.length)return"";
+  return`<div class="card"><div class="k">Previsione a fine ${s.y}</div><div class="mu" style="margin:2px 0 6px">Calcolata dalla busta di ${lab(s).toLowerCase()}.</div>${rows.join("")}</div>`+(warn.length?`<div class="card">${warn.map(([k,t,d])=>`<div class="chk ${k}"><i><svg viewBox="0 0 24 24">${CKI[k]}</svg></i><span><b>${t}</b><small>${d}</small></span></div>`).join("")}</div>`:"")}
+/* D. Scatti di anzianita': data indicativa del prossimo scatto (regole scelte dall'utente) */
+const scV=s=>s&&s.el?((s.el.find(r=>r[2]=="SCATTI")||[0,0])[1]):null;
+const ymL=k=>{const[y,m]=k.split("-").map(Number);return MN[m-1].toLowerCase()+" "+y};
+function sScatti(){const ns=slips.find(x=>x.nsc);if(!ns)return sScattiR();const T="Scatti di anzianità",now=new Date(),[Y,M]=ns.nsc.split("-").map(Number),ml=(Y-now.getFullYear())*12+(M-1-now.getMonth());
+  const W=slips.filter(x=>x.m&&!x.tipo&&x.el).slice().sort((a,b)=>ord(a)-ord(b)),cur=W.length?scV(W[W.length-1]):null;let up=null;
+  for(let i=1;i<W.length;i++){const a=scV(W[i-1]),b=scV(W[i]);if(b-a>.5)up=[W[i],b-a]}
+  const first=W.find(x=>scV(x)>0);
+  return ps(T,`<div class="card"><div class="k">Prossimo scatto</div><div class="v">${MN[M-1]} ${Y}</div><div class="mu">${ml>0?"Tra "+ml+(ml==1?" mese":" mesi"):ml==0?"Questo mese":"Data già passata: controlla la busta più recente"} · letto dalla busta di ${lab(ns).toLowerCase()}</div>
+  ${cur!=null?`<div class="row" style="margin-top:8px"><span>Scatti che prendi ora</span><span>${E(cur)} al mese</span></div>`:""}
+  ${up?`<div class="row"><span>Ultimo aumento</span><span>da ${sh(up[0])} · +${E(up[1])}</span></div>`:first?`<div class="row"><span>Presenti già da</span><span>${sh(first)}</span></div>`:""}
+  <div class="mu" style="margin-top:6px">Paga+ legge il riquadro «Prossimo scatto» della busta: quando cambia, te lo segnala nel Dettaglio.</div></div>`)}
+function sScattiR(){const T="Scatti di anzianità",ad=slips.map(x=>x.ass).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")).sort().pop();if(!ad)return"";
+  const per=cfg.scP||0,max=cfg.scMax||0,opt=(k,vals,cur,lbl)=>`<select aria-label="${lbl}" onchange="setCfg('${k}',+this.value)">${vals.map(v=>`<option value="${v}" ${v==cur?"selected":""}>${v?v:"–"}</option>`).join("")}</select>`;
+  const form=`<div class="row"><span>Uno scatto ogni</span><span>${opt("scP",[0,1,2,3,4,5],per,"Anni tra uno scatto e l'altro")} anni</span></div><div class="row"><span>Numero massimo di scatti</span><span>${opt("scMax",[0,3,4,5,6,7,8,9,10,12,15],max,"Numero massimo di scatti")}</span></div>`;
+  if(!per||!max)return ps(T,`<div class="card"><div class="mu" style="margin-bottom:6px">Scegli le regole del tuo contratto (le trovi nel CCNL o chiedendo all'ufficio paghe): Paga+ calcola quando arriva il prossimo scatto.</div>${form}</div>`);
+  const d0=new Date(ad+"T00:00:00"),now=new Date(),yrs=(now-d0)/31557600000,done=Math.min(max,Math.floor(yrs/per)),nx=done<max?new Date(d0.getFullYear()+per*(done+1),d0.getMonth(),d0.getDate()):null;
+  const last=slips.find(x=>(x.voci||[]).some(r=>/scatt|anzianit/i.test(r[0]))),lv=last?(last.voci.find(r=>/scatt|anzianit/i.test(r[0]))||[])[1]:null;
+  return ps(T,`<div class="card"><div class="k">${nx?"Prossimo scatto":"Scatti completati"}</div><div class="v">${nx?nx.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):max+" di "+max}</div><div class="mu">${nx?`Sarà il ${done+1}º di ${max} · data indicativa dall'assunzione del ${d0.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`:"Hai già maturato tutti gli scatti previsti"}</div>
+  ${lv!=null?`<div class="row" style="margin-top:8px"><span>Scatti nell'ultima busta</span><span>${E(lv)}</span></div>`:""}<details style="margin-top:8px"><summary class="mu">Cambia le regole</summary>${form}</details>
+  <div class="mu" style="margin-top:6px">Alcuni contratti fanno partire lo scatto dal mese dopo: controlla sempre con la busta.</div></div>`)}
 function sMedia(){
   const M=monthly().filter(s=>s.netto!=null),T="Media dall'assunzione";
   if(!M.length)return ps(T,`<div class="card mu">Servono buste mensili.</div>`);
@@ -635,7 +696,7 @@ function sTfr(){
   <div class="mu" style="margin-top:10px">Calcolato dalle buste caricate: carica tutti gli anni per avere il totale completo. In azienda = fondo al 31/12 + rivalutazione netta + quota dell'anno non versata al fondo.</div></div>`)}
 function sOt(){const os=slips.find(x=>(x.voci||[]).some(r=>/straordin/i.test(r[0])))||slips.find(x=>(x.voci||[]).some(r=>r[2]))||slips[0];return ps("Calcolo straordinario",osec(os))}
 function sCmp(){return ps("Confronto buste",cmpOn?cmp()+`<button class="btn s" style="margin-top:12px" onclick="cmpOn=false;draw()">Chiudi confronto</button>`:`<button class="btn s" onclick="cmpOn=true;draw()">Confronta buste</button>`)}
-const SF={check:sCheck,prev:sPrev,hero:sHero,anni:sAnni,disp:sDisp,media:sMedia,crescita:sCrescita,tfr:sTfr,ot:sOt,cmp:sCmp};
+const SF={check:sCheck,prev:sPrev,hero:sHero,anni:sAnni,disp:sDisp,media:sMedia,crescita:sCrescita,tfr:sTfr,ot:sOt,cmp:sCmp,scatti:sScatti};
 function overview(){
   if(!slips.length)return`<div class="card" style="text-align:center;padding:28px 20px"><div style="font-weight:600;font-size:17px">Nessuna busta caricata</div><div class="mu" style="margin-top:6px">Tocca <b style="color:var(--ac)">＋ Carica</b> in alto a destra per aggiungere le tue buste paga.</div></div>`;
   const on=pan.filter(p=>p.on);
@@ -677,7 +738,7 @@ function otCalc(){const g=k=>document.getElementById("ot-"+k).value;ot={base:g("
 function osec(s){
   if(otId!=s.id)otInit(s);
   const so=(s.voci||[]).filter(r=>/straordin/i.test(r[0])),r0=otRes(ot);
-  const inp=([l,k])=>`<div class="row"><span>${l}</span><input class="f" id="ot-${k}" type="number" inputmode="decimal" step="any" value="${ot[k]}" oninput="otCalc()"></div>`;
+  const inp=([l,k])=>`<div class="row"><span>${l}</span><input class="f" id="ot-${k}" aria-label="${l}" type="number" inputmode="decimal" step="any" value="${ot[k]}" oninput="otCalc()"></div>`;
   return`<details class="card sec"><summary onclick="this.parentNode.classList.add('an')"><span>Straordinari</span><span class="sv">${so.length?E(tot(so)):"Simulatore"}</span></summary><div class="sb">
   ${so.length?`<div class="gh"><span>In ${lab(s)}</span><span>${E(tot(so))}</span></div>`+so.map(r=>`<div class="row"><span class="rl">${r[0]} ${gs(r[0])}</span><span>${r[3]?fmt(r[3])+" h · ":""}${E(r[1])}</span></div>`).join(""):""}
   <div class="gh"><span>Simulatore</span><span></span></div>
@@ -709,7 +770,7 @@ function home(){
   ${hero("Netto del mese",s.netto,lab(s))}
   <div class="grid"><div class="card"><div class="k">Lordo</div><div class="v"${cu(s.lordo)}>${E(s.lordo)}</div></div>
   <div class="card"><div class="k">Trattenute</div><div class="v">${s.lordo!=null&&s.netto!=null?E(s.lordo-s.netto):"–"}</div></div></div>
-  ${split(s.lordo,s.netto,s.tratt)}${checkCard(s)}
+  ${plain(s)}${split(s.lordo,s.netto,s.tratt)}${baseCard(s)}${checkCard(s)}
   ${sect("Competenze",s.voci,GC)}${sect("Trattenute",s.tratt,GT)}${bsec("Ferie",s.ferie)}${bsec("Permessi PAR",s.perm)}${bsec("ROL",s.rol)}
   ${s.tfr!=null?`<div class="card"><div class="row"><span>TFR del mese</span><span>${E(s.tfr)}</span></div></div>`:""}
   <div class="act"><button class="btn s" onclick="ebOpen('${s.id}')">Modifica busta</button>${s.pdf?`<button class="btn s" onclick="pdfOpen('${s.id}')">PDF originale</button>`:""}</div>
@@ -724,7 +785,7 @@ function annual(){
   const ys=[...new Set(slips.map(s=>s.y))].sort((a,b)=>b-a);
   if(!ys.length)return`<div class="card mu">Carica almeno una busta.</div>`;
   if(yr!="all"&&!ys.includes(yr))yr=ys[0];
-  const pick=`<select onchange="yr=this.value=='all'?'all':+this.value;ak='view';ck=true;draw()"><option value="all" ${yr=="all"?"selected":""}>Tutti gli anni</option>${ys.map(y=>`<option ${y==yr?"selected":""}>${y}</option>`).join("")}</select>`;
+  const pick=`<select aria-label="Anno" onchange="yr=this.value=='all'?'all':+this.value;ak='view';ck=true;draw()"><option value="all" ${yr=="all"?"selected":""}>Tutti gli anni</option>${ys.map(y=>`<option ${y==yr?"selected":""}>${y}</option>`).join("")}</select>`;
   const sum=(S,k)=>S.reduce((t,s)=>t+(s[k]||0),0);
   if(yr=="all"){
     const Y=ys.slice().sort((a,b)=>a-b).map(y=>{const S=slips.filter(s=>s.y==y);return{y,n:S.length,l:sum(S,"lordo"),net:sum(S,"netto")}});
@@ -738,8 +799,22 @@ function annual(){
   return pick+hero("Netto "+yr,sum(S,"netto"),`${S.length} di ${NM} buste caricate`,`<div class="mdots">${Array.from({length:NM},(_,i)=>i+1).map((k,i)=>`<i class="${has(k)?"on":""}" style="--i:${i}"></i>`).join("")}</div>`)+stats(sum(S,"lordo"),sum(S,"lordo")-sum(S,"netto"))
   +split(sum(S,"lordo"),sum(S,"netto"),S.flatMap(x=>x.tratt||[]))
   +barsC("Netto per mese",S.map(s=>[TL(s)||(s.m?MESI[s.m-1].slice(0,3):"–"),0,s.netto,lab(s)]))
+  +riep730(yr,S,NM)
   +`<div class="card">${S.map(s=>`<div class="item" onclick="sel='${s.id}';tab='home';draw()"><span>${lab(s)}</span><span style="text-align:right">${E(s.netto)} <span class="mu">/ ${E(s.lordo)}</span></span></div>`).join("")}</div>`;
 }
+/* Riepilogo annuale da confrontare con la Certificazione Unica e da usare per il 730 */
+const R730=[["irpef","IRPEF trattenuta",/irpef/i],["areg","Addizionale regionale",/addiz[\w.']*\s*(le\s*)?reg/i],["acom","Addizionale comunale",/addiz[\w.']*\s*(le\s*)?com/i],["fp","Fondo pensione",/cometa|fondo\s*pens|previdenza\s*compl|fonchim|fondapi|laborfonds|byblos|arco\b|fonte\b/i],["contr","Contributi a tuo carico",/inps|ivs|contribut|f\.?a\.?p\b/i],["sind","Quote sindacali",/sindacal|c\.?g\.?i\.?l|c\.?i\.?s\.?l|u\.?i\.?l\b/i]];
+function r730(S){const o={lordo:0,netto:0};R730.forEach(r=>o[r[0]]=0);S.forEach(s=>{o.lordo+=s.lordo||0;o.netto+=s.netto||0;(s.tratt||[]).forEach(t=>{const r=R730.find(r=>r[2].test(t[0]));if(r)o[r[0]]+=+t[1]||0})});return o}
+function riep730(y,S,NM){if(!S.length)return"";const o=r730(S),miss=Math.max(0,NM-S.length);
+  return`<div class="card"><div class="k">Riepilogo ${y} per il 730</div><div class="mu" style="margin:2px 0 8px">Somme delle buste caricate, da confrontare con la Certificazione Unica che ti dà l'azienda.</div>
+  <div class="row"><span>Lordo dell'anno</span><span>${E(o.lordo)}</span></div>${R730.filter(r=>o[r[0]]>0).map(r=>`<div class="row"><span>${r[1]}</span><span>${E(o[r[0]])}</span></div>`).join("")}
+  <div class="row"><span><b>Netto ricevuto</b></span><span><b>${E(o.netto)}</b></span></div>
+  ${miss?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Mancano ${miss} ${miss==1?"busta":"buste"} del ${y}</b><small>I totali sono parziali: carica le buste mancanti per un confronto completo.</small></span></div>`:""}
+  <div class="mu" style="margin:8px 0">Nella CU il reddito imponibile è il lordo meno i contributi a tuo carico: i valori possono differire per conguagli, rimborsi e voci esenti.</div>
+  <button class="btn s" style="width:100%" onclick="riepShare(${+y})">Condividi il riepilogo</button></div>`}
+async function riepShare(y){const S=slips.filter(s=>s.y==y).sort((a,b)=>ord(a)-ord(b)),o=r730(S),f=v=>N2(v)+" €";
+  const t=[`Paga+ · Riepilogo ${y} per il 730`,`Buste caricate: ${S.length} (${S.map(lab).join(", ")})`,"",`Lordo dell'anno: ${f(o.lordo)}`,...R730.filter(r=>o[r[0]]>0).map(r=>`${r[1]}: ${f(o[r[0]])}`),`Netto ricevuto: ${f(o.netto)}`,"","Somme delle buste paga caricate in Paga+: da confrontare con la Certificazione Unica."].join("\n");
+  try{if(await shareFile(`Riepilogo-${y}-Paga+.txt`.replace("+","plus"),t,"text/plain","Riepilogo "+y))okPop("Riepilogo pronto")}catch(e){toast("Condivisione non riuscita","er")}}
 const MODELS=[["auto","Auto-riconoscimento","Riconosce da sola il formato"],["zucchetti","Zucchetti","Testato su cedolini reali"],["generico","Altri software paghe","Formato «Foglio retribuzione» e lettura generica"]];
 let defM="auto";try{defM=localStorage.getItem("defModel")||"auto"}catch(e){}if(!MODELS.some(m=>m[0]==defM))defM="auto";let model=defM;
 function setModel(k){model=k;draw()}
@@ -805,7 +880,7 @@ function bkOpen(){mo=false;bm=true;drawO()}
 function bkSheet(){
   let lb=null;try{lb=localStorage.getItem("lastBk")}catch(e){}
   const n=slips.length,d=lb?new Date(lb):null,ok=d&&!isNaN(d);
-  const ico=p=>`<i style="width:36px;height:36px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">${p}</svg></i>`;
+  const ico=p=>`<i style="width:36px;height:36px;border-radius:10px;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">${p}</svg></i>`;
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Backup</b><span style="min-width:78px"></span></div>
   <div class="sl">
   <div class="card" style="text-align:center;padding:22px 18px"><div class="big sm">${n}</div><div class="mu">${n==1?"busta salvata":"buste salvate"} su questo telefono</div>
@@ -814,6 +889,10 @@ function bkSheet(){
   <div class="op" onclick="doBackup()"><span style="display:flex;align-items:center;gap:14px">${ico('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>')}<span><b>Salva backup</b><small>Crea un file con tutte le buste</small></span></span></div>
   <div class="op" onclick="pickImport()"><span style="display:flex;align-items:center;gap:14px">${ico('<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19h14"/>')}<span><b>Ripristina backup</b><small>Carica le buste da un file salvato</small></span></span></div>
   </div></div>
+  ${PS()&&PS().saveBackup?(()=>{let a="";try{a=localStorage.getItem("autoBk")||""}catch(e){}const[,dt,wh]=a.split("|"),dd=dt?new Date(dt):null;
+    return`<div class="ps"><h1>Backup automatico</h1><div class="card" style="padding:4px 18px"><div class="op" onclick="abToggle()"><span><b>Salva ogni mese da solo</b><small>Nella cartella ${wh||"Download/Paga+"} del telefono: resta anche se disinstalli l'app</small></span><span class="sw ${abOn()?"on":""}"></span></div>
+    <div class="op" onclick="autoBk(true)"><span><b>Salva adesso</b><small>${dd&&!isNaN(dd)?"Ultimo automatico: "+dd.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):"Non ancora fatto"}</small></span></div></div>
+    <div class="mu" style="margin:8px 8px 0">${sec&&sec.wk?"Con il PIN attivo il backup è cifrato: per ripristinarlo su un altro telefono ti servirà lo stesso PIN.":"Senza PIN il file di backup non è cifrato: attiva il PIN in Sicurezza per proteggerlo."}</div></div>`})():""}
   <div class="mu" style="margin:14px 8px">Il ripristino aggiunge le buste del file e aggiorna quelle dello stesso mese: le altre buste già presenti restano. Salva il file in un posto sicuro, per esempio Google Drive, così puoi recuperare i dati se cambi telefono.</div>
   </div></div>`}
 function pickImport(){document.getElementById("imp").click();bm=false;mo=false;drawO()}
@@ -827,20 +906,52 @@ async function doBackup(){
 async function doImport(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
   try{
-    const j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j.slips;
+    const j=JSON.parse(await f.text());inp.value="";
+    if(j&&j.enc&&j.ks&&j.wk&&j.data){bkEnc=j;drawX();setTimeout(()=>{const e=document.getElementById("bkpin");if(e)e.focus()},200);return}
+    importJson(j)}catch(e){toast("File non valido","er")}
+  inp.value="";
+}
+function importJson(j){
+  try{
+    const a=Array.isArray(j)?j:j.slips;
     if(!Array.isArray(a))throw 0;
     const ok=a.filter(x=>x&&Number.isFinite(+x.y)&&+x.y>1990&&(x.lordo!=null||x.netto!=null));
     if(!ok.length)throw 0;
     let ag=0,su=0;
     ok.forEach(x=>{
-      const n={id:Date.now()+Math.random(),file:x.file||"",y:+x.y,m:+x.m||0,lordo:x.lordo??null,netto:x.netto??null,voci:x.voci||[],tratt:x.tratt||[],tipo:x.tipo=="13a"||x.tipo=="14a"?x.tipo:"",ferie:x.ferie||[],perm:x.perm||[],rol:x.rol||[],tfr:x.tfr??null,ass:x.ass||null,tf:x.tf||null};
-      const k=n.m?slips.findIndex(s=>s.y==n.y&&s.m==n.m&&(s.tipo||"")==n.tipo):-1;
+      const n={id:Date.now()+Math.random(),file:x.file||"",y:+x.y,m:+x.m||0,lordo:x.lordo??null,netto:x.netto??null,voci:x.voci||[],tratt:x.tratt||[],tipo:x.tipo=="13a"||x.tipo=="14a"?x.tipo:"",ferie:x.ferie||[],perm:x.perm||[],rol:x.rol||[],tfr:x.tfr??null,ass:x.ass||null,tf:x.tf||null,el:Array.isArray(x.el)?x.el.filter(r=>Array.isArray(r)&&Number.isFinite(+r[1])).map(r=>[String(r[0]),+r[1],String(r[2]||"")]):null,elTot:Number.isFinite(+x.elTot)&&x.elTot!=null?+x.elTot:null,nsc:/^20\d\d-\d\d$/.test(x.nsc||"")?x.nsc:null};
+      Object.assign(n,safeS(n));const k=n.m?slips.findIndex(s=>s.y==n.y&&s.m==n.m&&(s.tipo||"")==n.tipo):-1;
       if(k>=0){slips[k]=n;su++}else{slips.push(n);ag++}});
     slips.sort((a,b)=>ord(b)-ord(a));save();sel=null;draw();
-    toast(`Importate ${ag} ${ag==1?"busta":"buste"}`+(su?`, aggiornate ${su}`:""));
-  }catch(e){toast("File non valido")}
-  inp.value="";
+    okPop(`Importate ${ag} ${ag==1?"busta":"buste"}`+(su?`, aggiornate ${su}`:""));
+  }catch(e){toast("File non valido","er")}
 }
+/* ---------- Widget sulla Home (Android) ---------- */
+function widgetUpd(){const P=PS();if(!P||!P.setWidget)return;
+  const s=slips.filter(x=>x.netto!=null&&!x.tipo).sort((a,b)=>ord(b)-ord(a))[0],pin=!!(sec&&sec.h);
+  const fs=slips.find(x=>(x.ferie||[]).length||permA(x).length),h=v=>v==null?null:fmt(Math.round(v*10)/10);
+  const fe=fs?[h(last(fs.ferie))!=null?"Ferie "+h(last(fs.ferie))+" ore":"",h(last(permA(fs)))!=null?permL(fs).replace("Permessi ","Perm. ")+" "+h(last(permA(fs)))+" ore":""].filter(Boolean).join(" · "):"";
+  const hide=pin||priv;
+  try{P.setWidget({netto:s?(hide?"•••• €":EF(s.netto)):"—",sub:s?(hide?"Netto nascosto · apri Paga+":"Netto di "+lab(s).toLowerCase()):"Apri Paga+ e carica una busta",ferie:pin?"":fe})}catch(e){}}
+/* ---------- Backup automatico mensile (Android, cartella Download/Paga+) ---------- */
+const abOn=()=>{try{return localStorage.getItem("autoBkOff")!="1"}catch(e){return true}};
+async function bkPayload(){const d=new Date(),pr=curProf(),plain={app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))};
+  if(sec&&sec.wk&&sec.ks&&dk){const c=await aesEnc(dk,new TextEncoder().encode(JSON.stringify(plain)));return JSON.stringify({app:"pagaplus",v:3,enc:true,date:plain.date,profile:pr.name,n:slips.length,ks:sec.ks,wk:sec.wk,data:b64u(c)})}
+  return JSON.stringify(plain,null,1)}
+async function autoBk(force){const P=PS();if(!P||!P.saveBackup||!slips.length)return;if(!force&&!abOn())return;
+  const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");let last="";try{last=localStorage.getItem("autoBk")||""}catch(e){}
+  if(!force&&last.startsWith(k))return;if(sec&&sec.h&&!dk&&sec.wk)return;
+  try{const pr=curProf(),name=`paga-plus-backup-${pr.id=="p0"?"":pr.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"}${k}.json`;const r=await P.saveBackup({name,data:await bkPayload()});
+    try{localStorage.setItem("autoBk",k+"|"+d.toISOString()+"|"+(r&&r.where||""));localStorage.setItem("lastBk",d.toISOString())}catch(e){}if(force){okPop("Backup salvato");drawO()}}
+  catch(e){if(force)toast("Backup automatico non riuscito","er")}}
+function abToggle(){try{localStorage.setItem("autoBkOff",abOn()?"1":"0")}catch(e){}drawO();if(abOn())autoBk()}
+/* ripristino di un backup cifrato: chiede il PIN con cui era stato fatto */
+let bkEnc=null;
+function bkPinSheet(){return`<div class="alrt"><div><b>Backup protetto dal PIN</b><p>Inserisci il PIN che usavi quando è stato fatto questo backup${bkEnc&&bkEnc.date?" ("+new Date(bkEnc.date).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})+")":""}.</p><input class="fi" id="bkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" style="margin:0 16px 14px;width:calc(100% - 32px);text-align:center;font-size:20px;letter-spacing:6px" onkeydown="if(event.key=='Enter')bkPinGo()"><div class="ab"><button onclick="bkEnc=null;drawX()">Annulla</button><button style="color:var(--ac);font-weight:600" onclick="bkPinGo()">Ripristina</button></div></div></div>`}
+async function bkPinGo(){const el=document.getElementById("bkpin"),pin=el&&el.value||"";if(!bkEnc)return;
+  try{const raw=await aesDec(await kekFrom(pin,bkEnc.ks),ub64(bkEnc.wk)),key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+    const j=JSON.parse(new TextDecoder().decode(await aesDec(key,ub64(bkEnc.data))));bkEnc=null;drawX();importJson(j)}
+  catch(e){if(el){el.value="";el.classList.add("bad");shake(el.parentNode)}toast("PIN non corretto","er")}}
 /* ---------- Sicurezza: PIN + biometria ---------- */
 let sec=null;try{sec=JSON.parse(localStorage.getItem("sec")||"null")}catch(e){}
 if(sec&&!(sec.h&&sec.salt))sec=null;
@@ -882,7 +993,7 @@ const locked=()=>Date.now()<fail.until;
 function drawL(){
   const el=document.getElementById("lk");if(!el)return;
   clearTimeout(lkT);
-  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
+  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}autoBk()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
   try{document.body.style.overflow="hidden"}catch(e){}
   if(lk.mode=="forgot"){
     el.innerHTML=`<div class="lock"><div class="lt"></div><div class="lav"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -1001,8 +1112,8 @@ async function pdfOpen(id){
   const bytes=await pdfGet(id),box=document.getElementById("pdfv");if(!box)return;
   if(!bytes){box.innerHTML='<div class="card mu">PDF non disponibile su questo dispositivo. Ricarica la busta per archiviarlo.</div>';return}
   pv.bytes=bytes;
-  try{const pdf=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;box.innerHTML="";
-    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),w=Math.min(1100,(box.clientWidth||360)*(window.devicePixelRatio||2)),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/vp0.width}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;box.appendChild(cv);await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;if(sx!="pdf")return}
+  try{const pdfjsLib=await pdfReady();const pdf=await pdfjsLib.getDocument({data:bytes.slice(0),isEvalSupported:false}).promise;box.innerHTML="";
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),w=Math.min(1100,(box.clientWidth||360)*(window.devicePixelRatio||2)),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/vp0.width}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;box.appendChild(cv);await pg.render({canvas:cv,canvasContext:cv.getContext("2d"),viewport:vp}).promise;if(sx!="pdf")return}
   }catch(e){box.innerHTML='<div class="card mu">Non riesco a mostrare questo PDF.</div>'}
 }
 function pdfSheet(){return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>PDF originale</b><button onclick="pdfShare()">Condividi</button></div><div class="sl" id="pdfv"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Apertura…</div></div></div>`}
@@ -1058,9 +1169,9 @@ function ebSheet(){
   const V=(k,t)=>`<div class="ps"><h1>${t}</h1><div class="card">${eb[k].map((r,i)=>`<div class="vr"><input class="fn" value="${esc(r[0])}" placeholder="Nome della voce" oninput="eb.${k}[${i}][0]=this.value"><input class="f" inputmode="decimal" value="${iv(r[1])}" oninput="eb.${k}[${i}][1]=pn(this.value)||0"><button class="ib" style="color:var(--dn)" onclick="eb.${k}.splice(${i},1);drawO()" aria-label="Elimina voce"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join("")}<button class="btn s" style="margin-top:10px;padding:11px;font-size:14.5px" onclick="eb.${k}.push(['',0,null,null]);drawO()">Aggiungi voce</button></div></div>`;
   return`<div class="sheet"><div class="sh2"><button onclick="eb=null;closeUI()">Annulla</button><b>Modifica busta</b><button onclick="ebSave()">Salva</button></div><div class="sl">
   <div class="ps"><h1>Periodo</h1><div class="card">
-  <div class="row"><span>Mese</span><select onchange="eb.m=+this.value">${MN.map((m,i)=>`<option value="${i+1}" ${eb.m==i+1?"selected":""}>${m}</option>`).join("")}</select></div>
+  <div class="row"><span>Mese</span><select aria-label="Mese" onchange="eb.m=+this.value">${MN.map((m,i)=>`<option value="${i+1}" ${eb.m==i+1?"selected":""}>${m}</option>`).join("")}</select></div>
   <div class="row"><span>Anno</span><input class="f" inputmode="numeric" value="${eb.y??""}" oninput="eb.y=parseInt(this.value)||null"></div>
-  <div class="row"><span>Tipo</span><select onchange="eb.tipo=this.value"><option value="" ${eb.tipo?"":"selected"}>Mensile</option><option value="13a" ${eb.tipo=="13a"?"selected":""}>Tredicesima</option><option value="14a" ${eb.tipo=="14a"?"selected":""}>Quattordicesima</option></select></div></div></div>
+  <div class="row"><span>Tipo</span><select aria-label="Tipo di busta" onchange="eb.tipo=this.value"><option value="" ${eb.tipo?"":"selected"}>Mensile</option><option value="13a" ${eb.tipo=="13a"?"selected":""}>Tredicesima</option><option value="14a" ${eb.tipo=="14a"?"selected":""}>Quattordicesima</option></select></div></div></div>
   <div class="ps"><h1>Importi</h1><div class="card">${F("Lordo (€)","eb.lordo",eb.lordo)}${F("Netto (€)","eb.netto",eb.netto)}${F("TFR del mese (€)","eb.tfr",eb.tfr)}</div></div>
   ${Q("fe","Ferie")}${Q("pe",eb.pk=="rol"?"Permessi ROL":"Permessi PAR")}${V("voci","Competenze")}${V("tratt","Trattenute")}
   <div class="mu" style="margin:14px 8px 30px">Le modifiche valgono solo per questa busta. Se ricarichi il PDF, i dati tornano quelli letti dal file.</div></div></div>`}
@@ -1068,7 +1179,7 @@ function ebSave(){
   const s=eb&&slips.find(x=>x.id==eb._id);if(!s){eb=null;closeUI();return}
   if(!(eb.y>1990&&eb.y<2100)){toast("Anno non valido");return}
   const a4=a=>a.every(v=>v==null)?[]:a.map(v=>v||0),cl=a=>a.filter(r=>String(r[0]).trim()).map(r=>[String(r[0]).trim().slice(0,46),+r[1]||0,r[2]??null,r[3]??null]);
-  Object.assign(s,{y:+eb.y,m:+eb.m||0,tipo:eb.tipo||"",lordo:eb.lordo,netto:eb.netto,tfr:eb.tfr,voci:cl(eb.voci),tratt:cl(eb.tratt),ferie:a4(eb.fe)});s[eb.pk]=a4(eb.pe);
+  Object.assign(s,{y:+eb.y,m:+eb.m||0,tipo:eb.tipo||"",lordo:eb.lordo,netto:eb.netto,tfr:eb.tfr,voci:cl(eb.voci),tratt:cl(eb.tratt),ferie:a4(eb.fe)});s[eb.pk]=a4(eb.pe);Object.assign(s,safeS(s));
   slips.sort((a,b)=>ord(b)-ord(a));save();sel=s.id;eb=null;closeUI();ak="view";ck=true;draw();toast("Busta aggiornata")}
 /* ---------- controllo della busta ---------- */
 const vkey=l=>String(l).replace(/\b20\d\d\b/g,"").replace(/\s+/g," ").trim().toLowerCase();
@@ -1094,7 +1205,28 @@ function checkCard(s,link){
   const c=check(s);if(c.na)return"";
   const rows=c.items.map(x=>`<div class="chk ${x.lv}"><i><svg viewBox="0 0 24 24">${CKI[x.lv]}</svg></i><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></div>`).join("");
   const okRow=!c.prev?`<div class="chk i"><i><svg viewBox="0 0 24 24">${CKI.i}</svg></i><span><b>Nessun confronto possibile</b><small>Carica anche la busta del mese precedente</small></span></div>`:`<div class="chk g"><i><svg viewBox="0 0 24 24">${CKI.g}</svg></i><span><b>Tutto in linea</b><small>Nessuna differenza rilevante rispetto a ${lab(c.prev)}</small></span></div>`;
-  return`<div class="card"${link?` onclick="sel='${s.id}';navTo('home')" style="cursor:pointer"`:""}><div class="k">Controllo busta${link?" · "+lab(s):""}</div>${rows||okRow}</div>`}
+  const dub=c.items.filter(x=>x.lv=="w");
+  return`<div class="card"${link?` onclick="sel='${s.id}';navTo('home')" style="cursor:pointer"`:""}><div class="k">Controllo busta${link?" · "+lab(s):""}</div>${rows||okRow}${dub.length&&!link?`<button class="btn s" style="width:100%;margin-top:10px" onclick="event.stopPropagation();askPay('${s.id}')">Chiedi all'ufficio paghe</button>`:""}</div>`}
+/* B. La busta del mese spiegata in poche righe */
+function baseCard(s){const a=(s&&s.el||[]).filter(r=>r[1]>0);if(a.length<2)return"";const tot=s.elTot||a.reduce((t,r)=>t+r[1],0),C=["var(--s1)","var(--s3)","var(--s2)","var(--s5)","var(--s4)"];
+  return`<div class="card"><div class="k">Com'è fatta la tua paga base</div><div class="sgb">${a.map((r,n)=>`<i style="--i:${n};flex:${r[1].toFixed(2)} 1 0;background:${C[n%5]}"></i>`).join("")}</div>${a.map((r,n)=>`<div class="lg"><i style="background:${C[n%5]}"></i><span>${esc(r[0])}</span><b>${E(r[1])}</b><em>${fmt(Math.round(r[1]/tot*1000)/10)}%</em></div>`).join("")}<div class="row" style="margin-top:6px"><span>Totale paga base mensile</span><span>${E(tot)}</span></div>${s.nsc?`<div class="mu" style="margin-top:4px">Prossimo scatto di anzianità: ${ymL(s.nsc)}</div>`:""}</div>`}
+function plain(s){if(!s||s.netto==null)return"";const p=s.tipo?null:prevOf(s),L=[];
+  L.push(`Questo mese ti arrivano <b>${E(s.netto)}</b>`+(p&&p.netto!=null?(Math.abs(s.netto-p.netto)<1?", come a "+sh(p):`, <b>${E(Math.abs(s.netto-p.netto))} ${s.netto>p.netto?"in più":"in meno"}</b> rispetto a ${sh(p)}`):"")+".");
+  if(s.lordo>0){const tr=s.lordo-s.netto,g=groups(s.tratt,GT),cont=(g.find(x=>/Contributi/.test(x[0]))||[0,[]])[1].reduce((t,r)=>t+r[1],0),imp=(g.find(x=>/Imposte/.test(x[0]))||[0,[]])[1].reduce((t,r)=>t+r[1],0);
+    L.push(`Su ${E(s.lordo)} di lordo, ${E(tr)} (${fmt(Math.round(tr/s.lordo*100))}%) se ne vanno in trattenute`+(cont||imp?`: ${cont?E(cont)+" di contributi per la pensione":""}${cont&&imp?" e ":""}${imp?E(imp)+" di tasse":""}`:"")+".")}
+  if(p){const m=new Map();(p.voci||[]).forEach(r=>m.set(vkey(r[0]),r[1]||0));let best=null;(s.voci||[]).forEach(r=>{if(!m.has(vkey(r[0])))return;const d=(r[1]||0)-m.get(vkey(r[0]));if(!best||Math.abs(d)>Math.abs(best[1]))best=[r[0],d]});
+    if(best&&Math.abs(best[1])>=10)L.push(`La voce che cambia di più è «${esc(best[0])}»: ${best[1]>0?"+":"−"}${E(Math.abs(best[1]))}.`)}
+  if(p&&s.el&&p.el){const d=scV(s)-scV(p);if(d>.5)L.push(`Da questo mese hai uno <b>scatto di anzianità</b> in più: +${E(d)} al mese di paga base.`)}
+  if(p&&s.nsc&&p.nsc&&s.nsc!=p.nsc)L.push(`Il prossimo scatto ora è previsto per <b>${ymL(s.nsc)}</b> (prima: ${ymL(p.nsc)}).`);
+  const fe=last(s.ferie),pe=last(permA(s));if(fe!=null||pe!=null)L.push(`Ti restano ${[fe!=null?fmt(Math.round(fe*10)/10)+" ore di ferie"+gg(fe):"",pe!=null?fmt(Math.round(pe*10)/10)+" ore di "+permL(s).toLowerCase():""].filter(Boolean).join(" e ")}.`);
+  return`<div class="card"><div class="k">In parole semplici</div>${L.map(t=>`<p style="margin:8px 0 0;line-height:1.45">${t}</p>`).join("")}</div>`}
+/* C. Messaggio gia' pronto per l'ufficio paghe */
+async function askPay(id){const s=slips.find(x=>x.id==id||String(x.id)==String(id));if(!s)return;const c=check(s),dub=c.items.filter(x=>x.lv=="w");
+  const t=[`Buongiorno,`,``,`controllando la mia busta paga di ${lab(s).toLowerCase()} ho alcuni dubbi:`,...dub.map(x=>`- ${x.t} (${x.d})`),``,`Potreste verificare e farmi sapere se è tutto corretto?`,`Grazie.`].join("\n");
+  const C=window.Capacitor,P=C&&C.Plugins;
+  try{if(P&&P.Share&&C.isNativePlatform&&C.isNativePlatform()){await P.Share.share({title:"Domanda sulla busta paga",text:t,dialogTitle:"Invia all'ufficio paghe"});return}
+    if(navigator.share){await navigator.share({title:"Domanda sulla busta paga",text:t});return}
+    await navigator.clipboard.writeText(t);okPop("Messaggio copiato")}catch(e){if(!/abort|cancel/i.test(String(e&&(e.name+" "+e.message))))toast("Condivisione non riuscita","er")}}
 function sCheck(){const s=slips.find(x=>!x.tipo&&x.m);return s?ps("Controllo ultima busta",checkCard(s,true)):""}
 /* ---------- previsioni ---------- */
 function sPrev(){
@@ -1295,7 +1427,7 @@ async function pMoreCheck(){const P=PS();if(!P||pPoll||pMore)return;try{const c=
 async function portalImport(){const P=PS();if(!P)return;portalHave();setTimeout(pMoreCheck,1500);try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
 async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc&&!pf)pf={url:pc.url||"",user:pc.user||"",pw:"",enabled:pc.enabled,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false}}
 async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
-const PCODE={login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
+const PCODE={pwexp:"Il portale chiede di cambiare la password: entra dal browser del telefono, scegli la nuova password, poi scrivila qui e tocca Salva",locked:"Il tuo account del portale risulta bloccato: chiedi all'ufficio del personale di sbloccarlo. Paga+ si è fermato per non fare altri tentativi",login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
 function portalStatus(){
   if(!pc)return"";if(pc.running){const sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0;return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span><span class="mu">${sec?sec+" s":""}</span></div>${pc.step?`<div class="mu" style="padding:0 0 8px"><span class="shtx">${esc(pc.step)}</span></div>`:""}`}
   if(!pc.lastRun)return`<div class="mu" style="padding:6px 0">Nessun controllo fatto finora.${pc.enabled&&!pc.inWindow?` In pausa fino al giorno ${pc.dayFrom} del mese.`:""}</div>`;
@@ -1315,7 +1447,7 @@ function portalSheet(){
   <div class="op" onclick="pf.enabled=!pf.enabled;drawO()"><span><b>Scarica le buste in automatico</b><small>Anche ad app chiusa, quando c'è connessione</small></span><span class="sw ${pf.enabled?"on":""}"></span></div>
   <div class="opc"><b>Ogni quanto controllare</b><small>Un controllo più frequente usa un po' più batteria</small><div class="seg">${[[3,"3 ore"],[6,"6 ore"],[12,"12 ore"],[24,"1 giorno"]].map(o=>`<button class="${pf.hours==o[0]?"on":""}" onclick="pf.hours=${o[0]};drawO()">${o[1]}</button>`).join("")}</div></div>
   <div class="opc"><b>In quali giorni del mese</b><small>Fuori da questi giorni l'app non apre il portale</small>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select onchange="pf.dayFrom=+this.value;drawO()">${DAYS(pf.dayFrom)}</select><span>al</span><select onchange="pf.dayTo=+this.value;drawO()">${DAYS(pf.dayTo)}</select></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select aria-label="Dal giorno" onchange="pf.dayFrom=+this.value;drawO()">${DAYS(pf.dayFrom)}</select><span>al</span><select aria-label="Al giorno" onchange="pf.dayTo=+this.value;drawO()">${DAYS(pf.dayTo)}</select></div>
   <div class="mu" style="margin-top:8px">${pf.dayFrom==1&&pf.dayTo==31?"Tutti i giorni":`Ogni ${pf.hours==24?"giorno":pf.hours+" ore"} dal ${pf.dayFrom} al ${pf.dayTo} del mese`}</div></div>
   <div class="op" onclick="pf.stopFound=!pf.stopFound;drawO()"><span><b>Fermati quando arriva la busta</b><small>Dopo la busta del mese non controlla più fino al mese successivo</small></span><span class="sw ${pf.stopFound?"on":""}"></span></div></div></div>
   <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" id="pnow" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
@@ -1378,12 +1510,14 @@ const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativ
 let pMore=0;
 function pMoreGo(){pMore=0;drawX();if(sx!="portal")portalOpen();setTimeout(()=>portalNow(),400)}
 function drawX(){const el=document.getElementById("ex");if(!el)return;
+  if(!ex&&bkEnc){el.innerHTML=bkPinSheet();return}
   if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}
   el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Paga+?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
 function goBack(){
   if(plusOn){plusClose();return}
   if(ex){ex=false;drawX();return}
   if(pMore){pMore=0;drawX();return}
+  if(bkEnc){bkEnc=null;drawX();return}
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
   if(gl){gl=null;drawO();return}
   if(tu!=null){if(tu>0)tutGo(-1);else tutEnd();return}
