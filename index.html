@@ -60,7 +60,7 @@ button:active{opacity:.55}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 2px;padding:0 16px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;border:0;background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:500;border-radius:99px;padding:8px 15px}.chip.on{background:var(--ac);color:#fff}
 .leg{display:flex;gap:16px;font-size:12px;color:var(--mu);margin-top:10px}.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.cr{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 58px;gap:6px;font-size:12.5px;padding:9px 0;border-bottom:.5px solid var(--ln);text-align:right}.cr .cl{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}.cr.hd{color:var(--mu);font-size:11px;text-transform:capitalize}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 58px;gap:6px;font-size:12.5px;padding:9px 0;border-bottom:.5px solid var(--ln);text-align:right}.cr .cl{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}.cr.hd{opacity:1;color:var(--mu);font-size:11px;text-transform:capitalize}
 .sec{padding:0}.sec summary{display:flex;align-items:center;padding:16px 18px;cursor:pointer;list-style:none;font-weight:600}.sec summary::-webkit-details-marker{display:none}
 .sec summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(-45deg);margin-left:12px;transition:transform .2s}.sec[open] summary::after{transform:rotate(45deg)}
 .sv{margin-left:auto;font-weight:400;color:var(--mu)}.sb{padding:0 18px 12px}
@@ -161,6 +161,33 @@ nav.nop .pill{opacity:0}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--fill);border-top-color:var(--ac);animation:sp .7s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes sp{to{transform:rotate(360deg)}}
 .tsh .ps>h1{display:none}.tsh .ps{margin-top:0}
 .chk.i>i svg{stroke:var(--onac)}
+.ptg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ptl{border:0;font:inherit;text-align:left;background:var(--bg);color:var(--tx);border-radius:20px;padding:10px;box-shadow:0 0 0 1px var(--ln);position:relative}
+.ptl.on{box-shadow:0 0 0 2.5px var(--ac)}
+.ptl small{display:block;font-size:13.5px;font-weight:600;margin:9px 3px 2px;color:var(--tx)}
+.pth{display:block;height:46px;border-radius:13px;padding:11px;background:radial-gradient(closest-side at 24% 20%,rgba(var(--acr),.4),transparent),radial-gradient(closest-side at 82% 80%,rgba(var(--bcr),.34),transparent),linear-gradient(145deg,var(--hg1),var(--hg2) 60%,var(--hg3))}
+.pth b{display:block;width:52%;height:9px;border-radius:5px;background:#fff}.pth i{display:block;width:30%;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin-top:6px}
+.ptr{display:flex;align-items:center;gap:7px;background:var(--card);border-radius:12px;padding:7px 9px;margin-top:7px}.ptr svg{width:20px;height:20px}.ptr em{margin-left:auto;width:34px;height:15px;border-radius:9px;background:var(--ac)}
+.pdots{display:flex;margin-left:auto;margin-right:8px}.pdots i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}.pdots i+i{margin-left:-6px}
+.ctb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ctb button{border:0;font:inherit;font-size:13px;font-weight:500;color:var(--tx);background:var(--fill);border-radius:14px;padding:10px 4px 9px;min-height:44px}.ctb button.on{box-shadow:0 0 0 2px var(--ac) inset}.ctb i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 1px var(--ln)}
+.csw{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0;margin:14px 0 2px;justify-items:center}.csw button{width:44px;height:44px;border-radius:50%;border:7px solid var(--card);background-clip:padding-box!important;padding:0}
+.csl{display:block;margin-top:14px;font-size:13px;color:var(--mu)}.csl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:2px 0 0;background:none}
+.csl input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--trk);box-shadow:0 0 0 1px var(--ln) inset}
+.csl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-6px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 5px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12)}
+#cs0{--trk:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}#cs1{--trk:linear-gradient(90deg,#8a8a8a,hsl(var(--h,80) 100% 50%))}#cs2{--trk:linear-gradient(90deg,#000,#888,#fff)}
+.cbx .f{text-transform:uppercase}.cbx .btn{color:var(--ac)}
+.cr.hd{opacity:1!important}.sl:focus{outline:0}.mgr{background:var(--card);border-radius:22px;margin-top:12px;overflow:hidden}.mgr .mi{background:none;border-radius:0;margin:0;padding:11px 14px;min-height:58px}.mgr .mi+.mi{border-top:.5px solid var(--ln)}.mgr .mi i{background:var(--tint);color:var(--ac)}.mgr .mi.d i{background:rgba(255,69,58,.14);color:var(--dn)}.mgr .mi:active{background:var(--fill)}
+.emp{text-align:center;padding:26px 22px 20px}.emp>i,.drop>i{display:flex;width:58px;height:58px;border-radius:20px;background:var(--tint);color:var(--ac);align-items:center;justify-content:center;margin:0 auto 14px}.emp>i svg,.drop>i svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.emp>b{display:block;font-size:19px;letter-spacing:-.01em}.emp p{color:var(--mu);font-size:14.5px;line-height:1.45;margin:6px 0 0}.emp .btn{width:100%;margin-top:14px}.emp .btn.s{margin-top:10px}.emp .link{margin:4px auto 0;color:var(--ac)}
+.drop{border:1.5px dashed var(--ln);padding:30px 16px}
+.pnr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:.5px solid var(--ln)}.pnr:last-child{border:0}.pnr span{flex:1;font-size:15px;margin-left:4px}.pnr .ib{width:40px;height:40px}.pnr .ib.add{background:var(--tint)}
+.psh{display:flex;gap:14px;align-items:center}.psh b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}.psh small{display:block;color:var(--mu);font-size:13.5px;margin-top:3px;line-height:1.4}
+.psi{width:46px;height:46px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--ac)}.psi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.psi.g{background:rgba(48,180,90,.16);color:var(--up)}.psi.w{background:rgba(255,159,10,.16);color:var(--or)}.psi .spin{margin:0;vertical-align:0}
+.psb{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0 16px}.psb span{font-size:12px;color:var(--mu);text-align:center}.psb span.on{color:var(--tx);font-weight:600}.psb em{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-bottom:7px}.psb u{display:block;height:100%;border-radius:3px;background:var(--ac);transition:width .5s ease}.psb .on u{animation:pul 1.4s ease-in-out infinite}@keyframes pul{50%{opacity:.5}}
+.pfw{position:relative;margin-top:8px}.pfw .fi{margin:0}.pfw .ib{position:absolute;right:4px;top:50%;margin-top:-20px;width:40px;height:40px;background:none}
+.otr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0 10px}.otr b{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.big.sm+.mu{margin-top:5px}.row.nw span:last-child{white-space:nowrap}.row>span:last-child{text-align:right}
+#dbtn:disabled{background:var(--fill);color:var(--mu);opacity:1}
+.item{gap:12px}.sl .ps:first-child{margin-top:6px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}.hero::before{animation:none}}
 
 /* ===== Visualizzazioni ===== */
@@ -170,7 +197,7 @@ nav.nop .pill{opacity:0}
 .ps{margin-top:32px}.ps>h1{font-size:21px;font-weight:700;letter-spacing:-.022em;text-transform:none;color:var(--tx);margin:0 0 10px 4px}
 .card{border-radius:22px}
 .lc{touch-action:pan-y;-webkit-user-select:none;user-select:none;overflow:visible}
-.xh{stroke:var(--mu);stroke-width:1;opacity:0;pointer-events:none}.hd{opacity:0;pointer-events:none}
+.xh{stroke:var(--mu);stroke-width:1;opacity:0;pointer-events:none}:not(.cr).hd{opacity:0;pointer-events:none}
 .tip{background:var(--tipbg);color:var(--tx);box-shadow:0 8px 28px -8px rgba(0,0,0,.4),0 0 0 .5px var(--ln);font-weight:600;padding:7px 11px}
 .tip.rich{padding:9px 12px;border-radius:14px;min-width:132px;font-weight:400}
 .tip.rich .tt{font-size:11.5px;color:var(--mu);margin-bottom:4px}
@@ -228,22 +255,22 @@ button.gs{border:0;background:none;font:inherit}
 .tut .btn{max-width:380px;position:relative}
 
 /* ---------- Paga+: nero e lime ---------- */
-:root{--ac:#4d7a00;--ac2:#6f9e00;--tint:rgba(77,122,0,.12);--onac:#fff;--lime:#C6F432}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(198,244,50,.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}}
-:root[data-theme="dark"]{--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(198,244,50,.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}
+:root{--acr:198,244,50;--bcr:255,122,89;--brand:#C6F432;--onbr:#0E0E0E;--ac:#4d7a00;--ac2:#6f9e00;--tint:rgba(77,122,0,.12);--onac:#fff;--lime:#C6F432}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(var(--acr),.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--bg:#000;--card:#141414;--ac:#C6F432;--ac2:#9fd61a;--tint:rgba(var(--acr),.14);--onac:#0E0E0E;--nav:rgba(12,12,12,.9);--fill:rgba(255,255,255,.08)}
 .btn,.mc.on,.chip.on,.yr .chip.on,.mi i{color:var(--onac)}
 .mi i svg{stroke:currentColor}
 .di.on .ck::after{border-color:var(--onac)}
 .hero{background:linear-gradient(145deg,var(--hg1,#26330c) 0%,var(--hg2,#141414) 58%,var(--hg3,#0b0b0b) 100%)}
-.hero::before{background:radial-gradient(closest-side at 30% 30%,rgba(198,244,50,.26),transparent 62%),radial-gradient(closest-side at 74% 70%,rgba(198,244,50,.12),transparent 60%),radial-gradient(closest-side at 64% 22%,rgba(255,255,255,.08),transparent 58%)}
-.tic,.lav{background:var(--hg1,#141414);border:1.5px solid var(--hgb,rgba(198,244,50,.55));box-shadow:0 24px 44px -24px var(--ac)}
+.hero::before{background:radial-gradient(closest-side at 30% 30%,rgba(var(--acr),.26),transparent 62%),radial-gradient(closest-side at 78% 74%,rgba(var(--bcr),.2),transparent 60%),radial-gradient(closest-side at 64% 22%,rgba(255,255,255,.08),transparent 58%)}
+.tic,.lav{background:var(--hg1,#141414);border:1.5px solid var(--hgb,rgba(var(--acr),.55));box-shadow:0 24px 44px -24px var(--ac)}
 .tic svg,.lav svg{stroke:var(--hgs,#C6F432)}
-.tic.lg{background:none;border:0;box-shadow:0 24px 44px -20px rgba(198,244,50,.45);border-radius:36px;overflow:hidden}.tic.lg .plogo{width:124px;height:124px}
+.tic.lg{background:none;border:0;box-shadow:0 24px 44px -20px rgba(var(--acr),.45);border-radius:36px;overflow:hidden}.tic.lg .plogo{width:124px;height:124px}
 .pbrand{display:flex;align-items:center;gap:10px;margin:0 4px}.pbrand .plogo{width:34px;height:34px;flex:none}
 .pchip i{background:var(--ac);color:var(--onac)}
-.hero{box-shadow:0 16px 34px -20px rgba(198,244,50,.35)}
+.hero{box-shadow:0 16px 34px -20px rgba(var(--acr),.35)}
 .sw.on{background:var(--ac)}
-.lav{box-shadow:0 14px 30px -16px rgba(198,244,50,.45)}
+.lav{box-shadow:0 14px 30px -16px rgba(var(--acr),.45)}
 
 /* ---------- Micro-interazioni Paga+ ---------- */
 .big .pd{display:inline-block;animation:npop .5s cubic-bezier(.2,1.4,.4,1) both}
@@ -259,7 +286,7 @@ button.gs{border:0;background:none;font:inherit}
 .toast .ti{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;margin-right:8px;vertical-align:-4px;font-size:12px;font-weight:700}
 .toast .ti.ok{background:var(--ac);color:var(--onac)}.toast .ti.er{background:#ff453a;color:#fff}.toast.er.on{animation:tshk .42s}@keyframes tshk{0%,100%{transform:translate(-50%,0)}20%,60%{transform:translate(calc(-50% - 9px),0)}40%,80%{transform:translate(calc(-50% + 9px),0)}}
 .skl{background:var(--card);border-radius:18px;padding:16px;margin-top:4px}
-.skl div{height:12px;border-radius:6px;margin:9px 0;background:linear-gradient(90deg,var(--fill) 0%,rgba(198,244,50,.18) 50%,var(--fill) 100%);background-size:200% 100%;animation:skm 1.1s linear infinite}
+.skl div{height:12px;border-radius:6px;margin:9px 0;background:linear-gradient(90deg,var(--fill) 0%,rgba(var(--acr),.18) 50%,var(--fill) 100%);background-size:200% 100%;animation:skm 1.1s linear infinite}
 @keyframes skm{to{background-position:-200% 0}}
 .shtx{background:linear-gradient(90deg,var(--mu,#8e8e93) 0%,var(--mu,#8e8e93) 35%,var(--tx,#fff) 50%,var(--mu,#8e8e93) 65%,var(--mu,#8e8e93) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:skm 1.6s linear infinite}
 .addb svg{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.addb.op svg{transform:rotate(135deg)}
@@ -269,7 +296,7 @@ button.gs{border:0;background:none;font:inherit}
 .big.eyw{animation:bblur .4s ease}@keyframes bblur{from{opacity:0;transform:translateY(4px)}}
 .di .ck{transition:background .2s,border-color .2s}.di.on .ck{animation:ckp .32s cubic-bezier(.2,1.5,.4,1)}@keyframes ckp{50%{transform:scale(1.18)}}
 .di.on .ck::after{animation:ckd .26s .05s both}@keyframes ckd{from{opacity:0;transform:rotate(45deg) translate(-1px,-1px) scale(.2)}}
-@media(prefers-reduced-motion:reduce){.big .pd,.bsw,.okp,.okp i,.okp path,.skl div,.shtx,.eye.eyw svg,.big.eyw,.di.on .ck,.di.on .ck::after,.toast.er.on{animation:none!important}.okp path{stroke-dashoffset:0}.shtx{color:inherit!important;background:none}}
+@media(prefers-reduced-motion:reduce){.psb .on u{animation:none}.big .pd,.bsw,.okp,.okp i,.okp path,.skl div,.shtx,.eye.eyw svg,.big.eyw,.di.on .ck,.di.on .ck::after,.toast.er.on{animation:none!important}.okp path{stroke-dashoffset:0}.shtx{color:inherit!important;background:none}}
 
 /* ---------- Ritocchi grafici: leggibilita', tocco, colori dei grafici ---------- */
 :root{--dn:#d1281f;--mu:#6c6c72;--s1:#4D7A00;--s2:#E8862A;--s3:#1478C8;--s4:#A3A3AC;--s5:#A0185F;--s7:#1478C8}
@@ -296,6 +323,8 @@ const P=s=>parseFloat(s.replace(/\./g,"").replace(",","."));
 let priv=false;try{priv=localStorage.getItem("priv")=="1"}catch(e){}
 const EF=n=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR",useGrouping:"always"});
 const E=n=>n==null||isNaN(n)?"–":priv?"•••• €":EF(n);
+/* dove stanno i dati: su Android il backup di sistema puo' copiarli nell'account Google dell'utente */
+const DOVE=(()=>{try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()}catch(e){return false}})()?"I dati stanno sul telefono e, se lo usi, nel backup del tuo account Google.":"I dati restano solo su questo telefono.";
 const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
 function hap(p){try{if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
 function togPriv(){priv=!priv;try{localStorage.setItem("priv",priv?"1":"0")}catch(e){}hap();heroLast=null;draw();document.querySelectorAll(".hero .eye,.hero .big").forEach(e=>{e.classList.remove("eyw");void e.offsetWidth;e.classList.add("eyw")})}
@@ -612,12 +641,12 @@ function spark(vs){vs=vs.filter(v=>v!=null);if(vs.length<3||priv)return"";const 
   return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:.35"/><stop offset="1" style="stop-color:#fff;stop-opacity:0"/></linearGradient></defs><path class="ar" d="${smooth(p)}L${W-2},${H}L2,${H}Z" fill="url(#gsp)"/><path class="ln" pathLength="1" d="${smooth(p)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
 const ring=(p,c)=>{p=Math.max(0,Math.min(100,p||0));return`<svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.915"/><circle class="pr" cx="18" cy="18" r="15.915" pathLength="100" stroke="${c}" stroke-dasharray="${p.toFixed(1)} 100"/></svg>`};
 const avail=a=>{if(!a||a.length<3)return null;const tot=a.length>=4?(a[0]||0)+(a[1]||0):a[0];return tot>0?last(a)/tot*100:null};
-const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"],["scatti","Scatti di anzianità"],["trag","Prossimi traguardi"],["fprev","Previsione ferie"]];
-const HOME0=["hero","check","disp","trag"],TOOLS=["anni","media","crescita","prev","ot","cmp","fprev","tfr","scatti"];
+const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"],["scatti","Scatti di anzianità"],["trag","Prossimi traguardi"],["fprev","Previsione ferie"],["tred","Tredicesima"],["andam","Andamento"]];
+const HOME0=["hero","check","disp","trag"],TOOLS=["fprev","ot","sim","tred","tfr","andam","cmp","prev","scatti"],TOPN=5,TDS={fprev:"Quante ore avrai a dicembre",ot:"Quanto vale un'ora in più",sim:"Dal lordo annuo al netto",tfr:"Quanto hai accumulato",tred:"Quanto prendi e perché",andam:"Netto, lordo e paga base nel tempo",cmp:"Due mesi fianco a fianco",prev:"Netto e TFR a fine anno",scatti:"Quando arriva il prossimo"};
 let pan=[];try{pan=JSON.parse(localStorage.getItem("pan")||"[]")}catch(e){}
 if(!Array.isArray(pan))pan=[];pan=pan.filter(p=>p&&SECS.some(x=>x[0]==p.id));SECS.forEach(x=>{if(!pan.some(p=>p.id==x[0]))pan.push({id:x[0],on:HOME0.includes(x[0])})});
 try{if(localStorage.getItem("panV")!="2"){pan=HOME0.map(id=>({id,on:true})).concat(SECS.filter(x=>!HOME0.includes(x[0])).map(x=>({id:x[0],on:false})));localStorage.setItem("panV","2");localStorage.setItem("pan",JSON.stringify(pan))}}catch(e){}
-const savePan=()=>{try{localStorage.setItem("pan",JSON.stringify(pan))}catch(e){}};
+const savePan=()=>{pan=pan.filter(p=>p.on).concat(pan.filter(p=>!p.on));try{localStorage.setItem("pan",JSON.stringify(pan))}catch(e){}};
 const ps=(t,b)=>`<div class="ps"><h1>${t}</h1>${b}</div>`;
 const monthly=()=>slips.filter(s=>!s.tipo&&s.m).slice().reverse();
 const smooth=p=>p.map((q,i)=>{if(!i)return`M${q[0]},${q[1]}`;const a=p[i-2]||p[i-1],b=p[i-1],d=p[i+1]||q,k=.18;return`C${b[0]+(q[0]-a[0])*k},${b[1]+(q[1]-a[1])*k} ${q[0]-(d[0]-b[0])*k},${q[1]-(d[1]-b[1])*k} ${q[0]},${q[1]}`}).join("");
@@ -631,7 +660,7 @@ const permA=s=>s.perm&&s.perm.length?s.perm:s.rol||[];
 const permL=s=>s.perm&&s.perm.length?"Permessi PAR":s.rol&&s.rol.length?"Permessi ROL":"Permessi";
 function sDisp(){const s=slips.find(x=>x.ferie.length||x.perm.length||(x.rol||[]).length)||slips[0];
   return ps("Ferie e permessi · "+lab(s).toLowerCase(),`<div class="grid"><div class="card"><div class="rcd"><div><div class="k">Ferie</div><div class="v"${cu(last(s.ferie),"n")}>${fmt(last(s.ferie))}</div></div>${avail(s.ferie)!=null?ring(avail(s.ferie),"var(--ac)"):""}</div><div class="mu">ore${gg(last(s.ferie))}</div></div>
-  <div class="card"><div class="rcd"><div><div class="k">${permL(s)}</div><div class="v"${cu(last(permA(s)),"n")}>${fmt(last(permA(s)))}</div></div>${avail(permA(s))!=null?ring(avail(permA(s)),"var(--or)"):""}</div><div class="mu">ore${avail(permA(s))!=null?" · "+fmt(Math.round(avail(permA(s))))+"% disponibile":""}</div></div></div>${fpForecast(s,1)}`)}
+  <div class="card"><div class="rcd"><div><div class="k">${permL(s)}</div><div class="v"${cu(last(permA(s)),"n")}>${fmt(last(permA(s)))}</div></div>${avail(permA(s))!=null?ring(avail(permA(s)),"var(--b2,var(--s2))"):""}</div><div class="mu">ore${avail(permA(s))!=null?" · "+fmt(Math.round(avail(permA(s))))+"% disponibile":""}</div></div></div>${fpForecast(s,1)}`)}
 function sFprev(){const s=slips.find(x=>x.ferie.length||x.perm.length||(x.rol||[]).length)||slips[0];const f=fpForecast(s);return ps("Previsione ferie e permessi",f||`<div class="card mu">Serve una busta con le ore di ferie e permessi.</div>`)}
 /* Ferie e permessi: previsione a fine anno e avvisi sulle scadenze */
 function fpParts(a){if(!a||a.length<3)return null;const q=a.length>=4?{ap:a[0],mat:a[1],god:a[2],sal:a[a.length-1]}:{ap:null,mat:a[0],god:a[1],sal:a[a.length-1]};return [q.mat,q.god,q.sal].every(v=>v!=null&&isFinite(v))?q:null}
@@ -648,7 +677,7 @@ function godY(s,g,start){if(start==1)return g(s)[2];let t=0;const f=(y,m)=>slips
 function fpForecast(s,onlyW){
   const m=s.m||0;if(m<1||m>12)return"";const r=12-m,h=v=>fmt(Math.round(v*10)/10)+" ore"+gg(v),rows=[],warn=[];
   const one=(nome,G,isFerie)=>{const a=G(s),q=fpParts(a);if(!q||a.length<4)return;const{r:acc,start}=accr(s,G,isFerie),gy=godY(s,G,start),fine=q.sal+acc*r;
-    rows.push(`<div class="gh"><span>${nome}</span><span></span></div><div class="row"><span>Ne maturi in media</span><span>${fmt(Math.round(acc*10)/10)} ore al mese</span></div>`+(r?`<div class="row"><span>A dicembre, se non ne usi altre</span><span>${h(fine)}</span></div>`:"")+(gy!=null?`<div class="row"><span>Usate nel ${s.y}</span><span>${h(gy)}</span></div>`:""));
+    rows.push(`<div class="gh"><span>${nome}</span><span></span></div><div class="row"><span>Ne maturi in media</span><span>${fmt(Math.round(acc*10)/10)} ore al mese</span></div>`+(r?`<div class="row nw"><span>A dicembre, se non ne usi altre</span><span>${h(fine)}</span></div>`:"")+(gy!=null?`<div class="row"><span>Usate nel ${s.y}</span><span>${h(gy)}</span></div>`:""));
     if(isFerie&&q.ap>0&&start==1){const apLeft=Math.max(0,q.ap-q.god);if(apLeft>0.5)warn.push(["w",`Ferie degli anni passati: ${h(apLeft)} ancora da usare`,`Per legge le ferie oltre le due settimane dell'anno vanno godute entro 18 mesi dalla fine dell'anno in cui maturano: per quelle del ${s.y-1} di solito entro il 30 giugno ${s.y+1}. Il tuo contratto può prevedere regole diverse.`])}
     if(isFerie&&m>=9&&gy!=null){const due=(cfg.hd||8)*10;if(gy<due)warn.push(["w",`Quest'anno hai usato ${h(gy)} di ferie`,`Per legge almeno due settimane (circa ${fmt(due)} ore) vanno godute nell'anno in cui maturano. Restano ${12-m} mesi.`]);else warn.push(["g","Due settimane di ferie dell'anno già godute",`Hai usato ${h(gy)} nel ${s.y}.`])}
     if(isFerie&&r&&fine>(cfg.hd||8)*30)warn.push(["w","A fine anno avresti molte ferie da parte",`Se non ne usi, a dicembre saresti a ${h(fine)}: conviene programmarle.`])};
@@ -713,7 +742,7 @@ function sTfr(){
   const T="TFR accumulato",D=tfrData();
   if(!D.length)return ps(T,`<div class="card mu">Nessun dato TFR. Ricarica le buste dalla scheda Carica: il TFR si legge dal riquadro T.F.R. della busta.</div>`);
   const L=D.slice().reverse().find(o=>o.az!=null)||D[D.length-1],az=L.az||0,co=L.co,mx=Math.max(...D.map(o=>(o.az||0)+o.co),1),st=Math.ceil(D.length/7);
-  return ps(T,`<div class="card"><div class="k">TFR totale accumulato</div><div class="big sm"${cu(az+co)}>${E(az+co)}</div><div class="mu">al ${lab(L.s)}</div>
+  return ps(T,`<div class="card"><div class="k">TFR totale accumulato</div><div class="big sm"${cu(az+co)}>${E(az+co)}</div><div class="mu">a ${lab(L.s).toLowerCase()}</div>
   <div class="grid" style="margin-top:14px"><div><div class="k"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s1);margin-right:6px"></i>In azienda</div><div class="v" style="font-size:20px">${E(az)}</div></div>
   <div><div class="k"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s3);margin-right:6px"></i>Fondo pensione</div><div class="v" style="font-size:20px">${E(co)}</div></div></div>
   <div class="cw"><div class="stk">${D.map((o,n)=>`<div class="sc" style="--i:${n};height:${Math.max(3,((o.az||0)+o.co)/mx*100)}%" data-t="${lab(o.s)} · Azienda ${E(o.az||0)} · Fondo ${E(o.co)}" onclick="tip(event)">${o.co>0?`<i style="flex:${o.co} 1 0;background:var(--s3)"></i>`:""}${(o.az||0)>0?`<i style="flex:${o.az} 1 0;background:var(--s1)"></i>`:""}</div>`).join("")}</div><div class="tip"></div></div>
@@ -724,20 +753,20 @@ function sTrag(){const ns=slips.find(x=>x.nsc),D=tfrData(),L=D.length?(D.slice()
   if(L)R.push(`<div class="item" onclick="toolOpen('tfr')"><span>TFR accumulato</span><span style="text-align:right">${E((L.az||0)+L.co)}<br><span class="mu">al ${sh(L.s)}</span></span></div>`);
   return R.length?ps("Prossimi traguardi",`<div class="card">${R.join("")}</div>`):""}
 function sOt(){const os=slips.find(x=>(x.voci||[]).some(r=>/straordin/i.test(r[0])))||slips.find(x=>(x.voci||[]).some(r=>r[2]))||slips[0];return ps("Calcolo straordinario",osec(os))}
-function sCmp(){return ps("Confronto buste",cmpOn?cmp()+`<button class="btn s" style="margin-top:12px" onclick="cmpOn=false;draw()">Chiudi confronto</button>`:`<button class="btn s" onclick="cmpOn=true;draw()">Confronta buste</button>`)}
+function sCmp(){return ps("Confronto buste",sx=="tool"?cmp():cmpOn?cmp()+`<button class="btn s" style="margin-top:12px" onclick="cmpOn=false;draw()">Chiudi confronto</button>`:`<button class="btn s" onclick="cmpOn=true;draw()">Confronta buste</button>`)}
 const SF={check:sCheck,prev:sPrev,hero:sHero,anni:sAnni,disp:sDisp,media:sMedia,crescita:sCrescita,tfr:sTfr,ot:sOt,cmp:sCmp,scatti:sScatti,trag:sTrag,fprev:sFprev};
 function overview(){
-  if(!slips.length)return`<div class="card" style="text-align:center;padding:28px 20px"><div style="font-weight:600;font-size:17px">Nessuna busta caricata</div><div class="mu" style="margin-top:6px">Tocca <b style="color:var(--ac)">＋ Carica</b> in alto a destra per aggiungere le tue buste paga.</div></div>`;
+  if(!slips.length)return`<div class="card emp"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12.5 17v-6M9.8 13.4l2.7-2.7 2.7 2.7"/></svg></i><b>Aggiungi la tua prima busta</b><p>Paga+ legge il PDF e ti spiega netto, trattenute, ferie e TFR. ${DOVE}</p><button class="btn" onclick="navTo('up')">Carica un PDF</button>${PS()?`<button class="btn s" onclick="portalOpen()">Scaricale dal portale aziendale</button>`:""}<button class="link" onclick="bkOpen()">Ho un backup da ripristinare</button></div>`;
   const on=pan.filter(p=>p.on);
-  return bkBanner()+(on.length?on.map(p=>SF[p.id]()).join(""):`<div class="card mu">Tutti i riquadri sono nascosti. Apri il menu e scegli Modifica panoramica.</div>`);
+  return bkBanner()+(on.length?on.map(p=>SF[p.id]()).join(""):`<div class="card mu">Tutti i riquadri sono nascosti. Apri il menu e scegli Riquadri della Home.</div>`);
 }
 function editSheet(){
-  const eye=o=>`<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${o?"":'<path d="M4 4l16 16"/>'}</svg>`,ch=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-  return`<div class="sheet"><div class="sh2"><button onclick="panReset()">Ripristina</button><b>Modifica</b><button onclick="closeUI()">Fine</button></div>
-  <div class="sl"><div class="mu" style="margin:0 6px 12px">Tocca l'occhio per mostrare o nascondere un riquadro e le frecce per cambiarne l'ordine.</div>
-  ${pan.map((p,i)=>`<div class="di er ${p.on?"":"off"}"><button class="ib" onclick="panTog('${p.id}')" aria-label="Mostra o nascondi">${eye(p.on)}</button><span class="dl">${SECS.find(x=>x[0]==p.id)[1]}</span><span style="margin-left:auto;display:flex;gap:6px"><button class="ib" ${i?"":"disabled"} onclick="panMove('${p.id}',-1)" aria-label="Sposta su">${ch("M6 15l6-6 6 6")}</button><button class="ib" ${i<pan.length-1?"":"disabled"} onclick="panMove('${p.id}',1)" aria-label="Sposta giù">${ch("M6 9l6 6 6-6")}</button></span></div>`).join("")}</div></div>`}
-function panTog(id){const p=pan.find(x=>x.id==id);p.on=!p.on;savePan();draw()}
-function panMove(id,d){const i=pan.findIndex(x=>x.id==id),j=i+d;if(j<0||j>=pan.length)return;[pan[i],pan[j]]=[pan[j],pan[i]];savePan();draw()}
+  const nm=p=>SECS.find(x=>x[0]==p.id)[1],ch=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  return`<div class="sheet"><div class="sh2"><button onclick="panReset()">Ripristina</button><b>Riquadri della Home</b><button onclick="closeUI()">Fine</button></div>
+  <div class="sl"><div class="ps"><h1>In Home</h1><div class="card" style="padding:4px 14px">${(on=>on.length?on.map((p,i)=>`<div class="pnr"><button class="ib" onclick="panTog('${p.id}')" aria-label="Nascondi ${nm(p)}">${ch("M6 12h12")}</button><span>${nm(p)}</span><button class="ib" ${i?"":"disabled"} onclick="panMove('${p.id}',-1)" aria-label="Sposta su">${ch("M6 15l6-6 6 6")}</button><button class="ib" ${i<on.length-1?"":"disabled"} onclick="panMove('${p.id}',1)" aria-label="Sposta giù">${ch("M6 9l6 6 6-6")}</button></div>`).join(""):'<div class="mu" style="padding:14px 0">Nessun riquadro: aggiungine uno qui sotto.</div>')(pan.filter(p=>p.on))}</div></div>
+  <div class="ps"><h1>Da aggiungere</h1><div class="card" style="padding:4px 14px">${pan.filter(p=>!p.on&&!["anni","media","crescita"].includes(p.id)).map(p=>`<div class="pnr"><button class="ib add" onclick="panTog('${p.id}')" aria-label="Aggiungi ${nm(p)}">${ch("M12 6v12M6 12h12")}</button><span>${nm(p)}</span></div>`).join("")}</div></div></div></div>`}
+function panTog(id){const i=pan.findIndex(x=>x.id==id),[p]=pan.splice(i,1);p.on=!p.on;pan.splice(pan.filter(x=>x.on).length,0,p);savePan();hap();draw()}
+function panMove(id,d){const i=pan.findIndex(x=>x.id==id),j=i+d;if(j<0||j>=pan.length||!pan[j].on)return;[pan[i],pan[j]]=[pan[j],pan[i]];savePan();hap();draw()}
 function panReset(){pan=HOME0.map(id=>({id,on:true})).concat(SECS.filter(x=>!HOME0.includes(x[0])).map(x=>({id:x[0],on:false})));savePan();draw()}
 function editOpen(){mo=false;em=true;drawO()}
 const GC=[["Retribuzione",/retribuzione|stipendio|paga base|minimo|contingenza|scatt|superminimo|edr|aumento ccnl/i],["Straordinari",/straordin|maggiorazion|notturn/i],["Assenze retribuite",/permess|ferie|malattia|infortun|maternit|congedo|festivit/i],["Premi e indennità",/./]];
@@ -763,7 +792,7 @@ function otInit(s){
   const h=p=>{const r=so.find(r=>new RegExp("\\b"+p+"%").test(r[0]));return r&&r[3]?r[3]:0};
   const iv=(s.tratt||[]).find(r=>/ivs|contribut\w*\s+inps/i.test(r[0])&&r[2]&&r[1]);
   const ip=iv?iv[1]/iv[2]*100:9.19,ad=s.lordo?tot((s.tratt||[]).filter(r=>/addiz/i.test(r[0])))/lE(s)*100:2;
-  ot={base:base?+base.toFixed(4):"",h25:h(25),h50:h(50),h100:h(100),pct:+(ip+23+ad).toFixed(1)};otId=s.id;
+  ot={base:base?+base.toFixed(4):"",h25:h(25),h50:h(50),h100:h(100),pct:+(ip+(1-ip/100)*aliq()+ad).toFixed(1)};otId=s.id;
 }
 const otRes=o=>{const l=(+o.base||0)*((+o.h25||0)*1.25+(+o.h50||0)*1.5+(+o.h100||0)*2),n=l*(1-(+o.pct||0)/100);return[l,n,n*12]};
 function otCalc(){const g=k=>document.getElementById("ot-"+k).value;ot={base:g("base"),h25:g("h25"),h50:g("h50"),h100:g("h100"),pct:g("pct")};const r=otRes(ot);["l","n","y"].forEach((k,i)=>document.getElementById("ot-"+k).textContent=E(r[i]))}
@@ -771,14 +800,14 @@ function osec(s){
   if(otId!=s.id)otInit(s);
   const so=(s.voci||[]).filter(r=>/straordin/i.test(r[0])),r0=otRes(ot);
   const inp=([l,k])=>`<div class="row"><span>${l}</span><input class="f" id="ot-${k}" aria-label="${l}" type="number" inputmode="decimal" step="any" value="${ot[k]}" oninput="otCalc()"></div>`;
-  return`<details class="card sec"><summary onclick="this.parentNode.classList.add('an')"><span>Straordinari</span><span class="sv">${so.length?E(tot(so)):"Simulatore"}</span></summary><div class="sb">
+  return`<div class="card">
   ${so.length?`<div class="gh"><span>In ${lab(s)}</span><span>${E(tot(so))}</span></div>`+so.map(r=>`<div class="row"><span class="rl">${r[0]} ${gs(r[0])}</span><span>${r[3]?fmt(r[3])+" h · ":""}${E(r[1])}</span></div>`).join(""):""}
-  <div class="gh"><span>Simulatore</span><span></span></div>
+  <div class="gh"><span>Quanto prendi se fai…</span><span></span></div>
   ${[["Tariffa oraria base (€)","base"],["Ore al +25%","h25"],["Ore al +50%","h50"],["Ore al +100%","h100"],["Trattenute stimate (%)","pct"]].map(inp).join("")}
-  <div class="row"><span>Lordo extra</span><b id="ot-l" style="font-weight:600">${E(r0[0])}</b></div>
-  <div class="row"><span>Netto stimato</span><b id="ot-n" style="font-weight:600">${E(r0[1])}</b></div>
+  <div class="otr"><span>In tasca, circa</span><b id="ot-n">${E(r0[1])}</b></div>
+  <div class="row"><span>Lordo</span><b id="ot-l" style="font-weight:600">${E(r0[0])}</b></div>
   <div class="row"><span>Netto annuo a questo ritmo</span><b id="ot-y" style="font-weight:600">${E(r0[2])}</b></div>
-  <div class="mu" style="padding-top:8px">Stima: contributi + IRPEF 23% + addizionali. Il netto reale dipende dal tuo scaglione, modifica la percentuale se serve.</div></div></details>`;
+  <div class="mu" style="padding-top:8px">Stima con contributi, addizionali e IRPEF al ${aliq()}%, lo scaglione in cui cadono i tuoi guadagni in più. Puoi cambiare la percentuale.</div></div>`;
 }
 const oS={};let an="";
 const cur=()=>slips.find(x=>x.id==sel)||slips[0];
@@ -833,11 +862,17 @@ function annual(){
 /* Riepilogo annuale da confrontare con la Certificazione Unica e da usare per il 730 */
 const R730=[["irpef","IRPEF trattenuta",/irpef/i],["areg","Addizionale regionale",/addiz[\w.']*\s*(le\s*)?reg/i],["acom","Addizionale comunale",/addiz[\w.']*\s*(le\s*)?com/i],["fp","Fondo pensione",/cometa|fondo\s*pens|previdenza\s*compl|fonchim|fondapi|laborfonds|byblos|arco\b|fonte\b/i],["contr","Contributi a tuo carico",/inps|ivs|contribut|f\.?a\.?p\b/i],["sind","Quote sindacali",/sindacal|c\.?g\.?i\.?l|c\.?i\.?s\.?l|u\.?i\.?l\b/i]];
 function r730(S){const o={lordo:0,netto:0};R730.forEach(r=>o[r[0]]=0);S.forEach(s=>{o.lordo+=lE(s)||0;o.netto+=s.netto||0;(s.tratt||[]).forEach(t=>{const r=R730.find(r=>r[2].test(t[0]));if(r)o[r[0]]+=+t[1]||0})});return o}
-function riep730(y,S,NM){if(!S.length)return"";const o=r730(S),miss=Math.max(0,NM-S.length);
+/* Mesi senza busta tra l'assunzione e l'ultima busta caricata */
+function missing(y){const M=monthly();if(!M.length)return[];const l=M[M.length-1],h=slips.map(s=>s.ass).filter(Boolean).sort()[0],f=h?h.split("-").map(Number):[M[0].y,M[0].m],o=[];
+  for(let a=f[0],m=f[1];a*12+m<=l.y*12+l.m;m==12?(a++,m=1):m++)if((!y||a==y)&&!M.some(s=>s.y==a&&s.m==m))o.push({y:a,m,t:MN[m-1].toLowerCase()+" "+a});
+  if(slips.some(s=>s.tipo=="13a"))for(let a=f[0];a<=l.y;a++)if((!y||a==y)&&(a<l.y||l.m==12)&&!slips.some(s=>s.y==a&&s.tipo=="13a"))o.push({y:a,m:13,t:"tredicesima "+a});
+  return o.sort((a,b)=>b.y*13+b.m-a.y*13-a.m)}
+const missTxt=a=>a.slice(0,6).map(x=>x.t).join(", ")+(a.length>6?` e altre ${a.length-6}`:"");
+function riep730(y,S,NM){if(!S.length)return"";const o=r730(S),mm=missing(y),miss=mm.length;
   return`<div class="card"><div class="k">Riepilogo ${y} per il 730</div><div class="mu" style="margin:2px 0 8px">Somme delle buste caricate, da confrontare con la Certificazione Unica che ti dà l'azienda.</div>
   <div class="row"><span>Lordo dell'anno</span><span>${E(o.lordo)}</span></div>${R730.filter(r=>o[r[0]]>0).map(r=>`<div class="row"><span>${r[1]}</span><span>${E(o[r[0]])}</span></div>`).join("")}
   <div class="row"><span><b>Netto ricevuto</b></span><span><b>${E(o.netto)}</b></span></div>
-  ${miss?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Mancano ${miss} ${miss==1?"busta":"buste"} del ${y}</b><small>I totali sono parziali: carica le buste mancanti per un confronto completo.</small></span></div>`:""}
+  ${miss?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Mancano ${miss} ${miss==1?"busta":"buste"} del ${y}</b><small>${missTxt(mm)}. I totali sono parziali.</small></span></div>`:""}
   <div class="mu" style="margin:8px 0">Nella CU il reddito imponibile è il lordo meno i contributi a tuo carico: i valori possono differire per conguagli, rimborsi e voci esenti.</div>
   <button class="btn s" style="width:100%" onclick="riepShare(${+y})">Condividi il riepilogo</button></div>`}
 async function riepShare(y){const S=slips.filter(s=>s.y==y).sort((a,b)=>ord(a)-ord(b)),o=r730(S),f=v=>N2(v)+" €";
@@ -849,12 +884,13 @@ function setModel(k){model=k;draw()}
 function setDef(){defM=defM==model?"auto":model;try{localStorage.setItem("defModel",defM)}catch(e){}draw()}
 function load(){
   const ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  return`<div class="ps"><h1>Tipo di busta</h1><div class="card" style="padding:4px 18px">${MODELS.map(m=>`<div class="op" onclick="setModel('${m[0]}')"><span><b>${m[1]}</b><small>${m[2]}${defM==m[0]?" · Predefinito":""}</small></span>${model==m[0]?ck:""}</div>`).join("")}
-  <div class="op" onclick="setDef()"><span><b>Usa come predefinito</b><small>Selezionato ogni volta che apri Carica</small></span><span class="sw ${defM==model?"on":""}"></span></div></div></div>
-  <div class="ps"><h1>Carica</h1><label class="drop">Tocca per scegliere uno o più PDF<br><span class="mu">I dati restano solo su questo telefono</span>
+  return`<label class="drop"><i><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></i>Scegli uno o più PDF<br><span class="mu">${DOVE}</span>
   <input type="file" accept="application/pdf" multiple hidden onchange="upload(this.files)"></label>
   <div class="mu" style="margin-top:14px">${msg}</div>
-  <div class="mu" style="margin-top:14px">Funziona con PDF digitali, non con scansioni o foto. Se un campo non viene riconosciuto puoi correggerlo a mano nel Dettaglio. Con "Auto-riconoscimento" l'app prova i formati e sceglie il migliore.${NSHARE()?"<br><br>Puoi anche aprire la busta da un'altra app (il portale aziendale, l'email, i file) e toccare <b>Condividi → Paga+</b>: viene letta e salvata subito.":""}</div></div>`}
+  ${PS()?`<div class="card" style="padding:4px 18px"><div class="op" onclick="portalOpen()"><span><b>Scaricale dal portale aziendale</b><small>Paga+ le cerca e le carica da solo</small></span>${CHEV}</div></div>`:""}
+  <details class="card sec" ${oS.fmt?"open":""} ontoggle="oS.fmt=this.open"><summary onclick="this.parentNode.classList.add('an')"><span>Formato della busta</span><span class="sv">${{auto:"Automatico",zucchetti:"Zucchetti",generico:"Altro"}[model]}</span></summary><div class="sb">${MODELS.map(m=>`<div class="op" onclick="setModel('${m[0]}')"><span><b>${m[1]}</b><small>${m[2]}${defM==m[0]?" · Predefinito":""}</small></span>${model==m[0]?ck:""}</div>`).join("")}
+  <div class="op" onclick="setDef()"><span><b>Usa come predefinito</b><small>Selezionato ogni volta che apri Carica</small></span><span class="sw ${defM==model?"on":""}"></span></div></div></details>
+  <div class="mu" style="margin:14px 6px">Funziona con i PDF digitali, non con scansioni o foto. Se un dato manca puoi correggerlo nel Dettaglio.${NSHARE()?" Puoi anche aprire la busta in un'altra app e toccare <b>Condividi → Paga+</b>.":""}</div>`}
 const IC={ov:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/>',home:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',year:'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 const NAV=[["ov","Home"],["home","Dettaglio"],["year","Annuale"]],TT={ov:"Panoramica",home:"Dettaglio",year:"Annuale",up:"Carica"};let lt=null;
 let mo=false,dm=false,em=false,bm=false,ss=false,dsel=new Set(),dc=false,tmT=null;
@@ -868,28 +904,24 @@ function drawO(){
   const el=document.getElementById("o");if(!el)return;let h="",st=0;
   try{const q=el.querySelector(".sl");if(q&&lastSx==sx)st=q.scrollTop}catch(e){}
   if(mo){const n=slips.length,ys=new Set(slips.map(x=>x.y)).size,p=curProf();
-    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div class="pbrand"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="#C6F432" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="#0E0E0E" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:26px;font-weight:700;letter-spacing:-.03em">Paga+</div></div>
+    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div class="pbrand"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:26px;font-weight:700;letter-spacing:-.03em">Paga+</div></div>
     <button class="pchip" onclick="sxOpen('prof')" aria-label="Cambia profilo"><i>${esc(p.name.slice(0,1).toUpperCase())}</i>${esc(p.name)}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--mu)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mu" style="margin:-4px 4px 12px">${n?`${n} ${n==1?"busta":"buste"} · ${ys} ${ys>1?"anni":"anno"}`:"Nessuna busta salvata"}</div>`
-    +MI("fq='';fo=null;sxOpen('find')","Cerca voce","Trova una voce in tutte le buste",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')
-    +MI("simOpen()","Simulatore netto","Dal lordo annuo al netto",'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/>')
-    +MI("sxOpen('tools')","Strumenti","Confronti, previsioni, TFR, straordinari",'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>')+MI("sxOpen('exp')","Esporta","PDF o tabella per Excel",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>')
-    +MI("editOpen()","Modifica panoramica","Mostra, nascondi e riordina",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')
-    +MI("bkOpen()","Backup","Salva o ripristina i dati",'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4 4 0 0 1-.5 9"/><path d="M12 12v8M9 17l3 3 3-3"/>')
-    +MI("secOpen()","Sicurezza","PIN, cifratura e biometria",'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')
-    +(PS()?MI("portalOpen()","Portale aziendale","Scarica le buste in automatico",'<path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5M12 9v.5"/>'):"")
-    +MI("sxOpen('cfg')","Impostazioni","Tema, mensilità, ore al giorno",'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>')
-    +MI("delOpen()","Elimina buste","Seleziona e cancella",'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',"d")+`</aside>`}
+    +`<div class="mgr">`+MI("sxOpen('tools')","Strumenti","Ferie, straordinari, simulatore, TFR",'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>')+MI("fq='';fo=null;sxOpen('find')","Cerca voce","Trova una voce in tutte le buste",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')
+    +(PS()?MI("portalOpen()","Portale aziendale","Scarica le buste in automatico",'<path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5M12 9v.5"/>'):"")+MI("sxOpen('exp')","Esporta","PDF o tabella per Excel",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>')+`</div><div class="mgr">`
+    +MI("editOpen()","Riquadri della Home","Mostra, nascondi e riordina",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')+MI("bkOpen()","Backup","Salva o ripristina i dati",'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4 4 0 0 1-.5 9"/><path d="M12 12v8M9 17l3 3 3-3"/>')+MI("secOpen()","Sicurezza","PIN, cifratura e biometria",'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')
+    +MI("sxOpen('cfg')","Impostazioni","Colori, mensilità, ore al giorno",'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>')+MI("delOpen()","Elimina buste","Seleziona e cancella",'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',"d")+`</div>`+`</aside>`}
   if(dm)h+=delSheet();if(em)h+=editSheet();if(bm)h+=bkSheet();if(ss)h+=secSheet();if(sx&&SX[sx])h+=SX[sx]();if(gl)h+=gloCard();
-  const k=(mo?"m":"")+sx,same=lastK==k;el.innerHTML=h;lastSx=sx;lastK=k;
+  const k=(mo?"m":"")+sx,same=lastK==k;el.innerHTML=h;lastSx=sx;lastK=k;el.querySelectorAll(".sl").forEach(x=>x.tabIndex=0);
   if(same)el.querySelectorAll(".sheet,.drawer,.scrim").forEach(x=>x.style.animation="none");
   try{if(st){const q=el.querySelector(".sl");if(q)q.scrollTop=st}}catch(e){}
   try{document.body.style.overflow=mo||dm||em||bm||ss||sx||lk?"hidden":""}catch(e){}
 }
 let tool=null;function toolOpen(k){tool=k;sx="tool";mo=false;drawO()}
-function toolsSheet(){return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Strumenti</b><span style="min-width:78px"></span></div><div class="sl"><div class="card" style="padding:4px 18px">${TOOLS.map(k=>`<div class="item" onclick="toolOpen('${k}')"><span>${SECS.find(x=>x[0]==k)[1]}</span><span class="mu">›</span></div>`).join("")}</div><div class="mu" style="margin:10px 6px 0">Puoi anche mettere uno strumento fisso in Home da Menu → Modifica panoramica.</div></div></div>`}
+function toolsSheet(){const it=k=>`<div class="item" onclick="${k=="sim"?"simOpen()":`toolOpen('${k}')`}"><span>${k=="sim"?"Simulatore netto":SECS.find(x=>x[0]==k)[1]}${TDS[k]?`<br><span class="mu">${TDS[k]}</span>`:""}</span>${CHEV}</div>`,cd=a=>`<div class="card" style="padding:4px 18px">${a.map(it).join("")}</div>`;
+  return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Strumenti</b><span style="min-width:78px"></span></div><div class="sl"><div class="ps"><h1>I più utili</h1>${cd(TOOLS.slice(0,TOPN))}</div><div class="ps"><h1>Storico e confronti</h1>${cd(TOOLS.slice(TOPN))}</div><div class="mu" style="margin:10px 6px 0">Puoi anche mettere uno strumento fisso in Home da Menu → Riquadri della Home.</div></div></div>`}
 function toolSheet(){let b="";try{b=slips.length&&SF[tool]?SF[tool]():""}catch(e){b=""}return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('tools')">Indietro</button><b>${(SECS.find(x=>x[0]==tool)||[0,""])[1]}</b><button onclick="closeUI()">Fine</button></div><div class="sl tsh">${b||'<div class="card mu">Carica almeno una busta.</div>'}</div></div>`}
-const SX={tools:toolsSheet,tool:toolSheet,portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
+const SX={tools:toolsSheet,tool:toolSheet,col:colSheet,portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
 function menu(){mo=true;drawO()}
 function closeUI(){if(sx=="portal"||sx=="plog"){portalStop();plogStop()}mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
 function delOpen(){mo=false;dm=true;dsel=new Set();dc=false;drawO()}
@@ -930,8 +962,8 @@ function pickImport(){document.getElementById("imp").click();bm=false;mo=false;d
 async function doBackup(){
   mo=false;bm=false;drawO();
   if(!slips.length){toast("Nessuna busta da salvare");return}
-  const d=new Date(),p=n=>String(n).padStart(2,"0"),pr=curProf(),name=`cedolino-backup-${pr.id=="p0"?"":pr.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"}${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
-  const txt=JSON.stringify({app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))},null,1);
+  const d=new Date(),p=n=>String(n).padStart(2,"0"),pr=curProf(),name=`paga-plus-backup-${pr.id=="p0"?"":pr.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"}${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+  const txt=await bkPayload();
   try{if(await shareFile(name,txt,"application/json","Backup Paga+")){try{localStorage.setItem("lastBk",d.toISOString())}catch(e){}okPop("Backup pronto");draw()}}catch(e){toast("Backup non riuscito","er")}
 }
 async function doImport(inp){
@@ -963,7 +995,7 @@ function widgetUpd(){const P=PS();if(!P||!P.setWidget)return;
   const fs=slips.find(x=>(x.ferie||[]).length||permA(x).length),h=v=>v==null?null:fmt(Math.round(v*10)/10);
   const fe=fs?[h(last(fs.ferie))!=null?"Ferie "+h(last(fs.ferie))+" ore":"",h(last(permA(fs)))!=null?permL(fs).replace("Permessi ","Perm. ")+" "+h(last(permA(fs)))+" ore":""].filter(Boolean).join(" · "):"";
   const hide=pin||priv;
-  try{P.setWidget({netto:s?(hide?"•••• €":EF(s.netto)):"—",sub:s?(hide?"Netto nascosto · apri Paga+":"Netto di "+lab(s).toLowerCase()):"Apri Paga+ e carica una busta",ferie:pin?"":fe})}catch(e){}}
+  try{P.setWidget({netto:s?(hide?"•••• €":EF(s.netto)):"—",sub:s?(hide?"Netto nascosto · apri Paga+":"Netto di "+lab(s).toLowerCase()):"Apri Paga+ e carica una busta",ferie:pin?"":fe,acc:fitC(curPal()[2],"#0E0E0E",4.5)})}catch(e){}}
 /* ---------- Backup automatico mensile (Android, cartella Download/Paga+) ---------- */
 const abOn=()=>{try{return localStorage.getItem("autoBkOff")!="1"}catch(e){return true}};
 async function bkPayload(){const d=new Date(),pr=curProf(),plain={app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))};
@@ -1087,7 +1119,7 @@ function secSheet(){
   <div class="op ${on&&!(bn&&!bo)?"":"na"}" onclick="secBio()"><span><b>Accesso biometrico</b><small>${bsub}</small></span><span class="sw ${bo?"on":""}"></span></div>
   ${on?`<div class="op" onclick="closeUI();setTimeout(lockNow,250)"><span><b>Blocca ora</b><small>L'app si blocca anche dopo 1 minuto in background</small></span>${chev}</div>`:""}
   </div></div>
-  <div class="mu" style="margin:14px 8px">${sec&&sec.wk?"Con il PIN attivo le buste salvate su questo telefono sono cifrate: senza PIN non si possono leggere.":"Attivando il PIN le buste salvate su questo telefono vengono cifrate."} I file di backup e quelli esportati restano invece in chiaro: conservali con cura. Se dimentichi il PIN, l'unico modo per reimpostarlo è cancellare i dati dell'app, quindi fai un backup.</div>
+  <div class="mu" style="margin:14px 8px">${sec&&sec.wk?"Con il PIN attivo le buste salvate su questo telefono sono cifrate: senza PIN non si possono leggere.":"Attivando il PIN le buste salvate su questo telefono vengono cifrate."} Con il PIN anche i backup sono cifrati, e per ripristinarli serve lo stesso PIN. I PDF e le tabelle esportate restano invece in chiaro. Se dimentichi il PIN non c'è modo di recuperarlo: segnalo in un posto sicuro.</div>
   </div></div>`}
 function secPin(){if(!sec){startLock("set1");return}
   startLock("verify",async()=>{
@@ -1109,7 +1141,7 @@ if(document.addEventListener){
 /* ================= Funzioni nuove ================= */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pn=v=>{v=String(v).trim();if(!v)return null;if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=parseFloat(v);return isFinite(n)?n:null};
-const iv=v=>v==null?"":String(v).replace(".",",");
+const iv=v=>v==null?"":String(typeof v=="number"?Math.round(v*100)/100:v).replace(".",",");
 const CHEV='<span class="chev"></span>';
 let sx=null,lastSx=null,lastK=null;
 function sxOpen(k){mo=false;sx=k;drawO()}
@@ -1159,15 +1191,74 @@ async function pdfOpen(id){
 function pdfSheet(){return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>PDF originale</b><button onclick="pdfShare()">Condividi</button></div><div class="sl" id="pdfv"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Apertura…</div></div></div>`}
 async function pdfShare(){if(!pv||!pv.bytes){toast("PDF non disponibile");return}try{await shareFile(/\.pdf$/i.test(pv.name)?pv.name:pv.name+".pdf",pv.bytes,"application/pdf","Busta paga")}catch(e){toast("Condivisione non riuscita")}}
 /* ---------- impostazioni e tema ---------- */
-const ACCS=[["Lime",null],["Viola","#7d5cf0","#a24be8","#c04bd0"],["Verde","#18a070","#0f9aa0","#0b7fb0"],["Arancione","#f0802a","#f0503c","#e0407a"],["Rosa","#e8508f","#b04be8","#7d5cf0"]];
+/* Abbinamenti: a=principale, b=secondario, d=sfondo scuro, l=sfondo chiaro. Tutto il resto si calcola, sempre leggibile */
+const PALS=[["lime","Lime","#C6F432","#FF7A59","#000000","#F3F5EE"],["oceano","Oceano","#4CC9F0","#FFB84D","#05101A","#EEF5FA"],["ametista","Ametista","#B79CFF","#FF9EC4","#0D0917","#F5F2FC"],["smeraldo","Smeraldo","#34D399","#F6C453","#04120C","#EEF7F2"],["tramonto","Tramonto","#FF9F5A","#FF6FA5","#140A07","#FCF3EC"],["fucsia","Fucsia","#FF6FB5","#6CCBFF","#13070E","#FCF0F6"],["oro","Oro","#E9C46A","#7CC4C4","#100D05","#F9F5E9"],["ghiaccio","Ghiaccio","#E4E9F2","#7FB0FF","#0B0D11","#F1F3F7"]];
+const hx=c=>{const n=parseInt(String(c).slice(1),16);return[n>>16&255,n>>8&255,n&255]},toH=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
+const mixC=(a,b,t)=>{const x=hx(a),y=hx(b);return toH(x.map((v,i)=>v+(y[i]-v)*t))};
+const lumC=c=>{const[r,g,b]=hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const conC=(a,b)=>{const x=lumC(a),y=lumC(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const isHex=v=>/^#[0-9a-f]{6}$/i.test(v||"");
+/* schiarisce o scurisce un colore finche' si legge sullo sfondo dato */
+function toHsl(c){const[r,g,b]=hx(c).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4;return[Math.round(h*60),d?Math.round(d/(1-Math.abs(2*l-1))*100):0,Math.round(l*100)]}
+function hsl(h,S,L){S/=100;L/=100;const f=n=>{const k=(n+h/30)%12;return 255*(L-S*Math.min(L,1-L)*Math.max(-1,Math.min(k-3,9-k,1)))};return toH([f(0),f(8),f(4)])}
+function fitC(c,bg,min,tint){const up=lumC(bg)<.18,ok=k=>conC(k,bg)>=min&&(!tint||conC(k,mixC(bg,k,.14))>=min);if(conC(c,bg)>=min&&(!tint||conC(c,mixC(bg,c,.14))>=4))return c;
+  const[h,S,L]=toHsl(c);for(let l=L;l>=0&&l<=100;l+=up?2:-2){const k=hsl(h,S,l);if(ok(k))return k}return up?"#FFFFFF":"#000000"}
+/* distanza tra colori, anche per chi confonde rosso e verde */
+const lab3=a=>{const l=a.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=Math.cbrt(.4122*l[0]+.5363*l[1]+.0815*l[2]),M=Math.cbrt(.2119*l[0]+.6807*l[1]+.1074*l[2]),S=Math.cbrt(.0883*l[0]+.2817*l[1]+.63*l[2]);return[.2105*L+.7936*M-.0041*S,1.978*L-2.4286*M+.4506*S,.0259*L+.7828*M-.8087*S]};
+const deut=a=>[.625*a[0]+.375*a[1],.7*a[0]+.3*a[1],.3*a[1]+.7*a[2]],dst=(a,b)=>{const f=(x,y)=>{const p=lab3(x),q=lab3(y);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])},x=hx(a),y=hx(b);return Math.min(f(x,y),f(deut(x),deut(y)))};
+const isDk=()=>cfg.theme=="dark"||(cfg.theme!="light"&&(()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return true}})());
+if(!cfg.pal)cfg.pal=["lime","ametista","smeraldo","tramonto","fucsia"][cfg.acc]||"lime";
+if(cfg.cust&&!["a","b","d","l"].every(k=>isHex(cfg.cust[k])))cfg.cust=null;
+const curPal=()=>{if(cfg.pal=="cust"&&cfg.cust){const c=cfg.cust;return["cust","I tuoi colori",c.a,c.b,c.d,c.l]}return PALS.find(x=>x[0]==cfg.pal)||PALS[0]};
+function theme(P,dk){const bg=dk?P[4]:P[5],W="#FFFFFF",K="#000000",tx=dk?W:"#0B0B0C",card=dk?mixC(bg,W,.08):mixC(bg,W,.82),
+  ac=fitC(P[2],card,4.5,1),on=conC("#0E0E0E",ac)>=conC(W,ac)?"#0E0E0E":W;
+  let mu=mixC(tx,card,.4);for(let t=.4;t>0&&Math.min(conC(mu,card),conC(mu,bg))<4.6;t-=.03)mu=mixC(tx,card,t);
+  const pool=dk?["#3FA9F5","#FF7A59","#E6E6EB","#FF5FA8","#FFC83D","#2FD1A5","#9B8CFF","#C6F432"]:["#1478C8","#C65A11","#7A7A84","#A0185F","#8A6A00","#0B7F63","#5B3FD0","#4D7A00"];
+  const g=[fitC(P[2],card,3)],pick=()=>pool.map(c=>[Math.min(...g.map(x=>dst(x,c))),c]).sort((a,b)=>b[0]-a[0])[0][1],s2=fitC(P[3],card,3);
+  g.push(dst(g[0],s2)>=.09?s2:pick());while(g.length<5)g.push(pick());
+  const rg=c=>hx(c).join(","),v={"--bg":bg,"--card":card,"--tx":tx,"--mu":mu,"--ac":ac,"--ac2":dk?fitC(mixC(ac,K,.16),card,4.5):ac,"--tint":`rgba(${rg(ac)},.14)`,"--onac":on,"--acr":rg(P[2]),"--bcr":rg(P[3]),"--brand":P[2],"--onbr":conC("#0E0E0E",P[2])>=4?"#0E0E0E":W,
+    "--ln":`rgba(${rg(tx)},.14)`,"--fill":`rgba(${rg(tx)},.08)`,"--nav":`rgba(${rg(dk?mixC(bg,W,.05):mixC(bg,W,.6))},.92)`,"--tipbg":dk?mixC(bg,W,.18):W,
+    "--hg1":mixC("#0F0F10",P[2],.2),"--hg2":mixC(mixC("#121213",P[3],.05),dk?bg:"#121213",.2),"--hg3":"#0B0B0C","--hgs":fitC(P[2],"#1A1A1A",4.5),"--hgb":`rgba(${rg(P[2])},.5)`};
+  ["--s1","--s2","--s3","--s4","--s5"].forEach((k,i)=>v[k]=g[i]);v["--s7"]=g[2];if(!dk){v["--up"]="#157A33";v["--ok"]="#157A33"}else{v["--up"]="#30d158";v["--ok"]="#30d158"}v["--b2"]=s2;return v}
 function applyTheme(){
-  try{const r=document.documentElement,a=ACCS[cfg.acc]||ACCS[0];
-    if(cfg.theme=="light"||cfg.theme=="dark")r.setAttribute("data-theme",cfg.theme);else if(r.getAttribute("data-theme")&&window.self===window.top)r.removeAttribute("data-theme");
-    const set=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
-    if(a[1]){const h=a[1],n=parseInt(h.slice(1),16);set("--ac",h);set("--ac2",a[2]);set("--tint",`rgba(${n>>16},${n>>8&255},${n&255},.15)`);set("--hg1",a[1]);set("--hg2",a[2]);set("--hg3",a[3]);set("--onac","#fff");set("--hgs","#fff");set("--hgb","transparent")}
-    else["--ac","--ac2","--tint","--hg1","--hg2","--hg3","--onac","--hgs","--hgb"].forEach(k=>set(k,null));
+  try{const r=document.documentElement,dk=isDk(),v=theme(curPal(),dk);
+    r.setAttribute("data-theme",dk?"dark":"light");r.style.colorScheme=dk?"dark":"light";
+    Object.keys(v).forEach(k=>r.style.setProperty(k,v[k]));
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",v["--bg"]));
+    const C=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;if(C&&C.setStyle){const q=C.setStyle({style:dk?"DARK":"LIGHT"});if(q&&q.catch)q.catch(()=>{})}
   }catch(e){}}
-function setCfg(k,v){cfg[k]=v;saveCfg();if(k=="theme"||k=="acc")applyTheme();hap();lt=null;draw()}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(cfg.theme=="auto")applyTheme()})}catch(e){}
+/* ---------- schermata Colori ---------- */
+let cT="a";
+const cvS=(P,dk)=>{const v=theme(P,dk);return Object.keys(v).map(k=>k+":"+v[k]).join(";")};
+function setPal(k){cfg.pal=k;saveCfg();applyTheme();hap();drawO();palDone()}
+function palDone(){clearTimeout(palDone.t);palDone.t=setTimeout(()=>{try{widgetUpd()}catch(e){}},500)}
+function custGo(){if(cfg.pal!="cust"){if(!cfg.cust){const P=curPal();cfg.cust={a:P[2],b:P[3],d:P[4],l:P[5]}}cfg.pal="cust"}saveCfg();applyTheme()}
+const cK=()=>cT=="s"?(isDk()?"d":"l"):cT;
+function setCol(hex,full){if(!isHex(hex))return;custGo();let c=hex.toUpperCase();if(cT=="s"){const[h,S,L]=toHsl(c),dk=isDk();c=hsl(h,Math.min(S,dk?70:80),dk?Math.min(L,14):Math.max(L,90));cfg.cust[dk?"l":"d"]=hsl(h,S?(dk?45:50):0,dk?96:5)}
+  cfg.cust[cK()]=c;saveCfg();applyTheme();palDone();if(full)drawO();else colUI()}
+function colSl(){const g=i=>+document.getElementById("cs"+i).value,L=g(2),dk=isDk();setCol(hsl(g(0),g(1),cT=="s"?(dk?L*.14:90+L*.1):L));document.getElementById("cs1").style.setProperty("--h",g(0))}
+function colUI(){const P=curPal(),c=cfg.cust?cfg.cust[cK()]:cT=="a"?P[2]:cT=="b"?P[3]:P[isDk()?4:5],e=document.getElementById("chex"),n=document.getElementById("cnote");if(e&&document.activeElement!=e)e.value=c;
+  document.querySelectorAll("[data-ct]").forEach(b=>{const k=b.dataset.ct;b.querySelector("i").style.background=k=="a"?P[2]:k=="b"?P[3]:P[isDk()?4:5]});
+  if(n){const v=theme(P,isDk());n.textContent=cT=="a"&&v["--ac"]!=P[2]?"Nei testi uso una tonalità un po' più "+(isDk()?"chiara":"scura")+", così si legge bene.":cT=="s"?"Lo sfondo resta "+(isDk()?"scuro":"chiaro")+": per cambiare usa Tema qui sopra.":""}}
+function colAuto(){custGo();const[h,S,L]=toHsl(cfg.cust.a);cfg.cust.b=hsl((h+(S<12?0:150))%360,S<12?70:Math.max(60,Math.min(95,S)),68);cfg.cust.d=hsl(h,S<12?8:45,5);cfg.cust.l=hsl(h,S<12?10:50,96);saveCfg();applyTheme();hap();palDone();drawO()}
+function colSheet(){const dk=isDk(),P=curPal(),raw=cT=="a"?P[2]:cT=="b"?P[3]:P[dk?4:5],[h,S,L]=toHsl(raw),l=cT=="s"?Math.round(dk?L/.14:(L-90)*10):L;
+  const sw=["#C6F432","#34D399","#2EC4B6","#4CC9F0","#3B82F6","#7C5CFF","#B79CFF","#FF6FB5","#FF5A5F","#FF9F5A","#E9C46A","#E4E9F2"];
+  const mini=(X,k)=>`<button class="ptl${cfg.pal==k?" on":""}" style="${cvS(X,dk)}" onclick="${k=="cust"&&!cfg.cust?"custGo();drawO()":`setPal('${k}')`}" aria-pressed="${cfg.pal==k}"><span class="pth"><b></b><i></i></span><span class="ptr"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--fill)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--s1)" stroke-width="5" stroke-dasharray="60 88" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--fill)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--b2)" stroke-width="5" stroke-dasharray="40 88" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><em></em></span><small>${X[1]}</small></button>`;
+  const seg=`<div class="seg">${[["auto","Automatico"],["light","Chiaro"],["dark","Scuro"]].map(o=>`<button class="${cfg.theme==o[0]?"on":""}" onclick="cfg.theme='${o[0]}';saveCfg();applyTheme();hap();drawO()">${o[1]}</button>`).join("")}</div>`;
+  return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('cfg')">Indietro</button><b>Colori</b><button onclick="closeUI();lt=null;draw()">Fine</button></div><div class="sl">
+  <div class="ps"><h1>Tema</h1><div class="card">${seg}</div></div>
+  <div class="ps"><h1>Abbinamenti</h1><div class="ptg">${PALS.map(X=>mini(X,X[0])).join("")}</div></div>
+  <div class="ps"><h1>I tuoi colori</h1><div class="card cbx"><div class="ctb">${[["a","Principale",P[2]],["b","Secondario",P[3]],["s","Sfondo",P[dk?4:5]]].map(o=>`<button data-ct="${o[0]}" class="${cT==o[0]?"on":""}" onclick="cT='${o[0]}';drawO()"><i style="background:${o[2]}"></i>${o[1]}</button>`).join("")}</div>
+  ${cT!="s"?`<div class="csw">${sw.map(c=>`<button style="background:${c}" onclick="setCol('${c}',1)" aria-label="Colore ${c}"></button>`).join("")}</div>`:""}
+  <label class="csl"><span>Tinta</span><input type="range" id="cs0" min="0" max="359" value="${h}" oninput="colSl()"></label>
+  <label class="csl"><span>Intensità</span><input type="range" id="cs1" min="0" max="100" value="${S}" style="--h:${h}" oninput="colSl()"></label>
+  <label class="csl"><span>Luminosità</span><input type="range" id="cs2" min="0" max="100" value="${l}" oninput="colSl()"></label>
+  <div class="row"><span>Codice colore</span><input class="f" id="chex" value="${raw}" maxlength="7" autocapitalize="characters" autocomplete="off" aria-label="Codice colore" onchange="const v=this.value.trim();setCol(v[0]=='#'?v:'#'+v,1);if(!isHex(v[0]=='#'?v:'#'+v)){toast('Codice non valido','er');drawO()}"></div>
+  <div class="mu" id="cnote" style="min-height:18px;margin-top:6px"></div>
+  <button class="btn s" style="width:100%;margin-top:8px" onclick="colAuto()">Abbina gli altri colori al principale</button></div></div>
+  <div class="mu" style="margin:4px 6px 0">I testi si adattano da soli per restare leggibili. Rosso, arancione e verde degli avvisi non cambiano. L'icona dell'app sul telefono resta lime.</div></div></div>`}
+function setCfg(k,v){cfg[k]=v;saveCfg();if(k=="theme"||k=="pal")applyTheme();hap();lt=null;draw()}
 function cfgSheet(){
   const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button class="${cfg[k]==o[0]?"on":""}" onclick="setCfg('${k}',${typeof o[0]=="string"?"'"+o[0]+"'":o[0]})">${o[1]}</button>`).join("")}</div>`;
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Impostazioni</b><span style="min-width:78px"></span></div><div class="sl">
@@ -1175,8 +1266,7 @@ function cfgSheet(){
   <div class="opc"><b>Ore di una giornata</b><small>Serve a convertire ferie e permessi da ore a giorni</small>${seg("hd",[[6,"6"],[7,"7"],[7.5,"7,5"],[8,"8"]])}</div>
   <div class="opc"><b>Mensilità all'anno</b><small>Con 14 l'app gestisce anche la quattordicesima</small>${seg("mens",[[13,"13"],[14,"14"]])}</div></div></div>
   <div class="ps"><h1>Aspetto</h1><div class="card" style="padding:4px 18px">
-  <div class="opc"><b>Tema</b><small>Automatico segue le impostazioni del telefono</small>${seg("theme",[["auto","Automatico"],["light","Chiaro"],["dark","Scuro"]])}</div>
-  <div class="opc"><b>Colore</b><small>${ACCS[cfg.acc]?ACCS[cfg.acc][0]:"Lime"}</small><div class="sws">${ACCS.map((a,i)=>`<button class="${cfg.acc==i?"on":""}" style="background:${a[1]?`linear-gradient(145deg,${a[1]},${a[2]})`:"#C6F432"}" onclick="setCfg('acc',${i})" aria-label="${a[0]}"></button>`).join("")}</div></div></div></div>
+  <div class="op" onclick="sxOpen('col')"><span><b>Tema e colori</b><small>${curPal()[1]} · ${{auto:"automatico",light:"chiaro",dark:"scuro"}[cfg.theme]||"scuro"}</small></span><span class="pdots"><i style="background:var(--s1)"></i><i style="background:var(--b2)"></i></span>${CHEV}</div></div></div>
   <div class="ps"><h1>Altro</h1><div class="card" style="padding:4px 18px">
   <div class="op" onclick="setCfg('bkRem',!cfg.bkRem)"><span><b>Promemoria backup</b><small>Ti avvisa in Home se non fai un backup da 30 giorni</small></span><span class="sw ${cfg.bkRem?"on":""}"></span></div>
   <div class="op" onclick="closeUI();tutOpen()"><span><b>Rivedi il tutorial</b><small>Il giro delle funzioni dell'app</small></span>${CHEV}</div></div></div>
@@ -1289,7 +1379,7 @@ function sCheck(){const s=slips.find(x=>!x.tipo&&x.m);return s?ps("Cosa è cambi
 /* ---------- previsioni ---------- */
 function sPrev(){
   const M=monthly();if(M.length<2)return"";const L=M[M.length-1],Y=L.y,inY=slips.filter(s=>s.y==Y),last=M.filter(s=>s.netto!=null).slice(-6),avg=last.reduce((t,s)=>t+s.netto,0)/(last.length||1);
-  const rem=12-L.m,py=slips.filter(s=>s.y==Y-1),est=t=>{if(inY.some(s=>s.tipo==t))return 0;const o=py.find(s=>s.tipo==t);return o&&o.netto?o.netto:avg};
+  const rem=12-L.m,py=slips.filter(s=>s.y==Y-1),est=t=>{if(inY.some(s=>s.tipo==t))return 0;const o=py.find(s=>s.tipo==t);const q=t=="13a"&&tred();return q&&q.netto?q.netto:o&&o.netto?o.netto:avg};
   const x13=est("13a"),x14=cfg.mens==14?est("14a"):0,sofar=inY.reduce((t,s)=>t+(s.netto||0),0),end=sofar+avg*rem+x13+x14;
   const D=tfrData(),tl=D.length?D[D.length-1]:null,tcur=tl?(tl.az||0)+tl.co:null,qs=M.map(s=>s.tf&&s.tf.qm).filter(v=>v>0).slice(-6);let q=qs.length?qs.reduce((a,b)=>a+b,0)/qs.length:null;
   if(q==null&&D.length>2){const a=D[0],b=D[D.length-1],mm=(b.s.y-a.s.y)*12+(b.s.m-a.s.m);if(mm>0)q=((b.az||0)+b.co-(a.az||0)-a.co)/mm}
@@ -1309,6 +1399,31 @@ function netCalc(ral,o){
   const ti=imp>0&&imp<=15000&&lorda>det-75?1200:0;
   const irpef=Math.max(0,lorda-det-ult),addz=imp*o.add/100,netto=imp-irpef-addz+bonus+ti;
   return{contr,imp,irpef,addz,bonus:bonus+ti,netto,mese:netto/o.mens}}
+const irpefL=i=>Math.min(i,28000)*.23+Math.max(0,Math.min(i,50000)-28000)*.33+Math.max(0,i-50000)*.43;
+/* contributi obbligatori in percentuale, presi dalla busta (IVS, CIGS...) */
+function cPct(s){const r=(s&&s.tratt||[]).filter(r=>/contribut/i.test(r[0])&&!/cometa|fondo|e\.?b\.?m/i.test(r[0])&&r[2]>0),t=r.reduce((t,x)=>t+x[1]/x[2]*100,0);return t>5&&t<12?t:9.19}
+/* imponibile IRPEF dell'anno stimato dagli ultimi 12 mesi, tredicesima compresa */
+function annImp(){const M=monthly().filter(s=>s.lordo).slice(-12);if(!M.length)return null;const b=slips.find(s=>s.elTot>0),av=M.reduce((t,s)=>t+lE(s),0)/M.length,c=cPct(M[M.length-1])/100;return{mesi:av*12*(1-c),tred:(b?b.elTot:av)*(1-c)*(cfg.mens-12)}}
+const aliq=()=>{const a=annImp(),i=a?a.mesi+a.tred:0;return i>50000?43:i>28000?33:23};
+function tred(){const L=monthly().slice(-1)[0];if(!L)return null;const y=L.y,sl=slips.find(s=>s.y==y&&s.tipo=="13a"),b=slips.find(s=>s.elTot>0),v=(L.voci||[]).find(r=>/^retribuzione$/i.test(r[0])),base=b?b.elTot:v?v[1]:null;if(!base)return sl?{y,sl}:null;
+  const h=slips.map(s=>s.ass).filter(Boolean).sort()[0];let m=12;if(h){const[a,mm,d]=h.split("-").map(Number);if(a==y)m=Math.max(0,13-mm-(d>16?1:0));else if(a>y)m=0}
+  const c=cPct(L),lordo=base*m/12,con=lordo*c/100,imp=lordo-con,a=annImp(),i0=a?a.mesi:0,ir=irpefL(i0+imp)-irpefL(i0);return{y,sl,m,base,lordo,con,c,ir,netto:imp-ir}}
+function sTred(){const t=tred(),T="Tredicesima";if(!t)return ps(T,`<div class="card mu">Serve almeno una busta mensile con la paga base.</div>`);
+  const R=(l,v)=>`<div class="row"><span>${l}</span><span>${v}</span></div>`,s=t.sl,gl=s?lE(s):null,df=s&&t.lordo&&gl!=null?gl-t.lordo:null;
+  let h="";if(s)h+=`<div class="card"><div class="k">Tredicesima ${t.y}, dalla tua busta</div><div class="big sm"${cu(s.netto)}>${E(s.netto)}</div><div class="mu">netto ricevuto</div><div style="margin-top:8px">${R("Lordo",E(gl))}${R("Trattenute",E(tE(s)))}</div>${df!=null?`<div class="chk ${Math.abs(df)<=Math.max(5,t.lordo*.01)?"g":"w"}" style="padding-top:12px"><i><svg viewBox="0 0 24 24">${CKI[Math.abs(df)<=Math.max(5,t.lordo*.01)?"g":"w"]}</svg></i><span><b>${Math.abs(df)<=Math.max(5,t.lordo*.01)?"Il lordo è quello atteso":`${E(Math.abs(df))} ${df<0?"in meno":"in più"} del previsto`}</b><small>Attesi ${E(t.lordo)}: paga base per ${t.m} mesi su 12${df<-5?". Assenze lunghe non retribuite possono ridurla":""}</small></span></div>`:""}</div>`;
+  else h+=`<div class="card"><div class="k">Tredicesima ${t.y} stimata</div><div class="big sm"${cu(t.netto)}>${E(t.netto)}</div><div class="mu">netto indicativo</div><div style="margin-top:8px">${R("Paga base mensile",E(t.base))}${R("Mesi maturati",t.m+" su 12")}${R("Lordo",E(t.lordo))}${R(`Contributi (${fmt(Math.round(t.c*100)/100)}%)`,"−"+E(t.con))}${R("IRPEF","−"+E(t.ir))}</div></div>`;
+  return ps(T,h+`<div class="mu" style="margin:12px 6px 0">Il netto è più basso di un mese normale perché sulla tredicesima non si applicano le detrazioni. ${s?"":"Stima: fondo pensione, premi e assenze lunghe possono cambiarla."}</div>`)}
+/* ---------- Andamento: anni, crescita e medie in una sola pagina ---------- */
+MET.base=["Paga base",GM.base[1]];
+function sAndam(){const hrs=/^(fg|pg)$/.test(met),ys=[...new Set(slips.map(x=>x.y))].sort(),f=MET[met][1],V=v=>v==null?"–":hrs?fmt(Math.round(v*10)/10)+" ore":E(v);
+  const M=monthly().map(s=>({s,v:f(s)})).filter(o=>o.v!=null),a=M[0],b=M[M.length-1],n=M.length,av=n?M.reduce((t,o)=>t+o.v,0)/n:null,mx=n?M.reduce((x,o)=>o.v>x.v?o:x):null,mn=n?M.reduce((x,o)=>o.v<x.v?o:x):null;
+  let h=`<div class="chips">${["netto","lordo","tratt","base","fg","pg"].map(k=>`<button class="chip ${k==met?"on":""}" onclick="met='${k}';ak='anni';draw()">${MET[k][0]}</button>`).join("")}</div>`;
+  if(n>1&&!hrs){const d=b.v-a.v,pc=a.v?d/a.v*100:0,sg=d>=0?"+":"",up=met=="tratt"?d<=0:d>=0;h+=`<div class="card"><div class="k">Da ${lab(a.s).toLowerCase()} a ${lab(b.s).toLowerCase()}</div><div class="big sm">${sg}${n2(d)} €</div><div class="mu"><span class="bdg ${up?"up":"dn"}">${d>=0?"▲":"▼"} ${sg}${N2(pc)}%</span>da ${E(a.v)} a ${E(b.v)}</div>
+    <div class="cw" style="margin-top:12px">${lineChart("cres",[{n:MET[met][0],c:"var(--s1)",area:true,p:M.map((o,i)=>[i,o.v])}],{n,hide:priv,fv:E,tt:i=>lab(M[i].s),xl:[...new Set([0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1])].map(i=>[i,sh(M[i].s),i==0?"start":i==n-1?"end":"middle"])})}<div class="tip"></div></div></div>`}
+  h+=`<div class="card${rc("anni")}"><div class="k">Anno per anno</div><div class="cw">${chart(ys)}<div class="tip"></div></div><div class="leg">${ys.slice(-5).map((y,k)=>`<span><i style="background:${COL[k]}"></i>${y}</span>`).join("")}</div></div>`;
+  if(n&&!hrs)h+=`<div class="card" style="padding:4px 18px"><div class="row"><span>Media al mese</span><span>${V(av)}</span></div><div class="row"><span>Il mese più alto</span><span>${sh(mx.s)} · ${V(mx.v)}</span></div><div class="row"><span>Il mese più basso</span><span>${sh(mn.s)} · ${V(mn.v)}</span></div>${met=="netto"?`<div class="row"><span>Totale ricevuto</span><span>${E(slips.reduce((t,s)=>t+(s.netto||0),0))}</span></div>`:""}</div>`;
+  return ps("Andamento",h)}
+SF.tred=sTred;SF.andam=sAndam;
 function simOpen(){
   if(!sim){const M=monthly().filter(s=>s.lordo).slice(-12),bs=slips.find(s=>s.elTot>0),av=bs?bs.elTot:M.length?M.reduce((t,s)=>t+lE(s),0)/M.length:0;let inps=9.19,add=2;
     const s=slips.find(x=>x.tratt&&x.tratt.length&&x.lordo);if(s){const c=s.tratt.find(r=>/ivs|contribut\w*\s+inps/i.test(r[0])&&r[2]&&r[1]);if(c)inps=Math.round(c[1]/c[2]*10000)/100;const a=tot(s.tratt.filter(r=>/addiz/i.test(r[0])));if(a>0)add=Math.round(a/lE(s)*1000)/10}
@@ -1431,16 +1546,16 @@ function bkBanner(){
 const TUT=[
 ["Benvenuto in Paga+","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
 ["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android le scarica anche da solo dal portale aziendale, o le ricevi con Condividi","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
-["Home: tutto a colpo d'occhio","Grafici, ferie e permessi residui, TFR e previsioni di fine anno.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Scorri il dito sui grafici per leggere i valori","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
-["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["Ti avvisa se manca una voce o compare una trattenuta nuova","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
-["Annuale e strumenti","I totali anno per anno, più gli strumenti nel menu in alto a sinistra.",'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',["Simulatore del netto a partire dal lordo annuo","Ricerca di una voce in tutte le buste","Esportazione in PDF o in tabella per Excel"]],
-["Privati e al sicuro","I dati restano solo sul tuo telefono.",'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',["Con il PIN i dati vengono cifrati","Sblocco con impronta o volto","Fai un backup ogni tanto: l'app te lo ricorda"]]];
+["Home: tutto a colpo d'occhio","Il netto, cosa è cambiato, ferie e permessi che ti restano.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Paga+ rifà i conti della busta e ti avvisa se non tornano","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
+["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["In parole semplici: quanto prendi e dove va il resto","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
+["Annuale e strumenti","I totali anno per anno, più gli strumenti nel menu in alto a sinistra.",'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',["Ferie, straordinari, tredicesima, TFR e simulatore del netto","Ricerca di una voce in tutte le buste","Esportazione in PDF o in tabella per Excel"]],
+["Privati e al sicuro","Paga+ non ha un server: nessun altro riceve le tue buste. "+DOVE,'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',["Con il PIN i dati vengono cifrati","Sblocco con impronta o volto","Fai un backup ogni tanto: l'app te lo ricorda"]]];
 let tu=null,tud="r";
 function drawT(){const el=document.getElementById("tu");if(!el)return;
   if(tu==null){el.innerHTML="";return}
   const s=TUT[tu],lastS=tu==TUT.length-1;
   el.innerHTML=`<div class="tut"><button class="sk" onclick="tutEnd()">${lastS?"":"Salta"}</button>
-  <div class="tsl ${tud}">${tu==0?`<div class="tic lg"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="#C6F432" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="#0E0E0E" stroke-width="2.4" stroke-linecap="round"/></svg></div>`:`<div class="tic"><svg viewBox="0 0 24 24">${s[2]}</svg></div>`}<h2>${s[0]}</h2><p>${s[1]}</p>${s[3].length?`<div class="tul">${s[3].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div>`:""}</div>
+  <div class="tsl ${tud}">${tu==0?`<div class="tic lg"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg></div>`:`<div class="tic"><svg viewBox="0 0 24 24">${s[2]}</svg></div>`}<h2>${s[0]}</h2><p>${s[1]}</p>${s[3].length?`<div class="tul">${s[3].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div>`:""}</div>
   <div class="tdots">${TUT.map((_,i)=>`<i class="${i==tu?"on":""}"></i>`).join("")}</div>
   <button class="btn" onclick="tutGo(1)">${lastS?(slips.length?"Inizia":"Carica la prima busta"):"Avanti"}</button></div>`}
 function tutOpen(){tu=0;tud="r";drawT()}
@@ -1484,40 +1599,59 @@ function portalHave(){const P=PS();if(!P||!P.setHave)return;const months=[...new
 async function pMoreCheck(){const P=PS();if(!P||pPoll||pMore)return;try{const c=await P.getConfig();if(pPoll)return;if(c&&!c.running&&c.lastCode=="ok"&&c.lastLeft>0&&String(c.lastRun)!=localStorage.getItem("pms")){localStorage.setItem("pms",String(c.lastRun));pc=c;pMore=c.lastLeft;drawX();if(sx=="portal")portalRefresh()}}catch(e){}}
 async function portalImport(){const P=PS();if(!P)return;portalHave();setTimeout(pMoreCheck,1500);try{const r=await P.getInbox(),it=(r&&r.items)||[];const q=new Set(shQ.map(x=>x.pid));it.forEach(o=>{if(!q.has(o.id))shQ.push({uri:o.path,name:(o.title||"busta")+".pdf",mimeType:"application/pdf",pid:o.id})});if(it.length)shFlush()}catch(e){}}
 async function portalLoad(){try{pc=await PS().getConfig()}catch(e){pc=null}if(pc&&!pf)pf={url:pc.url||"",user:pc.user||"",pw:"",enabled:pc.enabled,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false}}
-async function portalOpen(){mo=false;sx="portal";pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal")drawO()}}
-const PCODE={pwexp:"Il portale chiede di cambiare la password: entra dal browser del telefono, scegli la nuova password, poi scrivila qui e tocca Salva",locked:"Il tuo account del portale risulta bloccato: chiedi all'ufficio del personale di sbloccarlo. Paga+ si è fermato per non fare altri tentativi",login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
-function portalStatus(){
-  if(!pc)return"";if(pc.running){const sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0;return`<div class="row"><span><span class="spin"></span>Controllo in corso…</span><span class="mu">${sec?sec+" s":""}</span></div>${pc.step?`<div class="mu" style="padding:0 0 8px"><span class="shtx">${esc(pc.step)}</span></div>`:""}`}
-  if(!pc.lastRun)return`<div class="mu" style="padding:6px 0">Nessun controllo fatto finora.${pc.enabled&&!pc.inWindow?` In pausa fino al giorno ${pc.dayFrom} del mese.`:""}</div>`;
-  const d=new Date(pc.lastRun),w=d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-  const ok=pc.lastCode=="ok",t=ok?(pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Nessuna busta nuova"):(PCODE[pc.lastCode]||pc.lastMsg||"Errore");
-  const win=pc.enabled&&!pc.locked?(pc.foundThisMonth&&pc.stopFound?`<div class="mu" style="padding:4px 0 8px">Busta di questo mese già arrivata: riprende il mese prossimo dal giorno ${pc.dayFrom}.</div>`:!pc.inWindow?`<div class="mu" style="padding:4px 0 8px">In pausa fino al giorno ${pc.dayFrom} del mese.</div>`:`<div class="mu" style="padding:4px 0 8px">Controllo attivo ogni ${pc.hours==24?"giorno":pc.hours+" ore"}.</div>`):"";
-  return win+`<div class="chk ${ok?"g":"w"}"><i><svg viewBox="0 0 24 24">${CKI[ok?"g":"w"]}</svg></i><span><b>${esc(t)}</b><small>Ultimo controllo: ${w}</small>${!ok&&pc.lastMsg&&pc.lastMsg!=t?`<small>${esc(pc.lastMsg)}</small>`:""}</span></div>`+(pc.locked?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Controllo automatico sospeso</b><small>Per non bloccarti l'account si ferma dopo un errore di accesso. Correggi i dati e tocca Salva.</small></span></div>`:"")+(ok&&pc.lastLeft>0&&!pc.running?`<div class="chk w"><i><svg viewBox="0 0 24 24">${CKI.w}</svg></i><span><b>Altre ${pc.lastLeft} buste da scaricare</b><small>In un controllo ne scarica al massimo 45.</small></span></div><button class="btn s" style="width:100%;margin:4px 0 12px" onclick="portalNow()">Continua il download</button>`:"")}
+async function portalOpen(){mo=false;sx="portal";pEd=false;pRun=null;pf=null;pc=null;drawO();if(PS()){await portalLoad();if(sx=="portal"){drawO();if(pc&&pc.running&&!pPoll){const f=async()=>{pPoll=null;if(sx!="portal")return;try{pc=await PS().getConfig()}catch(e){}portalRefresh();if(pc&&pc.running)pPoll=setTimeout(f,1200);else portalImport()};pPoll=setTimeout(f,1200)}}}}
+const PCODE={net:"Il portale non risponde: controlla la connessione o riprova più tardi",host:"Il portale chiede l'accesso su un altro sito: per sicurezza non ho scritto la password. Controlla l'indirizzo",cancel:"Controllo interrotto",pwexp:"Il portale chiede di cambiare la password: entra dal browser del telefono, scegli la nuova password, poi scrivila qui e tocca Salva",locked:"Il tuo account del portale risulta bloccato: chiedi all'ufficio del personale di sbloccarlo. Paga+ si è fermato per non fare altri tentativi",login:"Accesso non riuscito: controlla nome utente e password",captcha:"Il portale chiede un captcha: entra una volta dal browser, poi riprova",otp:"Il portale chiede un codice di sicurezza: il download automatico non è possibile",pin:"Il portale chiede un PIN per aprire i documenti",form:"Pagina di accesso del portale non riconosciuta: controlla l'indirizzo",config:"Dati di accesso incompleti",busy:"Il tuo utente risultava già collegato al portale: riproverà al prossimo controllo",timeout:"Il portale non ha risposto in tempo: riproverà al prossimo controllo",docs:"Non ho trovato la sezione Documenti personali",error:"Errore durante il controllo"};
+let pEd=false;
+const pWhen=t=>{const d=new Date(t),n=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),g=Math.round((k(d)-k(n))/864e5),h=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});return(g==0?"oggi":g==-1?"ieri":g==1?"domani":d.toLocaleDateString("it-IT",{day:"numeric",month:"long"}))+" alle "+h};
+function pNext(){if(!pc.enabled)return"Controllo automatico spento";if(pc.locked)return"Controllo automatico in pausa";
+  const n=new Date(),day=y=>y+" "+["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][(n.getMonth()+(pc.foundThisMonth&&pc.stopFound||n.getDate()>=pc.dayFrom?1:0))%12];
+  if(!pc.inWindow)return"Riprende il "+day(pc.dayFrom);
+  return(pc.wait13?"Cerco ancora la tredicesima · ":"")+(pc.next>Date.now()?"Prossimo controllo "+pWhen(pc.next):"Controlla ogni "+(pc.hours==24?"giorno":pc.hours+" ore"))}
+const PST=["Apro","Accedo","Cerco","Scarico"];
+function portalStatus(){if(!pc)return"";
+  const ic=(k,p)=>`<i class="psi ${k}">${p}</i>`,sv=x=>`<svg viewBox="0 0 24 24">${x}</svg>`;
+  if(pc.running){const st=Math.max(1,Math.min(4,pc.stage||1)),sec=pc.startedAt?Math.max(0,Math.round((Date.now()-pc.startedAt)/1000)):0,f=st==4&&pc.n?pc.k/pc.n:.55;
+    return`<div class="psh">${ic("r",'<span class="spin"></span>')}<div><b>${st==4&&pc.n?`Scarico ${pc.k} di ${pc.n}`:"Controllo in corso"}</b><small>${esc((pc.step||"Avvio").replace(/^Scarico \d+ di \d+: /,""))}${sec>5?" · "+sec+" s":""}</small></div></div>
+    <div class="psb" role="progressbar" aria-label="Avanzamento">${PST.map((t,i)=>`<span class="${i+1<st?"ok":i+1==st?"on":""}"><em><u style="width:${i+1<st?100:i+1==st?Math.round(f*100):0}%"></u></em>${t}</span>`).join("")}</div>
+    <button class="btn s" style="width:100%" onclick="portalAbort()">Interrompi</button>`}
+  const ok=pc.lastCode=="ok",cn=pc.lastCode=="cancel",now=t=>`<button class="btn" id="pnow" style="width:100%;margin-top:14px" onclick="portalNow()">${t}</button>`;
+  if(!pc.lastRun)return`<div class="psh">${ic("i",sv('<path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/>'))}<div><b>Pronto a cercare le buste</b><small>${pNext()}</small></div></div>${now("Controlla ora")}`;
+  if(ok&&pc.lastLeft>0)return`<div class="psh">${ic("w",sv(CKI.w))}<div><b>${pc.lastLeft==1?"Ne resta 1 da scaricare":`Ne restano ${pc.lastLeft} da scaricare`}</b><small>${pc.lastNew?pc.lastNew+" scaricate "+pWhen(pc.lastRun)+". ":""}Continuo da dove ero rimasto.</small></div></div>${now("Continua il download")}`;
+  if(ok)return`<div class="psh">${ic("g",sv(CKI.g))}<div><b>${pc.lastNew?(pc.lastNew==1?"1 busta nuova scaricata":pc.lastNew+" buste nuove scaricate"):"Tutto aggiornato"}</b><small>Controllato ${pWhen(pc.lastRun)}</small><small>${pNext()}</small></div></div>${now("Controlla ora")}`;
+  const t=PCODE[pc.lastCode]||pc.lastMsg||"Errore",acc=/^(login|pwexp|host|config)$/.test(pc.lastCode),dt=/^Il portale dice/.test(pc.lastMsg||"")||/fuori servizio/.test(pc.lastMsg||"")?pc.lastMsg:"";
+  return`<div class="psh">${ic(cn?"i":"w",sv(CKI[cn?"i":"w"]))}<div><b>${esc(t)}</b>${dt?`<small>${esc(dt)}</small>`:""}<small>${pWhen(pc.lastRun).replace(/^./,c=>c.toUpperCase())}${pc.locked?" · il controllo automatico è in pausa per non bloccarti l'account":""}</small></div></div>${acc?`<button class="btn" style="width:100%;margin-top:14px" onclick="pEd=true;drawO()">Correggi i dati di accesso</button><button class="btn s" id="pnow" style="width:100%;margin-top:10px" onclick="portalNow()">Riprova</button>`:now("Riprova")}`}
+const pDays=()=>pf.dayFrom==1&&pf.dayTo==31?"tutti i giorni":`dal ${pf.dayFrom} al ${pf.dayTo}`;
+/* le impostazioni del controllo si salvano da sole */
+function pSet(k,v){pf[k]=v;drawO();clearTimeout(pSet.t);pSet.t=setTimeout(async()=>{if(!PS()||!pc||!pc.hasPassword)return;try{await PS().setConfig({enabled:!!pf.enabled,hours:pf.hours||6,dayFrom:pf.dayFrom||1,dayTo:pf.dayTo||31,stopFound:!!pf.stopFound});if(k=="enabled"&&pf.enabled&&!pc.notifications)await PS().requestNotifications();pc=await PS().getConfig();if(sx=="portal")drawO()}catch(e){toast("Impostazione non salvata","er")}},350)}
+async function portalAbort(){try{await PS().stop()}catch(e){}toast("Mi fermo: le buste già scaricate restano")}
 function portalSheet(){
-  const head=`<div class="sh2"><button onclick="portalStop();closeUI()">Chiudi</button><b>Portale aziendale</b><span style="min-width:78px"></span></div>`;
-  if(!PS())return`<div class="sheet">${head}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
-  if(!pc||!pf)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
-  const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><input class="fi" id="pfi-${k}" style="margin:8px 0 0" type="${type}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value"></div>`;
-  return`<div class="sheet">${head}<div class="sl">
-  <div class="mu" style="margin:0 6px 12px">Paga+ entra da solo nel portale Zucchetti Infinity della tua azienda, scarica le buste paga nuove e ti avvisa con una notifica.</div>
-  <div class="ps"><h1>Accesso</h1><div class="card" style="padding:4px 18px">${F("Indirizzo del portale","url","url","https://www.myinfinityportal.it/…/jsp/home.jsp")}${F("Nome utente","user","text","Il tuo utente del portale")}${F("Password","pw","password",pc.hasPassword?"Salvata · lascia vuoto per non cambiarla":"La password del portale")}</div></div>
+  const DAYS=v=>Array.from({length:31},(_,i)=>`<option ${v==i+1?"selected":""}>${i+1}</option>`).join("");
+  const head=(b,t)=>`<div class="sh2">${b}<b>${t}</b><span style="min-width:78px"></span></div>`,cl=`<button onclick="portalStop();closeUI()">Chiudi</button>`;
+  if(!PS())return`<div class="sheet">${head(cl,"Portale aziendale")}<div class="sl"><div class="card mu">Il download automatico dal portale funziona solo nell'app Android. Qui puoi sempre caricare le buste con ＋ Carica.</div></div></div>`;
+  if(!pc||!pf)return`<div class="sheet">${head(cl,"Portale aziendale")}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
+  const F=(l,k,type,ph)=>`<div class="opc"><b>${l}</b><div class="pfw"><input class="fi" id="pfi-${k}" type="${type}" aria-label="${l}" ${type=="password"?'autocomplete="new-password"':'autocomplete="off" autocapitalize="off" spellcheck="false"'} placeholder="${esc(ph)}" value="${esc(pf[k])}" oninput="pf['${k}']=this.value">${type=="password"?`<button class="ib" onclick="const i=document.getElementById('pfi-${k}');i.type=i.type=='password'?'text':'password';this.setAttribute('aria-pressed',i.type=='text')" aria-label="Mostra la password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`:""}</div></div>`;
+  if(!pc.hasPassword||pEd){const nw=!pc.hasPassword;return`<div class="sheet">${head(nw?cl:`<button onclick="pEd=false;pf=null;portalLoad().then(drawO)">Annulla</button>`,nw?"Portale aziendale":"Dati di accesso")}<div class="sl">
+    ${nw?`<div class="card emp"><i><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></i><b>Le buste arrivano da sole</b><p>Paga+ entra nel portale Zucchetti Infinity della tua azienda, scarica le buste nuove e ti avvisa.</p></div>`:""}
+    <div class="card" style="padding:4px 18px">${F("Indirizzo del portale","url","url","https://www.myinfinityportal.it/…")}${F("Nome utente","user","text","Quello che usi sul portale")}${F("Password","pw","password",nw?"La password del portale":"Lascia vuoto per non cambiarla")}</div>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="portalConnect()">${nw?"Collega e cerca le buste":"Salva e riprova"}</button>
+    <div class="card" style="padding:6px 18px">${[["La password resta su questo telefono","Cifrata, e la chiave per leggerla non esce dal telefono"],["La scrivo solo sul sito che indichi","E mi fermo al primo errore, per non bloccarti l'account"],["Sul portale le buste restano «da leggere»","Se serve la presa visione, aprile anche lì"]].map(x=>`<div class="chk g"><i><svg viewBox="0 0 24 24">${CKI.g}</svg></i><span><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join("")}</div>
+    ${nw?"":`<button class="link" style="margin:14px 8px 30px" onclick="portalForget()">Scollega il portale</button>`}</div></div>`}
+  const mm=missing(),host=(pf.url.match(/^https:\/\/(?:www\.)?([^\/]+)/i)||[0,""])[1],row=(on,t,sb,x)=>`<div class="op" onclick="${on}"><span><b>${t}</b><small>${sb}</small></span>${x||CHEV}</div>`;
+  return`<div class="sheet">${head(cl,"Portale aziendale")}<div class="sl">
+  <div class="card" id="pst">${portalStatus()}</div>
+  ${mm.length&&!pc.running?`<div class="card"><div class="psh"><i class="psi w"><svg viewBox="0 0 24 24">${CKI.w}</svg></i><div><b>${mm.length==1?"Manca 1 busta":`Mancano ${mm.length} buste`}</b><small>${missTxt(mm)}</small></div></div><button class="btn s" style="width:100%;margin-top:14px" onclick="portalNow(false,true)">Cercale in tutto l'archivio</button></div>`:""}
   <div class="ps"><h1>Controllo automatico</h1><div class="card" style="padding:4px 18px">
-  <div class="op" onclick="pf.enabled=!pf.enabled;drawO()"><span><b>Scarica le buste in automatico</b><small>Anche ad app chiusa, quando c'è connessione</small></span><span class="sw ${pf.enabled?"on":""}"></span></div>
-  <div class="opc"><b>Ogni quanto controllare</b><small>Un controllo più frequente usa un po' più batteria</small><div class="seg">${[[3,"3 ore"],[6,"6 ore"],[12,"12 ore"],[24,"1 giorno"]].map(o=>`<button class="${pf.hours==o[0]?"on":""}" onclick="pf.hours=${o[0]};drawO()">${o[1]}</button>`).join("")}</div></div>
-  <div class="opc"><b>In quali giorni del mese</b><small>Fuori da questi giorni l'app non apre il portale</small>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select aria-label="Dal giorno" onchange="pf.dayFrom=+this.value;drawO()">${DAYS(pf.dayFrom)}</select><span>al</span><select aria-label="Al giorno" onchange="pf.dayTo=+this.value;drawO()">${DAYS(pf.dayTo)}</select></div>
-  <div class="mu" style="margin-top:8px">${pf.dayFrom==1&&pf.dayTo==31?"Tutti i giorni":`Ogni ${pf.hours==24?"giorno":pf.hours+" ore"} dal ${pf.dayFrom} al ${pf.dayTo} del mese`}</div></div>
-  <div class="op" onclick="pf.stopFound=!pf.stopFound;drawO()"><span><b>Fermati quando arriva la busta</b><small>Dopo la busta del mese non controlla più fino al mese successivo</small></span><span class="sw ${pf.stopFound?"on":""}"></span></div></div></div>
-  <div class="grid" style="margin-top:14px"><button class="btn" onclick="portalSave()">Salva</button><button class="btn s" id="pnow" ${pc.running?"disabled":""} onclick="portalNow()">Controlla ora</button></div>
-  <button class="btn s" id="pnow2" style="width:100%;margin-top:10px" ${pc.running?"disabled":""} onclick="portalNow(true)">Controlla e guarda il portale</button>
-  <div class="ps"><h1>Stato</h1><div class="card" id="pst" style="padding:8px 18px">${portalStatus()}</div>
-  <div class="card" style="padding:4px 18px;margin-top:10px"><div class="op" onclick="plogOpen()"><span><b>Diario del controllo</b><small>Ogni passaggio con l'ora e le schermate del portale</small></span>${CHEV}</div></div></div>
-  <div class="ps"><h1>Perché funzioni bene</h1><div class="card" style="padding:4px 18px">
-  ${pc.notifications?"":`<div class="op" onclick="portalNotif()"><span><b>Attiva le notifiche</b><small>Per sapere quando arriva una busta nuova</small></span>${CHEV}</div>`}
-  <div class="op" onclick="PS().openBatterySettings()"><span><b>Batteria senza restrizioni</b><small>Nell'elenco scegli Paga+ → Non ottimizzare. Alcuni telefoni bloccano altrimenti i controlli in sottofondo</small></span>${CHEV}</div></div></div>
-  <div class="mu" style="margin:14px 8px">La password resta solo su questo telefono, cifrata nell'archivio sicuro di Android, e non entra nei backup. Al primo errore di accesso il controllo si ferma, per non bloccarti l'account. Le buste scaricate così non risultano come "lette" sul portale: se l'azienda chiede la presa visione, aprile anche dal portale.</div>
-  ${pc.hasPassword?`<button class="link" style="margin:0 8px 30px" onclick="portalForget()">Rimuovi i dati di accesso</button>`:""}
-  </div></div>`}
+  ${row("pSet('enabled',!pf.enabled)","Scarica le buste da solo","Anche ad app chiusa, quando c'è connessione",`<span class="sw ${pf.enabled?"on":""}"></span>`)}
+  ${pf.enabled?`<div class="opc"><b>Giorni del mese</b><small>Fuori da questi giorni non apre il portale</small><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>dal</span><select aria-label="Dal giorno" onchange="pSet('dayFrom',+this.value)">${DAYS(pf.dayFrom)}</select><span>al</span><select aria-label="Al giorno" onchange="pSet('dayTo',+this.value)">${DAYS(pf.dayTo)}</select></div></div>
+  <div class="opc"><b>Ogni quanto</b><small>Più spesso usa un po' più batteria</small><div class="seg">${[[3,"3 ore"],[6,"6 ore"],[12,"12 ore"],[24,"1 giorno"]].map(o=>`<button class="${pf.hours==o[0]?"on":""}" onclick="pSet('hours',${o[0]})">${o[1]}</button>`).join("")}</div></div>
+  ${row("pSet('stopFound',!pf.stopFound)","Fermati quando arriva","Trovata la busta del mese riprende il mese dopo. A dicembre aspetta anche la tredicesima, se è una busta a parte",`<span class="sw ${pf.stopFound?"on":""}"></span>`)}`:""}</div></div>
+  ${pf.enabled&&(!pc.notifications||pc.batteryFree===false)?`<div class="ps"><h1>Da sistemare sul telefono</h1><div class="card" style="padding:4px 18px">${pc.notifications?"":row("portalNotif()","Attiva le notifiche","Per sapere quando arriva una busta")}${pc.batteryFree===false?row("PS().openBatterySettings()","Togli il limite di batteria","Scegli Paga+ e «Non ottimizzare», altrimenti il telefono può saltare i controlli"):""}</div></div>`:""}
+  <div class="ps"><h1>Altro</h1><div class="card" style="padding:4px 18px">
+  ${row("pEd=true;drawO()","Dati di accesso",esc(pf.user)+(host?" · "+esc(host):""))}
+  ${pc.running?"":row("portalNow(false,true)","Rileggi tutto l'archivio",pc.fullAt?"Ultima volta "+pWhen(pc.fullAt)+". Di solito leggo solo le buste recenti":"Cerca le buste mancanti in tutti gli anni")}
+  ${pc.running?"":row("portalNow(true)","Guarda il controllo dal vivo","Il portale si apre sopra l'app")}
+  ${row("plogOpen()","Diario","Ogni passaggio dell'ultimo controllo")}</div></div><div style="height:20px"></div></div></div>`}
+async function portalConnect(){const nw=!pc.hasPassword;if(nw)pf.enabled=true;if(await portalSave(true)){pEd=false;drawO();portalNow()}}
 async function portalSave(quiet){
   const P=PS();if(!P||!pf)return false;const u=(pf.url||"").trim();
   const bad=(k,t)=>{const el=document.getElementById("pfi-"+k);if(el){el.classList.add("bad");shake(el.closest(".card")||el);el.oninput=((o)=>function(){this.classList.remove("bad");if(o)o.call(this)})(el.oninput)}toast(t,"er");return false};
@@ -1526,47 +1660,46 @@ async function portalSave(quiet){
   if(!pc.hasPassword&&!pf.pw)return bad("pw","Inserisci la password");
   try{await P.setConfig({url:u,user:pf.user.trim(),password:pf.pw||"",enabled:!!pf.enabled,hours:pf.hours||6,dayFrom:pf.dayFrom||1,dayTo:pf.dayTo||31,stopFound:!!pf.stopFound});pf.pw="";
     if(pf.enabled&&!pc.notifications){try{await P.requestNotifications()}catch(e){}}
-    pc=await P.getConfig();drawO();if(!quiet){flashBtn('[onclick="portalSave()"]',"Salvato ✓","Salva");toast(pf.enabled?"Controllo automatico attivo":"Salvato","ok")}return true}
+    pc=await P.getConfig();drawO();return true}
   catch(e){toast("Salvataggio non riuscito","er");return false}}
-function portalRefresh(){if(sx=="plog"){plogLoad();return}const a=document.getElementById("pst");if(!a){drawO();return}a.innerHTML=portalStatus();const run=!!(pc&&pc.running);[["pnow","Controlla ora"],["pnow2","Controlla e guarda il portale"]].forEach(([i,t])=>{const b=document.getElementById(i);if(!b)return;const want=run?"Controllo in corso…":t;if(b._st!==want&&!b._ft){b._st=want;swapTxt(b,want)}b.disabled=run})}
+let pRun=null;
+function portalRefresh(){if(sx=="plog"){plogLoad();return}if(pEd)return;const a=document.getElementById("pst"),r=!!(pc&&pc.running);if(!a||pRun!==r){pRun=r;drawO();return}a.innerHTML=portalStatus()}
 let plog=null,plogBig=null,pLT=null;
 function plogStop(){clearTimeout(pLT);pLT=null}
 async function plogLoad(){try{const r=await PS().getLog();plog=(r&&r.items)||[]}catch(e){plog=[]}if(sx=="plog")drawO()}
 function plogOpen(){sx="plog";plog=null;plogBig=null;drawO();plogLoad();plogStop();plogTick()}
 function plogTick(){if(sx!="plog")return;pLT=setTimeout(async()=>{pLT=null;if(sx!="plog")return;try{pc=await PS().getConfig()}catch(e){}if(pc&&pc.running)await plogLoad();plogTick()},2500)}
+async function plogShare(){const t=(plog||[]).map(e=>new Date(e.t).toLocaleTimeString("it-IT")+"  "+e.m.replace(/\s*\(CF[^)]*\)/gi,"")).join("\n");try{await shareFile("diario-portale.txt",t,"text/plain","Diario del portale")}catch(e){toast("Condivisione non riuscita","er")}}
 function plogSheet(){
   const head=`<div class="sh2"><button onclick="plogStop();sx='portal';drawO()">Indietro</button><b>Diario del controllo</b><span style="min-width:78px"></span></div>`;
   if(!plog)return`<div class="sheet">${head}<div class="sl"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Caricamento…</div></div></div>`;
   const t0=plog.length?plog[0].t:0,src=x=>{try{return window.Capacitor.convertFileSrc(x)}catch(e){return x}};
   const rows=plog.map((e,i)=>{const d=new Date(e.t),hh=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),rel=Math.round((e.t-t0)/1000);
-    return`<div style="padding:10px 0;border-bottom:.5px solid var(--sep)"><div class="mu" style="font-size:12px">${hh} · +${rel} s</div><div style="margin-top:2px;word-break:break-word">${esc(e.m)}</div>${e.img?`<img src="${src(e.img)}" onclick="plogBig=${i};drawO()" style="display:block;margin-top:8px;width:${plogBig==i?"100%":"46%"};border-radius:10px;border:.5px solid var(--sep);background:#fff">`:""}</div>`}).join("");
+    return`<div style="padding:10px 0;border-bottom:.5px solid var(--ln)"><div class="mu" style="font-size:12px">${hh} · +${rel} s</div><div style="margin-top:2px;word-break:break-word">${esc(e.m)}</div>${e.img?`<img src="${src(e.img)}" onclick="plogBig=${i};drawO()" style="display:block;margin-top:8px;width:${plogBig==i?"100%":"46%"};border-radius:10px;border:.5px solid var(--ln);background:#fff">`:""}</div>`}).join("");
   return`<div class="sheet">${head}<div class="sl">
-  <div class="mu" style="margin:0 6px 12px">${pc&&pc.running?`<span class="spin"></span><span class="shtx">Controllo in corso</span>: il diario si aggiorna da solo.`:"Ultimo controllo. Tocca una schermata per ingrandirla."} Il diario e le schermate restano solo su questo telefono e si cancellano al controllo successivo.</div>
+  <div class="mu" style="margin:0 6px 12px">${pc&&pc.running?`<span class="spin"></span><span class="shtx">Controllo in corso</span>: il diario si aggiorna da solo.`:"Ultimo controllo. Tocca una schermata per ingrandirla."} Il diario e le schermate restano sul telefono e si cancellano al controllo successivo.</div>
   <div class="card" style="padding:4px 18px">${rows||`<div class="mu" style="padding:14px 0">Nessun controllo registrato. Tocca Controlla ora.</div>`}</div>
-  <button class="btn s" style="width:100%;margin:14px 0 30px" onclick="plogLoad()">Aggiorna</button></div></div>`}
+  <button class="btn s" style="width:100%;margin:14px 0 30px" onclick="plogShare()">Condividi il diario</button></div></div>`}
 function portalStop(){clearTimeout(pPoll);pPoll=null}
-async function portalNow(show){
-  const P=PS();if(!P)return;
-  const dirty=pf&&((pf.url||"").trim()!=pc.url||(pf.user||"").trim()!=pc.user||pf.pw||pf.enabled!=pc.enabled||pf.hours!=pc.hours||pf.dayFrom!=pc.dayFrom||pf.dayTo!=pc.dayTo||pf.stopFound!=pc.stopFound);
-  if((dirty||!pc.hasPassword)&&!(await portalSave(true)))return;
-  portalHave();
-  try{await P.syncNow({show:!!show})}catch(e){toast("Non riesco ad avviare il controllo");return}
-  pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";portalRefresh();toast(show?"Il portale si apre sopra l'app: guarda cosa succede":"Controllo del portale avviato");const t0=Date.now();
+async function portalNow(show,full){const P=PS();if(!P||!pc||!pf||pc.running)return;if(!pc.hasPassword){pEd=false;drawO();return}
+  portalStop();portalHave();
+  try{await P.syncNow({show:!!show,full:!!full})}catch(e){toast("Non riesco ad avviare il controllo","er");return}
+  pc.running=true;pc.startedAt=Date.now();pc.step="Avvio del controllo";pc.stage=1;pc.k=pc.n=0;hap();portalRefresh();try{const q=document.querySelector("#o .sl");if(q)q.scrollTo({top:0,behavior:RM()?"auto":"smooth"})}catch(e){}const t0=Date.now();
   const step=async()=>{try{pc=await P.getConfig()}catch(e){}if(sx=="portal"||sx=="plog")portalRefresh();
-    if(pc&&pc.running&&Date.now()-t0<330000){pPoll=setTimeout(step,2000);return}
-    pPoll=null;if(sx=="plog")plogLoad();await portalImport();
-    if(pc&&pc.lastCode&&pc.lastCode!="ok"){toast(PCODE[pc.lastCode]||"Controllo non riuscito","er");shake(document.getElementById("pst"))}
-    else if(pc&&pc.lastCode=="ok"){const n=pc.lastNew||0;["pnow","pnow2"].forEach(i=>{const b=document.getElementById(i);if(b){b._st=null;b._ft=0}});flashBtn("#pnow",n?(n==1?"1 busta nuova ✓":n+" buste nuove ✓"):"Già tutto aggiornato ✓","Controlla ora",2200);if(!n)toast("Nessuna busta nuova sul portale","ok")}};
-  pPoll=setTimeout(step,1500)}
+    if(pc&&pc.running&&Date.now()-t0<330000){pPoll=setTimeout(step,1200);return}
+    pPoll=null;if(sx=="plog")plogLoad();await portalImport();if(!pc)return;
+    if(pc.lastCode=="cancel")return;
+    if(pc.lastCode!="ok"){shake(document.getElementById("pst"));hap([30,50,30])}else if(!pc.lastNew)toast(pc.lastLeft?"Alcune buste non si sono scaricate":"Nessuna busta nuova",pc.lastLeft?"er":"ok")};
+  pPoll=setTimeout(step,900)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
-async function portalForget(){try{await PS().forget()}catch(e){}pf={url:pc.url,user:"",pw:"",enabled:false,hours:pc.hours||6,dayFrom:pc.dayFrom||1,dayTo:pc.dayTo||31,stopFound:pc.stopFound!==false};try{pc=await PS().getConfig()}catch(e){}drawO();toast("Dati di accesso rimossi")}
+async function portalForget(){try{await PS().forget()}catch(e){}pEd=false;pf=null;await portalLoad();drawO();toast("Portale scollegato: le buste restano")}
 if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(portalImport,600)});
 setTimeout(portalImport,1500);
 /* ---------- Tasto indietro ---------- */
 let ex=false,guard=false;
 const NAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null};
 let pMore=0;
-function pMoreGo(){pMore=0;drawX();if(sx!="portal")portalOpen();setTimeout(()=>portalNow(),400)}
+async function pMoreGo(){pMore=0;drawX();if(sx!="portal")await portalOpen();portalNow()}
 function drawX(){const el=document.getElementById("ex");if(!el)return;
   if(!ex&&bkEnc){el.innerHTML=bkPinSheet();return}
   if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}

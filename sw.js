@@ -1,5 +1,5 @@
 // Cedolino: funzionamento senza connessione. Cambia V per forzare l'aggiornamento della cache.
-const V = "cedolino-v19";
+const V = "cedolino-v20";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "lib/pdf6.min.js", "lib/pdf6.worker.min.js"];
 const CDN = [];
 self.addEventListener("install", e => {
