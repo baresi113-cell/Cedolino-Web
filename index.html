@@ -357,7 +357,10 @@ body::after,.sheet::after{content:"";position:fixed;left:0;right:0;bottom:0;heig
 .pkg{font-size:13px;font-weight:600;color:var(--mu);margin:14px 2px 8px}.pkg:first-child{margin-top:0}
 /* ---------- Risparmi Pers. ---------- */
 .bsf .link,.link.nt{color:var(--ac)}.bsd:focus{outline:none}
-.rs-x .op{border-bottom:0}.rs-am{margin:4px 0 14px}.rs-am>button{width:50px;height:50px}.rs-ch{padding:0 0 12px;flex-wrap:wrap}.rs-ch button{min-height:44px}
+.rs-x .op{border-bottom:0}.upr{display:flex;gap:12px;padding:13px 0;border-bottom:.5px solid var(--ln)}.upr:last-child{border:0}.upr>i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;margin-top:1px}.upr>i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.upr>i.o{background:#1f9d4d}.upr>i.w{background:#c96a00}.upr>i.e{background:#d5342c}
+.upr>div{flex:1;min-width:0}.upr b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.upr small{display:block;color:var(--mu);font-size:14px;line-height:1.4;margin-top:2px}.upr p{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.upr p button,.upr form button,.upf button{min-height:44px;border:0;border-radius:13px;background:var(--fill);color:var(--tx);font:inherit;font-size:15px;font-weight:600;padding:8px 15px}.upr p button.p,.upr form button,.upf button{background:var(--ac);color:var(--onac)}
+.upr form,.upf{display:flex;gap:8px;margin-top:10px}.upr form input,.upf input{flex:1;min-width:0;border:0;border-radius:13px;background:var(--fill);color:var(--tx);font:inherit;padding:10px 13px}
+.rs-am{margin:4px 0 14px}.rs-am>button{width:50px;height:50px}.rs-ch{padding:0 0 12px;flex-wrap:wrap}.rs-ch button{min-height:44px}
 .rs-n{text-align:center;font-size:14px;color:var(--mu);min-height:20px}.rs-n b{color:var(--tx);font-weight:600}
 .rs-x{padding:18px}.rs-x>b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-align:center}.rs-x>.mu{text-align:center;margin:6px 0 16px}.rs-x .btn{margin-top:14px}
 .hero .hb{margin-top:16px}.hero .hg{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:rgba(255,255,255,.85);margin-top:8px}.hero .hg b{font-weight:600;color:#fff}
@@ -449,12 +452,12 @@ function mkRows(its){
 }
 function splitW(its){const o=[];its.forEach(i=>{const s=i.s;if(!/\s/.test(s.trim())){o.push(Object.assign({},i,{s:s.trim()}));return}
   const cw=(i.r-i.x)/Math.max(1,s.length),re=/\S+/g;let m;while((m=re.exec(s)))o.push({s:m[0],x:i.x+m.index*cw,r:i.x+(m.index+m[0].length)*cw,y:i.y})});return o}
-async function readPdf(file){
+async function readPdf(file,pw){
   const pdfjsLib=await pdfReady();
-  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;let R=[];
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,password:pw||undefined}).promise;let R=[];if(pdf.numPages>60)throw new Error("troppe pagine");
   for(let p=1;p<=pdf.numPages;p++){
-    const tc=await (await pdf.getPage(p)).getTextContent();
-    R=R.concat(mkRows(splitW(tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str,x:i.transform[4],r:i.transform[4]+i.width,y:i.transform[5]})))));
+    const pg=await pdf.getPage(p),tc=await pg.getTextContent(),vp=pg.rotate%360?pg.getViewport({scale:1}):null,xy=t=>{if(!vp)return[t[4],t[5]];const m=vp.transform;return[m[0]*t[4]+m[2]*t[5]+m[4],vp.height-(m[1]*t[4]+m[3]*t[5]+m[5])]};
+    const Q=mkRows(splitW(tc.items.filter(i=>i.str.trim()).map(i=>{const[x,y]=xy(i.transform);return{s:i.str,x,r:x+i.width,y}})));Q.forEach(q=>{q.p=p});R=R.concat(Q);
   }
   return R;
 }
@@ -491,6 +494,7 @@ function columns(R){
   });
   return{V,T};
 }
+/* vecchia regola (primo mese trovato): serve solo a riconoscere le buste salvate con il mese sbagliato */
 const PERIOD=X=>{let y=null,m=null;const mm=X.match(new RegExp("("+MESI.join("|")+")\\s+(20\\d\\d)","i"));if(mm){m=MESI.indexOf(mm[1].toLowerCase())+1;y=+mm[2]}else{const d=X.match(/\b(0?[1-9]|1[0-2])\s*[\/\-]\s*(20\d\d)\b/);if(d){m=+d[1];y=+d[2]}}return[y,m]};
 const T13=(X,V)=>{if(V.some(v=>/^retribuzione$|stipendio base|paga base/i.test(v[0])))return"";const a=/tredicesima|13.{0,3}mensilit/i.test(X),b=/quattordicesima|14.{0,3}mensilit/i.test(X);return b&&!a?"14a":a?"13a":""};
 function tfrBlock(R){
@@ -516,7 +520,7 @@ function elRetr(R){
   return{el:el&&el.length?el:null,elTot:tot,nsc};
 }
 function parseZ(R,name){
-  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=PERIOD(X);
+  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=perU(R,name)||[null,null];
   const{V,T}=columns(R);let eur=null,ass=null,cm=null;
   L.forEach(l=>{const e=l.match(/(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*€/);if(e)eur=P(e[1]);
     if(!ass){const d=l.match(/\b(\d{2})-(\d{2})-(\d{4})\s+(\d{2})-(\d{2})-(\d{4})\b/);if(d)ass=d[6]+"-"+d[5]+"-"+d[4]}
@@ -530,7 +534,7 @@ function parseZ(R,name){
     tfr:qm,ass,tf:(tb||qm!=null)?Object.assign({qm,cm},tb||{}):null,...elRetr(R),...ratei(R)};
 }
 function parseG(R,name){
-  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=PERIOD(X);let lordo=null,netto=null,tr=null;
+  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=perU(R,name)||[null,null];let lordo=null,netto=null,tr=null;
   for(let i=0;i<L.length;i++){const l=L[i].toLowerCase();
     const ks=[["lordo",l.search(/total\w*\s+(competenze|lordo|retribuzione)|competenze\s+totali/)],["tr",l.search(/total\w*\s+trattenute|trattenute\s+totali/)],["netto",l.search(/netto\s*(del\s*mese|in\s*busta|a\s*pagare|da\s*pagare|busta)|importo\s*netto|netto\s*€/)]].filter(k=>k[1]>=0).sort((a,b)=>a[1]-b[1]);
     if(!ks.length)continue;
@@ -559,7 +563,7 @@ const niceF=t=>{t=t.replace(/^[*\s]+/,"").replace(/^[A-Z]?\d{2,3}\s*(?=[A-Z])/,"
 const tk=(r,re)=>r.it.find(i=>re.test(i.s.trim()));
 const nums=r=>r.it.filter(i=>/^-?\d{1,3}(?:\.\d{3})*,\d+$/.test(i.s.trim())).map(i=>({v:P(i.s.trim()),x:i.x,r:i.r}));
 function parseF(R,name){
-  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=PERIOD(X),V=[],T=[];
+  const L=R.map(r=>r.t),X=L.join(" \n "),[y,m]=perU(R,name)||[null,null],V=[],T=[];
   // tabella voci
   const hi=R.findIndex(r=>tk(r,/^COMPETENZE$/)&&tk(r,/^TRATTENUTE$/)&&tk(r,/^DESCRIZIONE/));
   if(hi>=0){
@@ -611,30 +615,194 @@ function parseF(R,name){
     if(tf.fdo==null&&tf.tot==null)tf=null}
   return{id:Date.now()+Math.random(),file:name,y,m,lordo,netto,voci:V,tratt:T,tipo:T13(X,V),ferie,perm:[],rol,tfr:null,ass,tf};
 }
-function parseModel(R,name,mod){
-  const fz=isF(R);
-  if(mod=="zucchetti")return fz?[parseF(R,name),"Foglio retribuzione"]:[parseZ(R,name),"Zucchetti"];
-  if(mod=="generico")return fz?[parseF(R,name),"Foglio retribuzione"]:[parseG(R,name),"Altri software"];
-  if(fz)return[parseF(R,name),"Foglio retribuzione"];
-  const z=parseZ(R,name);if(z.voci.length>=3)return[z,"Zucchetti"];
-  const g=parseG(R,name);return scoreS(g)>=scoreS(z)?[g,"Altri software"]:[z,"Zucchetti"];
-}
-async function upload(files,opt){
-  opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length,prima=new Set(slips.map(rsKey)),nuove=[];
-  for(const f of files){fi++;msg=`<div class="skl"><div style="width:45%"></div><div style="width:80%"></div><div style="width:65%"></div><span class="mu shtx">Lettura ${fi} di ${fn}…</span></div>`;draw();try{
-    const buf=await f.arrayBuffer();let [s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
-    s=safeS(s);if(s.lordo==null&&s.netto==null){ko.push(SAFE(f.name));continue}
-    if(!s.y){s.y=new Date().getFullYear();s.m=0}
-    if(opt.skip&&s.m&&slips.some(x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||""))){sk++;continue}
-    const dup=x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||"")&&s.m;slips.filter(dup).forEach(x=>pdfDel(x.id));
-    slips=slips.filter(x=>!dup(x));slips.push(s);nuove.push(s);s.rv=RV;if(await pdfPut(s.id,buf))s.pdf=true;ok++;used[mn]=(used[mn]||0)+1;
-  }catch(e){ko.push(f.name+" ("+(e.message||e)+")")}}
-  slips.sort((a,b)=>ord(b)-ord(a));save();
-  msg=ok+" buste lette"+(ok?" ("+Object.entries(used).map(([k,v])=>k+(v>1?" ×"+v:"")).join(", ")+")":"")+(ko.length?". Non riconosciute (forse scansioni o formato diverso): "+ko.join(", "):"");
-  rsNew(prima,nuove);
-  if(opt.portal){msg="";if(ok){sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta nuova":ok+" buste nuove");else toast(sk?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale",sk?"":"er");return}
-  if(ok){tab="ov";sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta letta":ok+" buste lette");else toast("Nessuna busta letta","er");
-}
+/* ---------- Lettore universale: ragiona su colonne e totali, qualunque sia il software paghe ---------- */
+const SWS=[["NoiPA",/noi\s?pa\b|ministero dell.{0,3}economia e delle finanze|id\s+cedolino/i],["TeamSystem",/team\s?system/i],["ADP",/\bADP\b/],["Inaz",/\binaz\b/i],["Allitude",/allitude/i],["Zucchetti",/zucchetti/i],["Cineca",/\bcineca\b|u-gov/i],["Sistemi",/\bsistemi\s+s\.?p\.?a/i],["Wolters Kluwer",/wolters\s?kluwer|\bgenya\b|b\.point/i],["Datev",/\bdatev\b/i],["Dylog",/\bdylog\b/i],["Buffetti",/\bbuffetti\b/i],["Ranocchi",/\branocchi\b/i],["Jet HR",/\bjet\s?hr\b/i]];
+const swOf=X=>{const f=SWS.find(s=>s[1].test(X));return f?f[0]:""};
+const UN=/^[-+]?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2,6}-?€?$/;
+/* importo di una parola: gestisce 1.234,56 e 123,45-; tra parentesi sono valori solo informativi */
+const uV=s=>{s=s.trim();if(!UN.test(s))return null;const n=P(s.replace(/[€+\-]/g,""));return /-/.test(s)?-n:n};
+const r2=v=>Math.round(v*100)/100;
+/* parole vicine unite in un'unica intestazione */
+function phr(r){const o=[];r.it.forEach(i=>{const l=o[o.length-1];if(l&&i.x-l.r<6)Object.assign(l,{s:l.s+" "+i.s.trim(),r:i.r});else o.push({s:i.s.trim(),x:i.x,r:i.r})});return o}
+/* alcuni PDF scrivono una lettera alla volta: le riunisco */
+/* alcuni PDF hanno una "s" al posto dello spazio (TOTALEsCOMPETENZE) e le parentesi staccate dal numero */
+function normU(R){return R.map(r=>{const q=[];r.it.forEach(i=>{const s=i.s.trim();if(/[A-Z.]s[A-Z]/.test(s)&&!/[a-rt-z]/.test(s))q.push(...splitW([Object.assign({},i,{s:s.replace(/([A-Z.'])s(?=[A-Z])/g,"$1 ")})]));else q.push(i)});
+  const it=q.map((i,k)=>k&&/\($/.test(q[k-1].s.trim())&&/^[\d.,]+\)?$/.test(i.s.trim())?Object.assign({},i,{s:"("+i.s.trim()}):i);return Object.assign({},r,{it,t:it.map(i=>i.s).join(" ").replace(/\s+/g," ").trim()})})}
+function glue(R){let n=0,k=0;R.forEach(r=>r.it.forEach(i=>{n++;if(i.s.trim().length==1)k++}));if(n<40||k/n<.5)return R;
+  return R.map(r=>{const it=[];r.it.forEach(i=>{const l=it[it.length-1];if(l&&i.x-l.r<1.6)Object.assign(l,{s:l.s+i.s.trim(),r:i.r});else it.push(Object.assign({},i,{s:i.s.trim()}))});return Object.assign({},r,{it,t:it.map(i=>i.s).join(" ")})})}
+const HC=/^(competenze|spettanze|avere|compet\.?)$/i,HT=/^(trattenute|ritenute|dare|tratt\.?|riten\.?)$/i,HO=/^(ore|giorni|gg|quantit|riferim|tempo|aliquot|perc|%|imponibil|importo|base|dato|valore|unitari|tariffa|data|importi)/i,HQ=/ore|giorn|gg|quantit|riferim|tempo|aliquot|perc|%/i;
+const dCol=(n,c)=>Math.min(Math.abs(n.r-c.r),Math.abs(n.x-c.x),Math.abs((n.x+n.r-c.x-c.r)/2));
+function uHead(r){if(r.it.length>18||r.it.some(i=>uV(i.s)!=null))return null;const p=phr(r);
+  const one=p.find(q=>/^(trattenute|ritenute|competenze)\s*(e|\/|-)\s*(competenze|trattenute|ritenute)$/i.test(q.s));
+  const oth=skip=>p.filter(q=>!skip.includes(q)&&HO.test(q.s)).map(q=>({x:q.x,r:q.r,k:"o",q:HQ.test(q.s)}));
+  if(one)return{one:true,cols:[{x:one.x,r:one.r,k:"s"},...oth([one])]};
+  const c=p.find(q=>HC.test(q.s)),t=p.find(q=>HT.test(q.s));if(!c||!t)return null;
+  return{cols:[{x:c.x,r:c.r,k:"c"},{x:t.x,r:t.r,k:"t"},...oth([c,t])]}}
+const niceU=t=>{t=t.replace(/([aeiouAEIOU])[`'´’](?=\s|$)/g,(m,v)=>v==v.toUpperCase()?ACC[v.toLowerCase()].toUpperCase():ACC[v]).replace(/\s+/g," ").trim();const L=t.replace(/[^a-zA-Z]/g,"");return L.length>4&&L.replace(/[^A-Z]/g,"").length/L.length>.7?niceF(t):t};
+const UINF=/imponibil|imposta\s+lorda|detrazion|progressiv|aliquota\s+(\w+\s+)?(massima|media)|\biban\b|accantonam|utile\s+t\.?f\.?r/i;
+/* righe della busta, tabella per tabella */
+function uRows(R){const TB=[];let h=null,cur=null,mk=0;
+  R.forEach(r=>{const H=uHead(r);if(H){h=H;cur={V:[],T:[],I:[],lor:null,tra:null,cod:/codice/i.test(r.t)};TB.push(cur);mk=0;return}
+    if(!h)return;const nm=r.it.map(i=>({v:uV(i.s),x:i.x,r:i.r})).filter(n=>n.v!=null);
+    if(!nm.length){if(/tot\w*\.?\s+(delle\s+)?(competenze|trattenute|ritenute)|\bnetto\b/i.test(r.t)){h=null;return}
+      /* sotto-intestazione, per esempio Imponibile | Aliquota | Importo */
+      const p=phr(r).filter(q=>HO.test(q.s));if(p.length>1){h=Object.assign({},h,{cols:h.cols.filter(c=>c.k!="o").concat(p.map(q=>({x:q.x,r:q.r,k:"o",q:HQ.test(q.s)})))});mk=cur.T.length}return}
+    let c=null,t=null;const o=[];
+    nm.forEach(n=>{let b=null,d=1e9;h.cols.forEach(k=>{const q=dCol(n,k);if(q<d){d=q;b=k}});if(!b||d>55||b.k=="o"){o.push([n.v,b?b.q:false]);return}
+      if(b.k=="s"){if(n.v<0)t=-n.v;else c=n.v}else if(b.k=="c")c=n.v;else t=n.v});
+    if(c==null&&t==null)return;
+    if(/^\W*(\S{1,8}\s+)?tot(ale|\.)?\b/i.test(r.t)){
+      if(/totale\s+netto|netto\s+(a|da|in|del)\s+(pag|bus|mes|liq|per)/i.test(r.t))return;
+      if(/previdenz|assistenz|contribut|fiscal|irpef|sindac|altre/i.test(r.t)){if(t!=null){const s=r2(cur.T.slice(mk).reduce((a,x)=>a+x[1],0)),q=r2(t-s);if(q>.02)cur.T.push([/fiscal|irpef/i.test(r.t)?"IRPEF e addizionali":/sindac|altre/i.test(r.t)?"Altre ritenute":"Contributi previdenziali",q,null,null]);mk=cur.T.length}return}
+      const lc=/compet|lordo|spettanz/i.test(r.t),lt=/tratten|riten/i.test(r.t);if(lt&&!lc)cur.tra=t??c;else if(lc&&!lt)cur.lor=c??t;else{if(c!=null)cur.lor=c;if(t!=null)cur.tra=t}return}
+    if(/netto\s+(a|da|in|del)\b|^\W*netto\b|importo\s+netto/i.test(r.t))return;
+    const f=r.it.findIndex(i=>uV(i.s)!=null);let w=r.it.slice(0,f<0?r.it.length:f).map(i=>i.s.trim()).filter(x=>!/^[*#•·|]+$/.test(x));
+    while(w.length>1&&/^(?=.*\d)[A-Z0-9\/.\-]{2,9}$/i.test(w[0])&&/[a-z]/i.test(w.slice(1).join(" ")))w.shift();
+    while(w.length>1&&/^\d{1,2}[\/\-]\d{2,4}$/.test(w[w.length-1]))w.pop();
+    const lb=niceU(w.join(" ")).slice(0,46);if(lb.replace(/[^a-zà-ù]/gi,"").length<3||/^(ferie|permessi|r\.?o\.?l\.?|ex\W?fest\w*|residuo|maturat\w|godut\w|saldo)$/i.test(lb))return;
+    const mkr=(v,s)=>{let bq=[null,null];const a=Math.abs(v);for(let i=0;i<o.length;i++)for(let j=0;j<o.length;j++)if(i!=j&&o[j][1]&&bq[0]==null&&[o[i][0]*o[j][0],o[i][0]*o[j][0]/100].some(z=>Math.abs(z-a)<=Math.max(.02,a*.0002)))bq=[o[i][0],o[j][0]];return[lb,v,...bq]};
+    /* un numero negativo in trattenute scritto come 211,46- resta una trattenuta */
+    if(t!=null&&t<0&&!h.one)t=-t;
+    if(UINF.test(lb)){cur.I.push([c!=null?1:-1,mkr(c!=null?c:t)]);return}
+    if(c!=null)cur.V.push(mkr(c));if(t!=null)cur.T.push(mkr(t))});
+  return TB}
+/* importi vicini a un'etichetta: sulla stessa riga a destra, oppure subito sotto */
+function uNear(R,re){const out=[];R.forEach((r,ri)=>{let s="";const at=[];r.it.forEach((i,k)=>{at.push(s.length);s+=i.s.trim()+" "});const g=new RegExp(re.source,"gi");let m;
+    while((m=g.exec(s))){if(!m[0]){g.lastIndex++;continue}const a=at.findLastIndex?at.findLastIndex(q=>q<=m.index):at.reduce((z,q,k)=>q<=m.index?k:z,0);let b=a;at.forEach((q,k)=>{if(q<m.index+m[0].trim().length)b=Math.max(b,k)});
+      const x0=r.it[a].x,x1=r.it[b].r;let hit=false;
+      for(let k=b+1;k<r.it.length;k++){const v=uV(r.it[k].s);if(v!=null){out.push(v);hit=true;break}if(/[a-z]{3}/i.test(r.it[k].s))break}
+      if(!hit)for(const q of R){if(q===r||q.p!=r.p||Math.abs(q.y-r.y)>6)continue;const z=q.it.filter(i=>i.x>=x1-2&&i.x<x1+150&&uV(i.s)!=null)[0];if(z&&!r.it.some(i=>i.x>x1&&i.r<z.x&&/[a-z]{3}/i.test(i.s))){out.push(uV(z.s));break}}
+      if(hit)continue;let best=null,bd=1e9;
+      for(let j=ri+1;j<R.length&&R[j].p==r.p&&r.y-R[j].y<=32;j++)R[j].it.forEach(i=>{const v=uV(i.s);if(v==null)return;const ov=i.r>=x0-10&&i.x<=x1+22;const d=Math.min(Math.abs(i.r-x1),Math.abs((i.x+i.r-x0-x1)/2),Math.abs(i.x-x0))+(r.y-R[j].y)*.8;if(ov&&d<bd){bd=d;best=v}});
+      if(best!=null)out.push(best)}});return out}
+const L_LOR=/tot(?:ale|\.)?\s*(?:delle\s+)?(?:competenze|lordo|spettanze|retribuzion\w+\s+lord\w)|competenze\s+lorde|retribuzione\s+lorda/,L_TRA=/tot(?:ale|\.)?\s*(?:delle\s+)?(?:trattenute|ritenute)(?!\s+(?:prev|fisc|irpef|soc|contr|assist|sindac))/,L_NET=/netto\s*(?:a|da|in|del)?\s*(?:pagare|pagato|busta|mese|percepire|corrisposto|spettante|liquidare|erogato|accreditato|mensile)|totale\s+netto|importo\s+netto|netto(?=\s*€|\s*$|\s+[-\d])/;
+/* una riga di testo discorsivo (avvisi, comunicazioni) non e' un campo della busta */
+const fraseU=t=>{const w=t.split(/\s+/);return w.length>=8&&w.filter(x=>/^[a-zà-ù'’]{2,}/.test(x)).length>=5};
+/* pagine con dati veri: quelle di soli avvisi non contano */
+function corpo(R){const P0=[...new Set(R.map(r=>r.p))];if(P0.length<2)return R;const B=new Set(P0.filter(p=>{const Q=R.filter(r=>r.p==p);return Q.reduce((n,r)=>n+(fraseU(r.t)?0:r.it.filter(i=>uV(i.s)!=null).length),0)>=5}));return B.size&&B.size<P0.length?R.filter(r=>B.has(r.p)):R}
+/* mese scritto nel nome del file: 05-22.pdf, 2022_05.pdf, maggio 2022.pdf */
+function perN(n){n=String(n||"").replace(/\.\w{2,4}$/,"").toLowerCase();let q=n.match(new RegExp("("+MESI.join("|")+")\\D{0,3}((?:20)?\\d\\d)(?!\\d)"));if(q)return[+q[2].slice(-2)+2000,MESI.indexOf(q[1])+1];q=n.match(/(?:^|\D)(20\d\d)[-_. ]?(0[1-9]|1[0-2])(?!\d)/);if(q)return[+q[1],+q[2]];q=n.match(/(?:^|\D)(0?[1-9]|1[0-2])[-_. ](?:20)?(\d\d)$/);return q?[2000+ +q[2],+q[1]]:null}
+/* mese e anno della busta: conta dove è scritto. Vale di più da solo nella testata; non valgono frasi, date con il giorno, assunzione, scatti, scadenze, arretrati */
+function perU(R,name){const now=new Date(),lim=now.getFullYear()*12+now.getMonth()+2,AB=MESI.map(m=>m.slice(0,3)),bad=/assun|nasc|scatto|scaden|cessa|anzian|decorr|valuta|arretrat|conguagl|addizion|contratto|nomina|stampa|termine|\bd\.?\s?l\.?\b|\bd\.?p\.?c\.?m|legge|\bart\b|\bdal\b(?!.*\bal\b)/i,good=/period|mese|rata|retribuz|cedolin|mensilit|competenza|busta|stipendi|paga|riferim/i,C={},top={};
+  R.forEach(r=>{top[r.p]=Math.max(top[r.p]||0,r.y)});
+  R.forEach((r,ri)=>{const T=r.t,fr=fraseU(T),ph=phr(r),add=(m,y,b,ix,tx)=>{const k=y*12+m;if(!(m>=1&&m<=12)||y<1995||k>lim)return;let z=b;const h=ph.find(q=>q.s.includes(tx)),hi=ph.indexOf(h),hp=h&&hi>0&&!/\d[\/.\-]\d/.test(ph[hi-1].s)&&!new RegExp(MESI.join("|"),"i").test(ph[hi-1].s)&&h.x-ph[hi-1].r<90?ph[hi-1].s+" ":"",pre=h?(hp+h.s.slice(0,h.s.indexOf(tx))).slice(-34):T.slice(Math.max(0,ix-28),ix);
+      if(fr)z-=9;else if(h){const rest=h.s.replace(tx,"").replace(/[^a-zà-ù]/gi,"");if(!rest||good.test(h.s)&&rest.length<28)z+=5;
+        /* etichetta scritta sopra il valore */
+        for(let j=ri-1;j>=0&&j>ri-7&&R[j].p==r.p&&R[j].y-r.y<=26;j--){const e=phr(R[j]).find(q=>q.r>h.x-6&&q.x<h.r+6&&/[a-z]{3}/i.test(q.s));if(e){if(bad.test(e.s))z-=9;else if(good.test(e.s))z+=3;break}}}
+      if(!h&&!fr&&b>=4)z+=4;if(/(?:^|\D)\d{1,2}\s*[°º^]?\s*$/.test(pre)&&b>=4)z-=7;if(b<10&&bad.test(pre))z-=9;else if(good.test(pre))z+=3;if(r.y>top[r.p]*.55)z+=1;
+      const c=C[k]||(C[k]={y,m,z:-99,n:0});c.n++;if(z>c.z)c.z=z};let q;
+    const a=new RegExp("("+MESI.join("|")+")\\s*[\\/\\-]?\\s*(20\\d\\d)","gi");while((q=a.exec(T)))add(MESI.indexOf(q[1].toLowerCase())+1,+q[2],5,q.index,q[0]);
+    const b=new RegExp("\\b("+AB.join("|")+")[.]?\\s*[\\/\\-' ]\\s*(20\\d\\d)","gi");while((q=b.exec(T)))add(AB.indexOf(q[1].toLowerCase())+1,+q[2],4,q.index,q[0]);
+    q=T.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d)\s*(?:al?|-|\/)?\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d)/i);if(q&&q[2]==q[5]&&q[3]==q[6]&&+q[1]<=2&&+q[4]>=28)add(+q[2],+q[3],10,0,q[0]);
+    r.it.forEach(t=>{const w=t.s.trim(),z=w.match(/^(0?[1-9]|1[0-2])[\/\-](20\d\d)$/);if(z)add(+z[1],+z[2],r.it.some(q=>uV(q.s)!=null)?-3:2,T.indexOf(w),w)})});
+  const nf=perN(name),L=Object.values(C);L.forEach(c=>{c.z+=Math.min(4,c.n-1)*.5;if(nf&&nf[0]==c.y&&nf[1]==c.m)c.z+=4});L.sort((x,y)=>y.z-x.z);const B=L[0];
+  if(!B||B.z<=-4)return null;const D=L[1];return[B.y,B.m,B.z<4||!!D&&B.z-D.z<2.5||!!nf&&(nf[0]!=B.y||nf[1]!=B.m)&&L.some(c=>c.y==nf[0]&&c.m==nf[1])]}
+/* ferie, permessi, ROL: tabella dritta o girata, con nomi e ordine delle colonne diversi */
+const RK=s=>{s=s.replace(/\s+/g," ").trim().replace(/^tot\w*\.?\s+/i,"");if(/teoric/i.test(s))return null;if(/^comp\.?\s?a\.?c/i.test(s))return"mat";const pr=/a\.?\s?p\.?$|prec/i.test(s);if(/^(god|fruit|usufr|utilizz)/i.test(s))return pr?"gap":"god";if(/^(ann\w*\.?\s*prec|a\.?p\.?$|arretrat)/i.test(s))return"ap";if(/^(resid|saldo|rimanen|disponib|res\.)/i.test(s))return pr?"ap":"sal";if(/^(matur|spettant|spett\.|mat\.)/i.test(s))return"mat";return null};
+const RL=s=>/^\W*ferie\b/i.test(s)?"ferie":/^\W*(perm|p\.?a\.?r\b)/i.test(s)?"perm":/^\W*(r\.?\s?o\.?\s?l\b|riduz)/i.test(s)?"rol":/^\W*ex\W{0,2}\s?fest/i.test(s)?"exf":null;
+const rV=s=>{s=s.trim();return /^-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?-?$/.test(s)?(/-/.test(s)?-1:1)*P(s.replace(/-/g,"")):null};
+function rateiU(R,m,hd){const o={};let gg=false;const fin=(k,c,day)=>{if(o[k])return;let{ap,mat,god,sal,gap}=c;if(![ap,mat,god,sal].some(v=>v))return;
+    if(gap!=null||c.g4){const g=god||0,ga=gap||0,A=ap||0,S=sal||0;mat=mat??r5(S+g);ap=r5(A+ga);god=r5(g+ga);sal=r5(S+A)}
+    else{const A=ap||0,G=god||0;if(mat!=null&&sal!=null&&A>.02&&Math.abs(mat-G-sal)<.02)sal=r5(sal+A);sal=sal??r5(A+(mat||0)-G);mat=mat??r5(sal+G-A);ap=A;god=G}
+    let a=[ap,mat,god,sal];if(!a.some(v=>v))return;const rt=m?mat/m:0;if(day||(k=="ferie"&&day==null&&mat<=36&&rt>=1.4&&rt<=3.05)){a=a.map(v=>r5(v*(hd||8)));gg=true}o[k]=a};
+  R.forEach((r,ri)=>{if(r.it.some(i=>uV(i.s)!=null))return;const p=phr(r),hk=p.map(q=>({x:q.x,r:q.r,k:RK(q.s)})).filter(q=>q.k),un=t=>/\b(giorni|gg)\b/i.test(t)?true:/\bore\b/i.test(t)?false:null;
+    const ks=new Set(hk.map(q=>q.k));
+    if(ks.size>=2&&(ks.has("god")||ks.has("sal"))){for(let j=ri+1;j<R.length&&j<ri+12&&R[j].p==r.p&&r.y-R[j].y<130;j++){const k=RL(R[j].t);if(!k)continue;const c={g4:ks.has("gap")};R[j].it.forEach(i=>{const v=rV(i.s);if(v==null)return;let b=null,d=40;hk.forEach(q=>{const z=dCol(i,q);if(z<d){d=z;b=q.k}});if(b&&c[b]==null)c[b]=v});const u=un(R[j].t);fin(k,c,u!=null?u:un(r.t))}return}
+    const hl=p.map(q=>({x:q.x,r:q.r,k:RL(q.s)})).filter(q=>q.k);
+    if(new Set(hl.map(q=>q.k)).size>=2){const C={};for(let j=ri+1;j<R.length&&j<ri+9&&R[j].p==r.p&&r.y-R[j].y<120;j++){const lab=R[j].it.filter(i=>rV(i.s)==null).map(i=>i.s.trim()).join(" "),k=RK(lab);if(!k)continue;R[j].it.forEach(i=>{const v=rV(i.s);if(v==null)return;let b=null,d=40;hl.forEach(q=>{const z=dCol(i,q);if(z<d){d=z;b=q.k}});if(b){C[b]=C[b]||{};if(C[b][k]==null)C[b][k]=v}})}
+      Object.keys(C).forEach(k=>fin(k,C[k],un(r.t)))}});
+  if(o.exf){if(!o.perm)o.perm=o.exf;delete o.exf}o.gg=gg;return o}
+const r5=v=>Math.round(v*1e5)/1e5;
+function assU(R){for(let i=0;i<R.length;i++){const k=R[i].it.findIndex(x=>/^assun/i.test(x.s.trim()));if(k<0)continue;const L=R[i].it[k],D=x=>{const d=x.s.trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);return d&&+d[2]<=12?d[3]+"-"+d[2].padStart(2,"0")+"-"+d[1].padStart(2,"0"):null};
+    for(let j=k+1;j<R[i].it.length&&j<k+4;j++){const d=D(R[i].it[j]);if(d)return d}
+    for(let j=i+1;j<R.length&&R[j].p==R[i].p&&R[i].y-R[j].y<30;j++)for(const x of R[j].it){const d=D(x);if(d&&dCol(x,L)<40)return d}}return null}
+function parseU(R,name){R=normU(glue(R));const X=R.map(r=>r.t).join(" \n "),per=perU(R,name)||[null,null],sum=a=>r2(a.reduce((t,x)=>t+x[1],0));
+  let TB=uRows(R).filter(t=>t.V.length+t.T.length+t.I.length);
+  const cl=uNear(R,L_LOR),ct=uNear(R,L_TRA),cn=uNear(R,L_NET);TB.forEach(t=>{if(t.lor!=null)cl.unshift(t.lor);if(t.tra!=null)ct.unshift(t.tra)});
+  /* la tabella di dettaglio, senza contare due volte riepiloghi e copie */
+  const pick=()=>{if(!TB.length)return{V:[],T:[],I:[]};const all={V:TB.flatMap(t=>t.V),T:TB.flatMap(t=>t.T),I:TB.flatMap(t=>t.I)};if(TB.length<2)return all;const LL=cl.concat(sum(all.V)),fit=t=>cl.some(l=>Math.abs(sum(t.V)-l)<=1);if(fit(all))return all;const F=TB.filter(fit).sort((a,b)=>(b.cod-a.cod)||(b.V.length+b.T.length)-(a.V.length+a.T.length));return F[0]||all};
+  const D=pick();let V=D.V.slice(),T=D.T.slice();
+  const LC=[...new Set(cl)].filter(v=>v>0),TC=[...new Set(ct.map(Math.abs))],NC=[...new Set(cn)].filter(v=>v>0);if(V.length)LC.push(sum(V));if(T.length)TC.push(sum(T));
+  /* lordo − trattenute = netto: è la prova che ho preso i numeri giusti */
+  let best=null;NC.forEach((n,a)=>LC.forEach((l,b)=>TC.forEach((t,c)=>{const e=Math.abs(l-t-n);if(e<=1.01&&l>=n){const w=a+b+c+e*2;if(!best||w<best.w)best={w,l,t,n}}})));
+  let lordo,netto,tr,ok=!!best;if(best){lordo=best.l;tr=best.t;netto=best.n}else{lordo=LC.length?LC[0]:null;tr=TC.length?TC[0]:null;netto=NC.length?Math.max(...NC.filter(v=>lordo==null||v<=lordo+1)):null;if(netto==null||!isFinite(netto))netto=null;if(netto==null&&lordo!=null&&tr!=null&&tr<lordo)netto=r2(lordo-tr);if(lordo==null&&netto!=null&&tr!=null)lordo=r2(netto+tr)}
+  if(D.I.length&&tr!=null){const i=D.I.filter(x=>x[0]<0).map(x=>x[1]);if(i.length&&Math.abs(sum(T)-tr)>1&&Math.abs(sum(T)+sum(i)-tr)<=1)T=T.concat(i)}
+  if(lordo!=null&&V.length){const q=r2(lordo-sum(V));if(q>1)V.push(["Altre voci",q,null,null]);else if(q<-1)V=[["Competenze totali",lordo,null,null]]}
+  if(lordo!=null&&netto!=null){const q=r2(lordo-netto-sum(T));if(q>1)T.push([T.length?"Altre trattenute":"Contributi e IRPEF",q,null,null]);else if(q<-1.01)T=[["Trattenute totali",r2(lordo-netto),null,null]];else if(Math.abs(q)>=.01&&T.length)T.push(["Arrotondamento",q,null,null])}
+  const ordi=V.some(v=>/stipend|retribuz|paga|ordinari|minimo|conting|lavoro/i.test(v[0])&&!/tredic|quattord|13|14/i.test(v[0])),a13=/tredicesima|13\D{0,3}\s?mensilit/i.test(X),a14=/quattordicesima|14\D{0,3}\s?mensilit/i.test(X),ra=rateiU(R,per[1],cfg.hd||8);
+  const L=R.map(r=>r.t),qm=findAmt(L,/quota\s*(?:t\.?f\.?r|del\s+mese\s+t\.?f\.?r)/i);
+  return{id:Date.now()+Math.random(),file:name,y:per[0],m:per[1],lordo,netto,voci:V.slice(0,40),tratt:T.slice(0,40),tipo:ordi||!V.length?"":a13?"13a":a14?"14a":"",ferie:ra.ferie||[],perm:ra.perm||[],rol:ra.rol||[],tfr:qm,ass:assU(R),tf:qm!=null?{qm,cm:null}:null,_ok:ok,_gg:ra.gg,_sw:swOf(X)}}
+/* quanto è coerente una lettura: serve per scegliere tra i lettori */
+const tieU=s=>s.lordo!=null&&s.netto!=null&&s.tratt&&s.tratt.length&&Math.abs(s.lordo-s.tratt.reduce((t,x)=>t+x[1],0)-s.netto)<=1.5;
+const fitU=s=>(tieU(s)||s._ok?5:0)+(s.netto>0?2:0)+(s.lordo>0?1:0)+(s.y&&s.m?1:0)+(s.voci.length>1?1:0)+(s.ferie.length||s.perm.length||s.rol.length?1:0);
+/* è davvero una busta paga? */
+function whyNot(R){const X=R.map(r=>r.t).join(" ");if(X.replace(/[^a-z]/gi,"").length<40)return"scan";if(/certificazione\s+unica/i.test(X)&&!/netto\s+(a|da|in|del)/i.test(X))return"cu";
+  const k=[/trattenut|ritenut/i,/competenz|spettanz|retribuzione\s+lorda/i,/netto/i,/retribuz|stipend|cedolino|busta\s+paga|libro\s+unico|salari|emolument|prospetto\s+paga/i,/\binps\b|inpdap|irpef|contribut|previdenz/i].filter(q=>q.test(X)).length;return k<3?"no":""}
+function parseAny(R,name,mod){const q=parseAny0(R,name,mod),d=perU(R,name);q[0]._pd=!!(d&&d[2]);return q}
+function parseAny0(R,name,mod){if(isF(R))return[Object.assign(parseF(R,name),{_ok:true}),"Foglio retribuzione"];
+  const zc=R.reduce((n,r)=>n+r.it.filter(i=>/^[ZF]\d{5}$/.test(i.s.trim())).length,0),z=parseZ(R,name);
+  if(!z.ferie.length&&!z.perm.length&&!z.rol.length){const q=rateiU(R,z.m,cfg.hd||8);["ferie","perm","rol"].forEach(k=>{if(q[k])z[k]=q[k]});z._gg=q.gg}
+  if(zc>=3||mod=="zucchetti"&&tieU(z))return[Object.assign(z,{_ok:tieU(z)||zc>=3&&z.netto>0&&z.lordo>0&&z.voci.length>2}),"Zucchetti"];
+  const u=parseU(R,name),lbU=u._sw||"Lettura automatica";if(u.netto==null&&u.lordo==null){const g=parseG(R,name);if(fitU(g)>fitU(z)&&fitU(g)>fitU(u))return[Object.assign(g,{_ok:tieU(g)}),"Lettura automatica"]}
+  return fitU(z)>fitU(u)?[Object.assign(z,{_ok:tieU(z)}),"Zucchetti"]:[u,lbU]}
+/* un PDF può contenere più buste: le separo quando cambiano mese o mensilità */
+function parseDoc(R,name,mod){R=corpo(R);const pg=[...new Set(R.map(r=>r.p))];
+  if(pg.length>1){const G=[];pg.forEach(p=>{const Q=R.filter(r=>r.p==p),s=parseAny(Q,name,mod),ok=s[0].netto>0&&s[0].y&&s[0].m&&fitU(s[0])>=8,k=s[0].y+"-"+(s[0].tipo||s[0].m),L=G[G.length-1];if(L&&L.ok&&s[0].netto>0&&s[0].netto==L.n&&s[0].lordo==L.l&&(!ok||L.k==k||!s[0].m||s[0].voci.length!=L.v)){L.R=L.R.concat(Q);return}if(ok&&(!G.length||G[G.length-1].k!=k||!G[G.length-1].ok))G.push({k,ok,n:s[0].netto,l:s[0].lordo,v:s[0].voci.length,R:G.length&&!G[G.length-1].ok?G.pop().R.concat(Q):Q});else if(G.length){const g=G[G.length-1];if(!ok)g.R=g.R.concat(Q)}else G.push({k:"",ok:false,R:Q})});
+    if(new Set(G.filter(g=>g.ok).map(g=>g.k)).size>1){const seen=new Set();return G.filter(g=>g.ok&&!seen.has(g.k)&&seen.add(g.k)).map(g=>parseAny(g.R,name,mod))}}
+  return[parseAny(R,name,mod)]}
+function parseModel(R,name,mod){return parseDoc(R,name,mod)[0]}
+/* modello anonimo: solo parole tipiche della busta, niente nomi, cifre azzerate */
+const VOC=/^(tot\w*|compet\w*|tratten\w*|riten\w*|netto|lord\w*|busta|paga\w*|pagare|mese|period\w*|retribuz\w*|stipendi\w*|cedolino|ferie|permess\w*|r\.?o\.?l\.?|ex|fest\w*|residu\w*|matur\w*|godut\w*|saldo|spettant\w*|anno|prec\w*|a\.?p\.?|ore|giorni|gg|importo|base|unitario|quantit\w*|riferimento|aliquota|imponibil\w*|irpef|inps|inail|contribut\w*|ivs|cigs?|tfr|t\.f\.r\.|quota|fondo|imposta|detrazion\w*|addizional\w*|regional\w*|comunal\w*|arrotond\w*|codice|descrizione|voc[ei]|straordinar\w*|indennit\S*|premio|minimo|contingenza|scatt\w*|superminimo|edr|elemento|livello|qualifica|assunzione|data|dal|al|del|di|da|in|e|a|la|il|per|con|tredicesima|quattordicesima|mensilit\S*|lavor\w*|dipendente|azienda|matricola|progressiv\w*|previdenzial\w*|fiscal\w*|ordinari\w*|malattia|festivit\S*|credito|bonus|teamsystem|zucchetti|adp|inaz|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)[.:]?$/i;
+const anonU=R=>"Modello anonimo Paga+ v"+APPV+"\n"+R.map(r=>`p${r.p} y${Math.round(r.y)} `+r.it.map(i=>{const s=i.s.trim();return Math.round(i.x)+"-"+Math.round(i.r)+":"+(VOC.test(s)?s:/\d/.test(s)&&!/[a-z]/i.test(s)?s.replace(/\d/g,"0"):"x".repeat(Math.min(8,s.length)))}).join(" ")).join("\n");
+/* ---------- caricamento ---------- */
+const FERR={scan:"È una scansione o una foto: serve il PDF originale, quello con il testo selezionabile",cu:"Sembra una Certificazione Unica, non una busta paga",no:"Non sembra una busta paga",vuota:"È una busta paga, ma non trovo lordo e netto",rotto:"Il file è rovinato o non è un PDF",grande:"Il file è troppo grande"};
+let upR=null;/* esito dell'ultimo caricamento, mostrato nel pannello */
+async function leggi(buf,name,pw){let R;if(buf.byteLength>4e7)return{err:"grande"};
+  try{R=await readPdf({arrayBuffer:async()=>buf.slice(0)},pw)}catch(e){return{err:e&&e.name=="PasswordException"?(pw?"pwno":"pw"):"rotto"}}
+  const w=whyNot(R);if(w)return{err:w,R};
+  const L=parseDoc(R,name,model).map(([q,sw])=>({s:Object.assign(safeS(q),{}),sw,ok:q._ok,gg:q._gg,pd:q._pd})).filter(x=>x.s.lordo!=null||x.s.netto!=null);
+  L.forEach(x=>{delete x.s._ok;delete x.s._pd;delete x.s._gg;delete x.s._sw});return L.length?{L,R}:{err:"vuota",R}}
+const sameP=(a,b)=>b.m&&a.y==b.y&&a.m==b.m&&(a.tipo||"")==(b.tipo||"");
+async function metti(x,buf,pw){const s=x.s;if(!s.y){s.y=new Date().getFullYear();s.m=0}s.rv=RV;if(pw)s.pw=1;slips.push(s);if(buf&&await pdfPut(s.id,buf))s.pdf=true;return s}
+async function upUno(f,buf,opt,pw){const o=await leggi(buf,f.name,pw),out=[];if(o.err){out.push({st:o.err=="pw"||o.err=="pwno"?"pw":"er",err:o.err,n:f.name,f,buf,an:o.err=="vuota"?anonU(o.R):null});return out}
+  for(const x of o.L){const s=x.s,e=s.m&&slips.find(q=>sameP(q,s));
+    if(e&&opt.skip){out.push({st:"dup",id:e.id});continue}
+    if(e){const d=k=>Math.abs((e[k]||0)-(s[k]||0))>.01;
+      if(!d("netto")&&!d("lordo")){/* la stessa busta: tengo quella che c'è, con le tue correzioni, e aggiungo solo quello che manca */
+        ["el","elTot","nsc","ass","tf","tfr"].forEach(k=>{if(e[k]==null&&s[k]!=null)e[k]=s[k]});["ferie","perm","rol"].forEach(k=>{if(!e[k].length&&s[k].length)e[k]=s[k]});if(!e.pdf&&await pdfPut(e.id,buf))e.pdf=true;out.push({st:"dup",id:e.id,n:f.name});continue}
+      out.push({st:"diff",id:e.id,x,buf,pw:!!pw,n:f.name});continue}
+    const q=await metti(x,buf,pw);out.push({st:!q.m?"mese":!x.ok||q.netto==null||q.lordo==null?"warn":x.pd?"pd":"ok",id:q.id,sw:x.sw,gg:x.gg,n:f.name,nu:q,an:x.ok?null:anonU(o.R)})}
+  return out}
+async function upload(files,opt){opt=opt||{};const A=[],prima=new Set(slips.map(rsKey)),fn=files.length;let fi=0;
+  for(const f of files){fi++;msg=`<div class="skl" role="status"><div style="width:45%"></div><div style="width:80%"></div><div style="width:65%"></div><span class="mu shtx">Lettura ${fi} di ${fn}…</span></div>`;draw();
+    try{A.push(...await upUno(f,await f.arrayBuffer(),opt))}catch(e){A.push({st:"er",err:"rotto",n:f.name})}}
+  msg="";const N=A.filter(a=>a.nu),n=N.length;slips.sort((a,b)=>ord(b)-ord(a));save();rsNew(prima,N.map(a=>a.nu));
+  if(n){sel=slips[0].id;yr=slips[0].y;lt=null}
+  if(opt.portal){draw();const bad=A.filter(a=>["er","pw"].includes(a.st)).length;if(n)okPop(n==1?"1 busta nuova":n+" buste nuove");else toast(A.some(a=>a.st=="dup")?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale",bad?"er":"");return}
+  if(n)tab="ov";
+  if(n&&A.every(a=>a.st=="ok"&&!a.gg)){draw();okPop(n==1?"1 busta letta":n+" buste lette");return}
+  upR=A;draw();drawX()}
+/* pannello con l'esito: cosa ho letto, cosa va controllato e perché */
+const upG=a=>a.st=="ok"||a.st=="dup"||a.st=="fix";
+function upDlg(){const n=upR.filter(a=>a.nu).length,w=upR.filter(a=>!upG(a)).length,E0=v=>v==null?"non trovato":E(v);
+  const row=(a,i)=>{const s=a.id&&slips.find(q=>q.id==a.id),ic=k=>`<i class="${k}"><svg viewBox="0 0 24 24">${k=="o"?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 6v7M12 17.2v.1"/>'}</svg></i>`,nm=esc(String(a.n||"").slice(0,60)),B=(t,f,c)=>`<button class="${c||""}" onclick="${f}">${t}</button>`;
+    if(a.st=="pw")return`<div class="upr">${ic("w")}<div><b>${nm}</b><small>${a.err=="pwno"?"Password sbagliata, riprova":"È protetto da password. Spesso è il codice fiscale o la data di nascita"}</small><form onsubmit="event.preventDefault();upPw(${i})"><input id="upw${i}" type="password" autocomplete="off" autocapitalize="off" placeholder="Password del PDF" aria-label="Password di ${nm}"><button>Apri</button></form></div></div>`;
+    if(a.st=="er")return`<div class="upr">${ic("e")}<div><b>${nm}</b><small>${FERR[a.err]||FERR.rotto}</small>${a.an?`<p>${B("Aiutami a leggerla","upAn("+i+")")}</p>`:""}</div></div>`;
+    if(!s)return"";const T=lab(s);
+    if(a.st=="diff")return`<div class="upr">${ic("w")}<div><b>${T}: c’è già, con importi diversi</b><small>Salvata: netto ${E0(s.netto)}. In questo PDF: ${E0(a.x.s.netto)}</small><p>${B("Tieni la mia","upKeep("+i+")")}${B("Sostituisci","upRep("+i+")","p")}</p></div></div>`;
+    if(a.st=="dup")return`<div class="upr">${ic("o")}<div><b>${T}</b><small>C’era già: non ho cambiato niente</small></div></div>`;
+    if(a.st=="fix")return`<div class="upr">${ic("o")}<div><b>${T}</b><small>Era salvata come ${a.old}. Netto ${E0(s.netto)}${a.vuoto?`<br>${a.old[0].toUpperCase()+a.old.slice(1)} ora manca: se hai quella busta, ricaricala`:""}</small></div></div>`;
+    const why=a.st=="pd"?`Nel PDF ci sono più mesi: ho scelto ${T.toLowerCase()}. È giusto?`:a.st=="mese"?"Non trovo il mese: sceglilo tu":a.st=="warn"?(s.netto==null||s.lordo==null?"Manca "+(s.netto==null?"il netto":"il lordo"):"Lordo meno trattenute non dà il netto")+": controlla gli importi":"";
+    return`<div class="upr">${ic(why?"w":"o")}<div><b>${s.m?T:"Mese da scegliere"}</b><small>Netto ${E0(s.netto)}${a.sw?" · "+esc(a.sw):""}${why?"<br>"+why:""}${a.gg?`<br>Ferie in giorni: le ho convertite a ${fmt(cfg.hd||8)} ore al giorno`:""}</small>${why?`<p>${B("Controlla","upEd("+i+")","p")}${a.an?B("Segnala il formato","upAn("+i+")"):""}</p>`:""}</div></div>`};
+  const nx=upR.filter(a=>a.st=="fix").length,T=nx?(nx==1?"Ho corretto il mese di una busta":`Ho corretto il mese di ${nx} buste`):n?(n==1?"1 busta letta":n+" buste lette"):w?"Non ho aggiunto buste":"Buste già presenti";
+  return bsH(T,w?(w==1?"Una richiede attenzione":w+" richiedono attenzione"):"",upR.map((a,i)=>[a,i]).sort((a,b)=>upG(a[0])-upG(b[0])).map(q=>row(...q)).join(""),`<button class="btn" onclick="upEnd()">Fatto</button>`,"up-d")}
+function upEnd(){upR=null;drawX();setTimeout(rsNext,500)}
+function upAgg(i,L){const pr=new Set(slips.filter(s=>!L.some(a=>a.nu===s)).map(rsKey));upR.splice(i,1,...L);slips.sort((a,b)=>ord(b)-ord(a));save();const N=L.filter(a=>a.nu).map(a=>a.nu);if(N.length){rsNew(pr,N);sel=slips[0].id;yr=slips[0].y;tab="ov"}lt=tab;draw();drawX()}
+async function upPw(i){const a=upR[i],e=document.getElementById("upw"+i),v=e?e.value:"";if(!v||a.busy)return;a.busy=1;const L=await upUno(a.f,a.buf,{},v);a.busy=0;if(!upR||upR[i]!==a)return;hap();upAgg(i,L)}
+function upKeep(i){const a=upR[i];hap();upR[i]={st:"dup",id:a.id,n:a.n};drawX()}
+async function upRep(i){const a=upR[i],o=slips.find(q=>q.id==a.id);if(!o||a.busy)return;a.busy=1;hap();slips=slips.filter(q=>q!==o);pdfDel(o.id);const q=await metti(a.x,a.buf,a.pw);if(sel==o.id)sel=q.id;slips.sort((x,y)=>ord(y)-ord(x));save();if(upR)upR[i]={st:a.x.ok?"ok":"warn",id:q.id,sw:a.x.sw,gg:a.x.gg,n:a.n};lt=tab;draw();drawX()}
+function upEd(i){const id=upR[i].id;upR=null;drawX();ebOpen(id)}
+async function upAn(i){try{if(await shareFile("modello-anonimo.txt",upR[i].an,"text/plain","Modello anonimo"))toast("Modello anonimo pronto: niente nomi né importi","ok")}catch(e){toast("Condivisione non riuscita","er")}}
 const ord=s=>s.y*16+(s.tipo=="13a"?14:s.tipo=="14a"?6.5:s.m);
 const TL=s=>s.tipo=="13a"?"13ª":s.tipo=="14a"?"14ª":null;
 const lab=s=>(s.tipo=="13a"?"Tredicesima ":s.tipo=="14a"?"Quattordicesima ":s.m?MESI[s.m-1][0].toUpperCase()+MESI[s.m-1].slice(1)+" ":"")+s.y;
@@ -953,19 +1121,19 @@ function riep730(y,S,NM){if(!S.length)return"";const o=r730(S),mm=missing(y),mis
 async function riepShare(y){const S=slips.filter(s=>s.y==y).sort((a,b)=>ord(a)-ord(b)),o=r730(S),f=v=>N2(v)+" €";
   const t=[`Paga+ · Riepilogo ${y} per il 730`,`Buste caricate: ${S.length} (${S.map(lab).join(", ")})`,"",`Lordo dell'anno: ${f(o.lordo)}`,...R730.filter(r=>o[r[0]]>0).map(r=>`${r[1]}: ${f(o[r[0]])}`),`Netto ricevuto: ${f(o.netto)}`,"","Somme delle buste paga caricate in Paga+: da confrontare con la Certificazione Unica."].join("\n");
   try{if(await shareFile(`Riepilogo-${y}-Paga+.txt`.replace("+","plus"),t,"text/plain","Riepilogo "+y))okPop("Riepilogo pronto")}catch(e){toast("Condivisione non riuscita","er")}}
-const MODELS=[["auto","Auto-riconoscimento","Riconosce da sola il formato"],["zucchetti","Zucchetti","Testato su cedolini reali"],["generico","Altri software paghe","Formato «Foglio retribuzione» e lettura generica"]];
+const MODELS=[["auto","Auto-riconoscimento","Riconosce da sola il formato"],["zucchetti","Zucchetti","Testato su cedolini reali"],["generico","Altri software paghe","NoiPA, TeamSystem, ADP, Inaz e altri: legge colonne e totali, poi controlla i conti"]];
 let defM="auto";try{defM=localStorage.getItem("defModel")||"auto"}catch(e){}if(!MODELS.some(m=>m[0]==defM))defM="auto";let model=defM;
 function setModel(k){model=k;draw()}
 function setDef(){defM=defM==model?"auto":model;try{localStorage.setItem("defModel",defM)}catch(e){}draw()}
 function load(){
   const ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   return`<label class="drop"><i><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></i>Scegli uno o più PDF<br><span class="mu">${DOVE}</span>
-  <input type="file" accept="application/pdf" multiple hidden onchange="upload(this.files)"></label>
+  <input type="file" accept="application/pdf,.pdf" multiple hidden onchange="upload(this.files)"></label>
   <div class="mu" style="margin-top:14px">${msg}</div>
   ${PS()?`<div class="card" style="padding:4px 18px"><div class="op" onclick="portalOpen()"><span><b>Scaricale dal portale aziendale</b><small>Paga+ le cerca e le carica da solo</small></span>${CHEV}</div></div>`:""}
   <details class="card sec" ${oS.fmt?"open":""} ontoggle="oS.fmt=this.open"><summary onclick="this.parentNode.classList.add('an')"><span>Formato della busta</span><span class="sv">${{auto:"Automatico",zucchetti:"Zucchetti",generico:"Altro"}[model]}</span></summary><div class="sb">${MODELS.map(m=>`<div class="op" onclick="setModel('${m[0]}')"><span><b>${m[1]}</b><small>${m[2]}${defM==m[0]?" · Predefinito":""}</small></span>${model==m[0]?ck:""}</div>`).join("")}
   <div class="op" onclick="setDef()"><span><b>Usa come predefinito</b><small>Selezionato ogni volta che apri Carica</small></span><span class="sw ${defM==model?"on":""}"></span></div></div></details>
-  <div class="mu" style="margin:14px 6px">Funziona con i PDF digitali, non con scansioni o foto. Se un dato manca puoi correggerlo nel Dettaglio.${NSHARE()?" Puoi anche aprire la busta in un'altra app e toccare <b>Condividi → Paga+</b>.":""}</div>`}
+  <div class="mu" style="margin:14px 6px">Vanno bene i PDF originali, anche con password o con più mesi nello stesso file. Scansioni e foto no. Quando i conti non tornano te lo dico subito.${NSHARE()?" Puoi anche aprire la busta in un'altra app e toccare <b>Condividi → Paga+</b>.":""}</div>`}
 const IC={ov:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/>',home:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',year:'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 const NAV=[["ov","Home"],["home","Dettaglio"],["year","Annuale"]],TT={ov:"Panoramica",home:"Dettaglio",year:"Annuale",up:"Carica"};let lt=null;
 let mo=false,dm=false,em=false,bm=false,ss=false,dsel=new Set(),dc=false,tmT=null;
@@ -1132,7 +1300,7 @@ const locked=()=>Date.now()<fail.until;
 function drawL(){
   const el=document.getElementById("lk");if(!el)return;
   clearTimeout(lkT);
-  if(rsD||pkO)drawX();
+  if(rsD||pkO||upR)drawX();
   if(!lk){el.innerHTML="";setTimeout(rsNext,900);if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}icoSync();autoBk();reread()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
   try{document.body.style.overflow="hidden"}catch(e){}
   if(lk.mode=="forgot"){
@@ -1247,23 +1415,27 @@ const pdfDel=id=>idbOp("readwrite",s=>s.delete(String(id))).catch(()=>{});
 async function pdfRecode(oldK,newK){try{const ks=await idbOp("readonly",s=>s.getAllKeys());for(const k of ks||[]){const r=await idbOp("readonly",s=>s.get(k));if(!r)continue;const plain=r.e?(oldK?await aesDec(oldK,r.d):null):new Uint8Array(r.d);if(!plain)continue;const d=newK?await aesEnc(newK,plain):plain;await idbOp("readwrite",s=>s.put({e:!!newK,d},k))}}catch(e){}}
 const pdfClear=()=>idbOp("readwrite",s=>s.clear()).catch(()=>{});
 /* Quando l'app impara a leggere dati nuovi, rilegge da sola i PDF gia' salvati. Importi e correzioni fatte a mano non cambiano */
-const RV=2;
-async function reread(){if(reread.on||lk||(sec&&sec.h&&sec.wk&&!dk))return;reread.on=1;const me=pid;let n=0;
+const RV=3;
+/* se il mese salvato e' quello preso per errore dalla vecchia regola, lo correggo */
+function meseGiusto(s,t,R){const o=PERIOD(R.map(r=>r.t).join(" \n "));if(!t.m||s.tipo!=t.tipo||o[0]!=s.y||o[1]!=s.m||(t.y==s.y&&t.m==s.m))return null;if(Math.abs((s.netto||0)-(t.netto||0))>.01||Math.abs((s.lordo||0)-(t.lordo||0))>.01)return null;
+  const k0=rsKey(s),old=lab(s).toLowerCase(),e=slips.find(q=>q!==s&&sameP(q,t));if(e)return null;s.y=t.y;s.m=t.m;const k1=rsKey(s);let c=0;rs.mv.forEach(m=>{if(m.k=="b"&&m.s==k0&&Math.abs(m.net-(s.netto||0))<.01){m.s=k1;c=1}});if(c){rs.asked=rs.asked.filter(k=>k!=k0).concat(k1);rsSave()}return{st:"fix",id:s.id,old,k0}}
+async function reread(){const FX=[];if(reread.on||lk||(sec&&sec.h&&sec.wk&&!dk))return;reread.on=1;const me=pid;let n=0;
   try{for(const s of slips.filter(x=>x.pdf&&(x.rv||0)<RV)){if(pid!=me||lk)break;const b=await pdfGet(s.id);if(!b)continue;
-    try{const [q]=parseModel(await readPdf({arrayBuffer:async()=>b.slice(0).buffer}),s.file||"","auto"),t=safeS(q);if(pid!=me)break;
+    try{const RR=await readPdf({arrayBuffer:async()=>b.slice(0).buffer}),[q]=parseModel(RR,s.file||"","auto"),pd=q._pd,t=safeS(q);if(pid!=me)break;if(!pd){const f=meseGiusto(s,t,RR);if(f)FX.push(f)}
       if(t.y==s.y&&t.m==s.m){let c=0;["el","elTot","nsc","ass","tf","tfr"].forEach(k=>{if(s[k]==null&&t[k]!=null){s[k]=t[k];c=1}});
         ["ferie","perm","rol"].forEach(k=>{const A=s[k]||[],B=t[k]||[];if(B.length==4&&(!A.length||Math.abs(last(A)-last(B))<.02)&&JSON.stringify(A)!=JSON.stringify(B)){s[k]=B;c=1}});n+=c}
       s.rv=RV}catch(e){}await new Promise(r=>setTimeout(r,30))}
-    if(pid==me&&!lk){save();if(n&&!sx&&!mo){draw();toast(n==1?"Aggiornata 1 busta già caricata":`Aggiornate ${n} buste già caricate`,"ok")}}}finally{reread.on=0}}
+    if(pid==me&&!lk&&FX.length){slips.sort((a,b)=>ord(b)-ord(a));save();FX.forEach(f=>{f.vuoto=!slips.some(q=>rsKey(q)==f.k0)});if(!upR&&!ex){upR=FX;lt=tab;draw();drawX()}else{draw();toast(FX.length==1?"Corretto il mese di una busta":"Corretto il mese di "+FX.length+" buste","ok")}}
+    else if(pid==me&&!lk){save();if(n&&!sx&&!mo){draw();toast(n==1?"Aggiornata 1 busta già caricata":`Aggiornate ${n} buste già caricate`,"ok")}}}finally{reread.on=0}}
 let pv=null;
-async function pdfOpen(id){
+async function pdfOpen(id,pw){
   const s=slips.find(x=>x.id==id);if(!s)return;pv={id,name:s.file||lab(s)+".pdf",bytes:null};sxOpen("pdf");
   const bytes=await pdfGet(id),box=document.getElementById("pdfv");if(!box)return;
   if(!bytes){box.innerHTML='<div class="card mu">PDF non disponibile su questo dispositivo. Ricarica la busta per archiviarlo.</div>';return}
   pv.bytes=bytes;
-  try{const pdfjsLib=await pdfReady();const pdf=await pdfjsLib.getDocument({data:bytes.slice(0),isEvalSupported:false}).promise;box.innerHTML="";
+  try{const pdfjsLib=await pdfReady();const pdf=await pdfjsLib.getDocument({data:bytes.slice(0),isEvalSupported:false,password:pw||undefined}).promise;box.innerHTML="";
     for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),w=Math.min(1500,(box.clientWidth||360)*(window.devicePixelRatio||2)*1.5),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/vp0.width}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;box.appendChild(cv);await pg.render({canvas:cv,canvasContext:cv.getContext("2d"),viewport:vp}).promise;if(sx!="pdf")return}
-  }catch(e){box.innerHTML='<div class="card mu">Non riesco a mostrare questo PDF.</div>'}
+  }catch(e){box.innerHTML=e&&e.name=="PasswordException"?`<div class="card"><b>PDF protetto da password</b><div class="mu" style="margin:4px 0 12px">${pw?"Password sbagliata, riprova.":"Paga+ non salva la password: scrivila per vedere l’originale."}</div><form class="upf" onsubmit="event.preventDefault();pdfOpen('${esc(String(id))}',this.p.value)"><input name="p" type="password" autocomplete="off" placeholder="Password del PDF" aria-label="Password del PDF"><button>Apri</button></form></div>`:'<div class="card mu">Non riesco a mostrare questo PDF.</div>'}
 }
 let pz=1;function pdfZ(d){const b=document.getElementById("pdfv");if(!b)return;const o=pz;pz=Math.max(1,Math.min(3,pz+d));const cx=(b.scrollLeft+b.clientWidth/2)/o,cy=(b.scrollTop+b.clientHeight/2)/o;b.style.setProperty("--z",pz);b.style.overflowX=pz>1?"auto":"";b.scrollLeft=cx*pz-b.clientWidth/2;b.scrollTop=cy*pz-b.clientHeight/2;hap()}
 function pdfSheet(){pz=1;return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>PDF originale</b><button onclick="pdfShare()">Condividi</button></div><div class="pdz"><button onclick="pdfZ(-.5)" aria-label="Riduci">−</button><button onclick="pdfZ(.5)" aria-label="Ingrandisci">+</button></div><div class="sl" id="pdfv"><div class="mu" style="padding:30px 0;text-align:center"><span class="spin"></span>Apertura…</div></div></div>`}
@@ -1655,7 +1827,7 @@ function rsNew(prima,nuove){if(!rs.on)return;const d=new Date(),oggi=d.getFullYe
   [false,true].forEach(x=>{const f=k=>rsEx(k)==x,N=nuove.filter(s=>s.m||s.tipo).map(rsKey).filter(k=>f(k)&&!prima.has(k)).sort((a,b)=>rsIx(b)-rsIx(a))[0];if(!N)return;
     const v=[...prima].filter(k=>f(k)&&!/-0$/.test(k)).map(rsIx),i=rsIx(N);if(i>Math.max(0,...v)&&top-i<=1&&oggi-i<=3&&!rs.asked.includes(N)&&!rs.pend.includes(N))add.push(N)});
   if(add.length){rs.pend=add.concat(rs.pend).slice(0,2);rsSave();setTimeout(rsNext,1500)}}
-function rsNext(){if(!rs.on||rsD||pkO||lk||tu!=null||ex||pMore||bkEnc)return;const n=rs.pend.length;rs.pend=rs.pend.filter(k=>slips.some(s=>rsKey(s)==k)&&!rs.asked.includes(k));if(rs.pend.length!=n)rsSave();const k=rs.pend.find(k=>!rsNext.later.has(pid+k));if(k)rsAsk(k)}
+function rsNext(){if(!rs.on||rsD||pkO||upR||lk||tu!=null||ex||pMore||bkEnc)return;const n=rs.pend.length;rs.pend=rs.pend.filter(k=>slips.some(s=>rsKey(s)==k)&&!rs.asked.includes(k));if(rs.pend.length!=n)rsSave();const k=rs.pend.find(k=>!rsNext.later.has(pid+k));if(k)rsAsk(k)}
 rsNext.later=new Set();
 function rsAsk(k){const s=slips.find(x=>rsKey(x)==k);if(!s)return;const net=rsNum(s.netto);rsD={t:"b",s:k,net,v:rs.mode=="pct"&&net?Math.round(net*rs.pct/100):rsLast(k)};hap();drawX()}
 function rsOpen(t){rsD={t,v:0,n:""};hap();drawX();rsFoc()}
@@ -1732,7 +1904,7 @@ function rsTool(){if(!(rs.mv.length||rs.start||rs.on))return rsFirst();
   ${rs.on?op("Cifra proposta","","rsPan('how')",vl(rs.mode=="pct"?rs.pct+"% del netto":"Come l’ultima")):""}${op("Obiettivo","","rsPan('goal')",vl(rs.gt?(rs.goal?esc(rs.goal)+" · ":"")+rsE(rs.gt):"Aggiungi"))}${op("Avevi già da parte","","rsPan('start')",vl(rs.start?rsE(rs.start):"Aggiungi"))}</div>
   <div class="mu" style="margin:12px 6px 0;text-align:center">È un conto che tieni tu: Paga+ non sposta soldi.${rs.gt&&rsGo().q?` Di questo passo arrivi all’obiettivo a ${rsGo().q}.`:""}</div><button class="link" style="display:block;margin:6px auto 0;color:var(--dn)" onclick="rsPan('zero')">Azzera il conto</button>`}
 /* ---------- aggiornamenti dall'app ---------- */
-const APPV=34; // versione delle schermate: cambia a ogni uscita
+const APPV=35; // versione delle schermate: cambia a ogni uscita
 const UP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PagaUpdate||null};
 let us=null,uB="",uE="",uP=-1,uS=false;
 const updV=()=>us&&us.v||APPV,updMB=n=>n?" ("+Math.max(1,Math.round(n/1048576))+" MB)":"";
@@ -1938,6 +2110,7 @@ async function pMoreGo(){pMore=0;drawX();if(sx!="portal")await portalOpen();port
 function drawX(){const el=document.getElementById("ex");if(!el)return;const o=el.firstElementChild,bs=o&&o.classList.contains("bsx")&&!o.classList.contains("out");drawX0(el);const n=el.firstElementChild;if(bs&&n&&n.classList.contains("bsx"))n.classList.add("still");else if(bs&&!n&&!RM()&&!lk){o.classList.add("out");o.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));o.inert=true;el.appendChild(o);setTimeout(()=>{if(o.parentNode)o.remove()},220)}}
 function drawX0(el){
   if(!ex&&bkEnc){el.innerHTML=bkPinSheet();return}
+  if(!ex&&upR&&!lk){el.innerHTML=upDlg();return}
   if(!ex&&pkO&&!lk){el.innerHTML=pkDlg();return}
   if(!ex&&rsD&&!lk&&tu==null){el.innerHTML=rsDlg();return}
   if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}
@@ -1945,6 +2118,7 @@ function drawX0(el){
 function goBack(){
   if(plusOn){plusClose();return}
   if(ex){ex=false;drawX();return}
+  if(upR&&!lk){upEnd();return}
   if(pkO){pkO=null;drawX();return}
   if(rsD&&!lk){rsClose();return}
   if(pMore){pMore=0;drawX();return}
