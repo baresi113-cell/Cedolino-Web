@@ -278,6 +278,13 @@ button.gs{border:0;background:none;font:inherit}
 .pchip i{background:var(--ac);color:var(--onac)}
 .hero{box-shadow:0 16px 34px -20px rgba(var(--acr),.35)}
 .sw.on{background:var(--ac)}
+.tsh .rs-h>h1{display:block}.tsh .rs-h{margin-top:22px}
+.rs-am{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 16px 14px}.rs-am>button{width:44px;height:44px;border-radius:50%;border:0;background:var(--fill);color:var(--tx);font:inherit;font-size:24px;line-height:1;flex:none}.rs-am label{display:flex;align-items:baseline;justify-content:center;flex:1;min-width:0}.rs-am input{min-width:0;text-align:center;border:0;background:none;color:var(--tx);font:inherit;font-weight:700;letter-spacing:-.02em;padding:0;outline-offset:4px;border-radius:8px}.rs-am i{font-style:normal;font-size:.8em;font-weight:700;flex:none;padding-left:6px}
+.rs-ch{display:flex;gap:8px;justify-content:center;padding:0 16px 14px}.rs-ch button{border:0;background:var(--fill);color:var(--tx);font:inherit;font-size:15px;font-weight:600;border-radius:99px;padding:11px 20px}.rs-ch button.on{background:var(--ac);color:var(--onac)}
+.alrt.rs-d b{text-align:center}.alrt.rs-d p{text-align:center;color:var(--mu)}.alrt.rs-d p.rs-n{font-size:13.5px;padding-bottom:16px}.alrt.rs-d .rs-n b{display:inline;padding:0;font-size:inherit;color:var(--tx)}
+.rs-b{height:10px;border-radius:9px;background:var(--fill);overflow:hidden;margin:12px 0 8px}.rs-b i{display:block;height:100%;border-radius:9px;background:var(--ac)}
+.rs-m{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:.5px solid var(--ln);background:none;color:var(--tx);font:inherit;text-align:left}.rs-m:last-child{border:0}.rs-m b{font-weight:600;white-space:nowrap}.rs-m small{display:block;color:var(--mu);font-size:13px;margin-top:1px}
+.rs-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rs-2 .btn{margin:0;width:100%}
 .updn{padding:12px 14px;border-radius:14px;background:var(--fill);line-height:1.4}.updl{margin:12px 0 0;padding-left:20px;line-height:1.45}.updl li{margin:4px 0}.updl li::marker{color:var(--ac)}
 .lav{box-shadow:0 14px 30px -16px rgba(var(--acr),.45)}
 
@@ -347,6 +354,7 @@ const saveCfg=()=>{try{localStorage.setItem("cfg",JSON.stringify(cfg))}catch(e){
 let profs=[{id:"p0",name:"Principale"}],pid="p0";
 try{const p=JSON.parse(localStorage.getItem("profs")||"null");if(Array.isArray(p)&&p.length&&p.every(x=>x&&x.id&&x.name)){profs=p;if(!profs.some(x=>x.id=="p0"))profs.unshift({id:"p0",name:"Principale"})}const c=localStorage.getItem("pid");if(c&&profs.some(x=>x.id==c))pid=c}catch(e){}
 const SKi=(id,e)=>(e?"slipsE":"slips")+(id=="p0"?"":":"+id);
+const RKi=(id,e)=>(e?"rspE":"rsp")+(id=="p0"?"":":"+id);
 const hasE=()=>{try{return localStorage.getItem(SKi(pid,1))!=null}catch(e){return false}};
 /* cifratura dei dati con il PIN */
 let dk=null,dkRaw=null,svQ=Promise.resolve();const BSRV="it.cedolino.app";
@@ -359,21 +367,36 @@ const encS=async txt=>b64u(await aesEnc(dk,new TextEncoder().encode(txt)));
 const decS=async c=>new TextDecoder().decode(await aesDec(dk,ub64(c)));
 async function kekFrom(pin,saltHex){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:unhex(saltHex),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function dkSet(raw){dkRaw=new Uint8Array(raw);dk=await crypto.subtle.importKey("raw",dkRaw,"AES-GCM",false,["encrypt","decrypt"])}
-async function encAll(){for(const p of profs){try{const t=localStorage.getItem(SKi(p.id,0));if(t!=null){localStorage.setItem(SKi(p.id,1),await encS(t));localStorage.removeItem(SKi(p.id,0))}}catch(e){}}}
-async function decAll(){let ok=true;for(const p of profs){try{const c=localStorage.getItem(SKi(p.id,1));if(c!=null){localStorage.setItem(SKi(p.id,0),await decS(c));localStorage.removeItem(SKi(p.id,1))}}catch(e){ok=false}}return ok}
+async function encAll(){for(const p of profs)for(const K of[SKi,RKi]){try{const t=localStorage.getItem(K(p.id,0));if(t!=null){localStorage.setItem(K(p.id,1),await encS(t));localStorage.removeItem(K(p.id,0))}}catch(e){}}}
+async function decAll(){let ok=true;for(const p of profs)for(const K of[SKi,RKi]){try{const c=localStorage.getItem(K(p.id,1));if(c!=null){localStorage.setItem(K(p.id,0),await decS(c));localStorage.removeItem(K(p.id,1))}}catch(e){ok=false}}return ok}
+/* risparmi personali: conto tenuto a mano dall'utente, separato per profilo */
+const rsNum=v=>{const n=Math.round(+v*100)/100;return isFinite(n)&&n>0?Math.min(n,1e7):0};
+/* 1.500 = millecinquecento, 1.500,50 e 12,5 come si scrivono in Italia */
+const rsP=v=>{v=String(v).replace(/[€\s]/g,"");if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,"");return pn(v)||0};
+const rs0=()=>({on:false,mode:"last",amt:200,pct:10,goal:"",gt:0,start:0,mv:[],asked:[],pend:[]});
+function safeR(o){const d=rs0();if(!o||typeof o!="object")return d;const K=/^\d{4}-(\d{1,2}|13a|14a)$/,L=a=>(Array.isArray(a)?a:[]).filter(k=>K.test(k));
+  d.on=!!o.on;d.mode=o.mode=="pct"?"pct":"last";d.amt=rsNum(o.amt)||200;d.pct=Math.min(100,Math.max(1,Math.round(+o.pct)||10));d.goal=SAFE(o.goal||"").slice(0,40);d.gt=rsNum(o.gt);d.start=rsNum(o.start);
+  d.mv=(Array.isArray(o.mv)?o.mv:[]).filter(m=>m&&["b","a","p"].includes(m.k)&&!isNaN(new Date(m.d))&&(m.k!="b"||K.test(m.s))).map(m=>({id:/^[\w.-]{1,40}$/.test(String(m.id))?String(m.id):"m"+Math.random().toString(36).slice(2),k:m.k,a:rsNum(m.a),d:new Date(m.d).toISOString(),s:m.k=="b"?m.s:"",net:rsNum(m.net),n:SAFE(m.n||"").slice(0,40)}));
+  d.asked=[...new Set(L(o.asked).concat(d.mv.filter(m=>m.k=="b").map(m=>m.s)))];d.pend=L(o.pend).filter(k=>!d.asked.includes(k));return d}
+let rs=rs0(),rsD=null,rsKo=false;
+function rsPlain(){try{rs=safeR(JSON.parse(localStorage.getItem(RKi(pid,0))||"null"))}catch(e){rs=rs0()}}
+async function rsLoad(){rsD=null;rsKo=false;let c=null;try{c=localStorage.getItem(RKi(pid,1))}catch(e){}if(c==null){rsPlain();return}rs=rs0();if(dk)try{rs=safeR(JSON.parse(await decS(c)))}catch(e){rsKo=true}}
+function rsSave(){if(rsKo){toast("Non riesco a leggere i risparmi salvati: non li sovrascrivo","er");return}const id=pid,t=JSON.stringify(rs),ko=()=>toast("Salvataggio non riuscito: fai un backup","er");
+  if(dk){svQ=svQ.then(()=>encS(t)).then(c=>{localStorage.setItem(RKi(id,1),c);localStorage.removeItem(RKi(id,0))}).catch(ko);return}
+  try{if(localStorage.getItem(RKi(id,1))!=null)return;localStorage.setItem(RKi(id,0),t)}catch(e){ko()}}
 /* Testi letti dai PDF o dai backup: tolgo i caratteri che potrebbero diventare codice nella pagina */
 const SAFE=t=>String(t).replace(/[<>"`\\]/g,"").replace(/'/g,"’").replace(/[\u0000-\u001f]/g," ");
 function safeS(s){if(!s||typeof s!="object")return s;const w=v=>typeof v=="string"?SAFE(v):Array.isArray(v)?v.map(w):v&&typeof v=="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,w(x)])):v;
   const o=w(s);o.id=typeof s.id=="number"&&isFinite(s.id)?s.id:/^[\w.-]{1,40}$/.test(String(s.id))?String(s.id):Date.now()+Math.random();
   if(o.tipo!="13a"&&o.tipo!="14a")o.tipo="";o.y=+o.y||0;o.m=+o.m||0;["ferie","perm","rol"].forEach(k=>{o[k]=bal4(Array.isArray(o[k])?o[k]:[])});return o}
 function loadPlain(){try{slips=JSON.parse(localStorage.getItem(SKi(pid,0))||"[]")}catch(e){slips=[]}if(!Array.isArray(slips))slips=[];slips=slips.filter(x=>x&&typeof x=="object").map(safeS)}
-async function loadCur(){if(hasE()){if(!dk){slips=[];return false}try{slips=JSON.parse(await decS(localStorage.getItem(SKi(pid,1))))}catch(e){slips=[];return false}}else loadPlain();if(!Array.isArray(slips))slips=[];slips=slips.filter(x=>x&&typeof x=='object').map(safeS);slips.sort((a,b)=>ord(b)-ord(a));return true}
+async function loadCur(){await rsLoad();if(hasE()){if(!dk){slips=[];return false}try{slips=JSON.parse(await decS(localStorage.getItem(SKi(pid,1))))}catch(e){slips=[];return false}}else loadPlain();if(!Array.isArray(slips))slips=[];slips=slips.filter(x=>x&&typeof x=='object').map(safeS);slips.sort((a,b)=>ord(b)-ord(a));return true}
 async function bioStore(){if(!sec||!sec.bio||!dkRaw)return;if(sec.bio.t=="w"){sec.bio.k=b64u(dkRaw);return}const n=nbio();let kc=false;try{if(n&&n.setCredentials){await n.setCredentials({username:"cedolino",password:b64u(dkRaw),server:BSRV});kc=true}}catch(e){}if(kc)sec.bio.kc=true;else sec.bio=null}
 async function pinKeys(pin){
   if(!subtle())return;
   if(sec.wk){if(!dk)await dkSet(await aesDec(await kekFrom(pin,sec.ks),ub64(sec.wk)));return}
   await dkSet(rnd(32));sec.ks=hex(rnd(16));sec.wk=b64u(await aesEnc(await kekFrom(pin,sec.ks),dkRaw));await bioStore();saveSec();await svQ;await encAll();await pdfRecode(null,dk)}
-loadPlain();
+loadPlain();rsPlain();
 const save=()=>{const id=pid;clearTimeout(save.h);save.h=setTimeout(()=>{try{portalHave()}catch(e){}try{widgetUpd()}catch(e){}try{autoBk()}catch(e){}},400);
   if(dk){const txt=JSON.stringify(slips);svQ=svQ.then(()=>encS(txt)).then(c=>{localStorage.setItem(SKi(id,1),c);localStorage.removeItem(SKi(id,0))}).catch(()=>toast("Salvataggio non riuscito: fai un backup","er"));return}
   try{if(localStorage.getItem(SKi(id,1))!=null)return;localStorage.setItem(SKi(id,0),JSON.stringify(slips))}catch(e){toast("Salvataggio non riuscito: fai un backup","er")}};
@@ -557,17 +580,18 @@ function parseModel(R,name,mod){
   const g=parseG(R,name);return scoreS(g)>=scoreS(z)?[g,"Altri software"]:[z,"Zucchetti"];
 }
 async function upload(files,opt){
-  opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length;
+  opt=opt||{};let ok=0,ko=[],fi=0,sk=0;const used={},fn=files.length,prima=new Set(slips.map(rsKey)),nuove=[];
   for(const f of files){fi++;msg=`<div class="skl"><div style="width:45%"></div><div style="width:80%"></div><div style="width:65%"></div><span class="mu shtx">Lettura ${fi} di ${fn}…</span></div>`;draw();try{
     const buf=await f.arrayBuffer();let [s,mn]=parseModel(await readPdf({arrayBuffer:async()=>buf.slice(0)}),f.name,model);
     s=safeS(s);if(s.lordo==null&&s.netto==null){ko.push(SAFE(f.name));continue}
     if(!s.y){s.y=new Date().getFullYear();s.m=0}
     if(opt.skip&&s.m&&slips.some(x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||""))){sk++;continue}
     const dup=x=>x.y==s.y&&x.m==s.m&&(x.tipo||"")==(s.tipo||"")&&s.m;slips.filter(dup).forEach(x=>pdfDel(x.id));
-    slips=slips.filter(x=>!dup(x));slips.push(s);s.rv=RV;if(await pdfPut(s.id,buf))s.pdf=true;ok++;used[mn]=(used[mn]||0)+1;
+    slips=slips.filter(x=>!dup(x));slips.push(s);nuove.push(s);s.rv=RV;if(await pdfPut(s.id,buf))s.pdf=true;ok++;used[mn]=(used[mn]||0)+1;
   }catch(e){ko.push(f.name+" ("+(e.message||e)+")")}}
   slips.sort((a,b)=>ord(b)-ord(a));save();
   msg=ok+" buste lette"+(ok?" ("+Object.entries(used).map(([k,v])=>k+(v>1?" ×"+v:"")).join(", ")+")":"")+(ko.length?". Non riconosciute (forse scansioni o formato diverso): "+ko.join(", "):"");
+  rsNew(prima,nuove);
   if(opt.portal){msg="";if(ok){sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta nuova":ok+" buste nuove");else toast(sk?"Le buste del portale erano già presenti":"Nessuna busta letta dal portale",sk?"":"er");return}
   if(ok){tab="ov";sel=slips[0].id;yr=slips[0].y;lt=null}draw();if(ok)okPop(ok==1?"1 busta letta":ok+" buste lette");else toast("Nessuna busta letta","er");
 }
@@ -652,8 +676,8 @@ function spark(vs){vs=vs.filter(v=>v!=null);if(vs.length<3||priv)return"";const 
   return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:.35"/><stop offset="1" style="stop-color:#fff;stop-opacity:0"/></linearGradient></defs><path class="ar" d="${smooth(p)}L${W-2},${H}L2,${H}Z" fill="url(#gsp)"/><path class="ln" pathLength="1" d="${smooth(p)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
 const ring=(p,c)=>{p=Math.max(0,Math.min(100,p||0));return`<svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.915"/><circle class="pr" cx="18" cy="18" r="15.915" pathLength="100" stroke="${c}" stroke-dasharray="${p.toFixed(1)} 100"/></svg>`};
 const avail=a=>{if(!a||a.length<3)return null;const tot=a.length>=4?(a[0]||0)+(a[1]||0):a[0];return tot>0?last(a)/tot*100:null};
-const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"],["scatti","Scatti di anzianità"],["trag","Prossimi traguardi"],["fprev","Previsione ferie"],["tred","Tredicesima"],["andam","Andamento"]];
-const HOME0=["hero","check","disp","trag"],TOOLS=["fprev","ot","sim","tred","tfr","andam","cmp","prev","scatti"],TOPN=5,TDS={fprev:"Quante ore avrai a dicembre",ot:"Quanto vale un'ora in più",sim:"Dal lordo annuo al netto",tfr:"Quanto hai accumulato",tred:"Quanto prendi e perché",andam:"Netto, lordo e paga base nel tempo",cmp:"Due mesi fianco a fianco",prev:"Netto e TFR a fine anno",scatti:"Quando arriva il prossimo"};
+const SECS=[["hero","Ultimo netto"],["check","Controllo busta"],["anni","Confronto anni"],["disp","Ferie e permessi"],["media","Media dall'assunzione"],["crescita","Crescita stipendio"],["tfr","TFR accumulato"],["prev","Previsioni"],["ot","Calcolo straordinario"],["cmp","Confronto buste"],["scatti","Scatti di anzianità"],["trag","Prossimi traguardi"],["fprev","Previsione ferie"],["tred","Tredicesima"],["andam","Andamento"],["rsp","Risparmi Pers."]];
+const HOME0=["hero","check","disp","trag"],TOOLS=["fprev","ot","sim","tred","tfr","rsp","andam","cmp","prev","scatti"],TOPN=6,TDS={fprev:"Quante ore avrai a dicembre",ot:"Quanto vale un'ora in più",sim:"Dal lordo annuo al netto",tfr:"Quanto hai accumulato",rsp:"Quanto metti da parte a ogni busta",tred:"Quanto prendi e perché",andam:"Netto, lordo e paga base nel tempo",cmp:"Due mesi fianco a fianco",prev:"Netto e TFR a fine anno",scatti:"Quando arriva il prossimo"};
 let pan=[];try{pan=JSON.parse(localStorage.getItem("pan")||"[]")}catch(e){}
 if(!Array.isArray(pan))pan=[];pan=pan.filter(p=>p&&SECS.some(x=>x[0]==p.id));SECS.forEach(x=>{if(!pan.some(p=>p.id==x[0]))pan.push({id:x[0],on:HOME0.includes(x[0])})});
 try{if(localStorage.getItem("panV")!="2"){pan=HOME0.map(id=>({id,on:true})).concat(SECS.filter(x=>!HOME0.includes(x[0])).map(x=>({id:x[0],on:false})));localStorage.setItem("panV","2");localStorage.setItem("pan",JSON.stringify(pan))}}catch(e){}
@@ -931,7 +955,7 @@ function drawO(){
 let tool=null;function toolOpen(k){tool=k;sx="tool";mo=false;drawO()}
 function toolsSheet(){const it=k=>`<div class="item" onclick="${k=="sim"?"simOpen()":`toolOpen('${k}')`}"><span>${k=="sim"?"Simulatore netto":SECS.find(x=>x[0]==k)[1]}${TDS[k]?`<br><span class="mu">${TDS[k]}</span>`:""}</span>${CHEV}</div>`,cd=a=>`<div class="card" style="padding:4px 18px">${a.map(it).join("")}</div>`;
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Strumenti</b><span style="min-width:78px"></span></div><div class="sl"><div class="ps"><h1>I più utili</h1>${cd(TOOLS.slice(0,TOPN))}</div><div class="ps"><h1>Storico e confronti</h1>${cd(TOOLS.slice(TOPN))}</div><div class="mu" style="margin:10px 6px 0">Puoi anche mettere uno strumento fisso in Home da Menu → Riquadri della Home.</div></div></div>`}
-function toolSheet(){let b="";try{b=slips.length&&SF[tool]?SF[tool]():""}catch(e){b=""}return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('tools')">Indietro</button><b>${(SECS.find(x=>x[0]==tool)||[0,""])[1]}</b><button onclick="closeUI()">Fine</button></div><div class="sl tsh">${b||'<div class="card mu">Carica almeno una busta.</div>'}</div></div>`}
+function toolSheet(){let b="";try{b=tool=="rsp"?rsTool():slips.length&&SF[tool]?SF[tool]():""}catch(e){b=""}return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('tools')">Indietro</button><b>${(SECS.find(x=>x[0]==tool)||[0,""])[1]}</b><button onclick="closeUI()">Fine</button></div><div class="sl tsh">${b||'<div class="card mu">Carica almeno una busta.</div>'}</div></div>`}
 const SX={tools:toolsSheet,tool:toolSheet,col:colSheet,upd:()=>updSheet(),portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
 function menu(){mo=true;drawO()}
 function closeUI(){if(sx=="portal"||sx=="plog"){portalStop();plogStop()}mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
@@ -996,7 +1020,7 @@ function importJson(j){
       const n={id:Date.now()+Math.random(),file:x.file||"",y:+x.y,m:+x.m||0,lordo:x.lordo??null,netto:x.netto??null,voci:x.voci||[],tratt:x.tratt||[],tipo:x.tipo=="13a"||x.tipo=="14a"?x.tipo:"",ferie:x.ferie||[],perm:x.perm||[],rol:x.rol||[],tfr:x.tfr??null,ass:x.ass||null,tf:x.tf||null,el:Array.isArray(x.el)?x.el.filter(r=>Array.isArray(r)&&Number.isFinite(+r[1])).map(r=>[String(r[0]),+r[1],String(r[2]||"")]):null,elTot:Number.isFinite(+x.elTot)&&x.elTot!=null?+x.elTot:null,nsc:/^20\d\d-\d\d$/.test(x.nsc||"")?x.nsc:null};
       Object.assign(n,safeS(n));const k=n.m?slips.findIndex(s=>s.y==n.y&&s.m==n.m&&(s.tipo||"")==n.tipo):-1;
       if(k>=0){slips[k]=n;su++}else{slips.push(n);ag++}});
-    slips.sort((a,b)=>ord(b)-ord(a));save();sel=null;draw();
+    slips.sort((a,b)=>ord(b)-ord(a));save();if(!Array.isArray(j)&&j.risparmi)rsMerge(j.risparmi);sel=null;draw();
     okPop(`Importate ${ag} ${ag==1?"busta":"buste"}`+(su?`, aggiornate ${su}`:""));
   }catch(e){toast("File non valido","er")}
 }
@@ -1009,7 +1033,7 @@ function widgetUpd(){const P=PS();if(!P||!P.setWidget)return;
   try{P.setWidget({netto:s?(hide?"•••• €":EF(s.netto)):"—",sub:s?(hide?"Netto nascosto · apri Paga+":"Netto di "+lab(s).toLowerCase()):"Apri Paga+ e carica una busta",ferie:pin?"":fe,acc:fitC(curPal()[2],"#0E0E0E",4.5)})}catch(e){}}
 /* ---------- Backup automatico mensile (Android, cartella Download/Paga+) ---------- */
 const abOn=()=>{try{return localStorage.getItem("autoBkOff")!="1"}catch(e){return true}};
-async function bkPayload(){const d=new Date(),pr=curProf(),plain={app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))};
+async function bkPayload(){const d=new Date(),pr=curProf(),plain={app:"cedolino",v:2,date:d.toISOString(),profile:pr.name,slips:slips.map(x=>Object.assign({},x,{pdf:false}))};if(rsUsed())plain.risparmi=rs;
   if(sec&&sec.wk&&sec.ks&&dk){const c=await aesEnc(dk,new TextEncoder().encode(JSON.stringify(plain)));return JSON.stringify({app:"pagaplus",v:3,enc:true,date:plain.date,profile:pr.name,n:slips.length,ks:sec.ks,wk:sec.wk,data:b64u(c)})}
   return JSON.stringify(plain,null,1)}
 async function autoBk(force){const P=PS();if(!P||!P.saveBackup||!slips.length)return;if(!force&&!abOn())return;
@@ -1067,7 +1091,8 @@ const locked=()=>Date.now()<fail.until;
 function drawL(){
   const el=document.getElementById("lk");if(!el)return;
   clearTimeout(lkT);
-  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}icoSync();autoBk();reread()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
+  if(rsD)drawX();
+  if(!lk){el.innerHTML="";setTimeout(rsNext,900);if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}icoSync();autoBk();reread()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
   try{document.body.style.overflow="hidden"}catch(e){}
   if(lk.mode=="forgot"){
     el.innerHTML=`<div class="lock"><div class="lt"></div><div class="lav"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -1116,7 +1141,7 @@ async function tryBio(){
   finally{if(lk)lk.bb=false}
 }
 function forgotGo(){
-  try{profs.forEach(p=>{localStorage.removeItem(SKi(p.id,0));localStorage.removeItem(SKi(p.id,1))})}catch(e){}
+  try{profs.forEach(p=>[SKi,RKi].forEach(K=>{localStorage.removeItem(K(p.id,0));localStorage.removeItem(K(p.id,1))}))}catch(e){}rs=rs0();rsD=null;
   pdfClear();dk=null;dkRaw=null;slips=[];profs=[{id:"p0",name:"Principale"}];pid="p0";saveProfs();sec=null;saveSec();fail={n:0,until:0};saveFail();lk=null;sel=null;tab="ov";drawL();draw();toast("Dati cancellati. Crea un nuovo PIN da Sicurezza")}
 function secOpen(){mo=false;ss=true;bioA=null;drawO();bioAvail().then(t=>{bioA=t||"no";if(ss)drawO()})}
 function secSheet(){
@@ -1301,13 +1326,13 @@ function cfgSheet(){
 const curProf=()=>profs.find(p=>p.id==pid)||profs[0];
 const saveProfs=()=>{try{localStorage.setItem("profs",JSON.stringify(profs));localStorage.setItem("pid",pid)}catch(e){}};
 async function profSet(id){if(id==pid){closeUI();return}await svQ;pid=id;saveProfs();await loadCur();sel=null;yr=null;lt=null;otId=null;closeUI();draw();toast("Profilo: "+curProf().name)}
-async function profAdd(){await svQ;const id="p"+Date.now().toString(36);profs.push({id,name:"Profilo "+(profs.length+1)});pid=id;saveProfs();slips=[];save();sel=null;yr=null;lt=null;draw();drawO()}
+async function profAdd(){await svQ;const id="p"+Date.now().toString(36);profs.push({id,name:"Profilo "+(profs.length+1)});pid=id;saveProfs();slips=[];rs=rs0();rsD=null;save();sel=null;yr=null;lt=null;draw();drawO()}
 function profName(id,v){const p=profs.find(x=>x.id==id);if(p){p.name=v.trim().slice(0,24)||p.name;saveProfs()}}
 let pdl=null;
 async function profDel(id){
   if(id=="p0"||profs.length<2)return;if(pdl!=id){pdl=id;drawO();return}pdl=null;
   try{let arr=[];const c=localStorage.getItem(SKi(id,1)),t=localStorage.getItem(SKi(id,0));if(c&&dk)arr=JSON.parse(await decS(c));else if(t)arr=JSON.parse(t);(arr||[]).forEach(x=>pdfDel(x.id))}catch(e){}
-  try{localStorage.removeItem(SKi(id,0));localStorage.removeItem(SKi(id,1))}catch(e){}
+  try{[SKi,RKi].forEach(K=>{localStorage.removeItem(K(id,0));localStorage.removeItem(K(id,1))})}catch(e){}
   profs=profs.filter(p=>p.id!=id);if(pid==id){pid="p0";await loadCur();sel=null;yr=null;lt=null;draw()}saveProfs();drawO();toast("Profilo eliminato")}
 function profSheet(){return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Profili</b><span style="min-width:78px"></span></div><div class="sl">
   <div class="mu" style="margin:0 6px 12px">Ogni profilo ha le sue buste, separate dalle altre: utile per due persone o due lavori. Tocca il cerchio per passare a un profilo, scrivi nel campo per rinominarlo.</div>
@@ -1449,7 +1474,7 @@ function sAndam(){const hrs=/^(fg|pg)$/.test(met),ys=[...new Set(slips.map(x=>x.
   h+=`<div class="card${rc("anni")}"><div class="k">Anno per anno</div><div class="cw">${chart(ys)}<div class="tip"></div></div><div class="leg">${ys.slice(-5).map((y,k)=>`<span><i style="background:${COL[k]}"></i>${y}</span>`).join("")}</div></div>`;
   if(n&&!hrs)h+=`<div class="card" style="padding:4px 18px"><div class="row"><span>Media al mese</span><span>${V(av)}</span></div><div class="row"><span>Il mese più alto</span><span>${sh(mx.s)} · ${V(mx.v)}</span></div><div class="row"><span>Il mese più basso</span><span>${sh(mn.s)} · ${V(mn.v)}</span></div>${met=="netto"?`<div class="row"><span>Totale ricevuto</span><span>${E(slips.reduce((t,s)=>t+(s.netto||0),0))}</span></div>`:""}</div>`;
   return ps("Andamento",h)}
-SF.tred=sTred;SF.andam=sAndam;
+SF.tred=sTred;SF.andam=sAndam;SF.rsp=rsHome;
 function simOpen(){
   if(!sim){const M=monthly().filter(s=>s.lordo).slice(-12),bs=slips.find(s=>s.elTot>0),av=bs?bs.elTot:M.length?M.reduce((t,s)=>t+lE(s),0)/M.length:0;let inps=9.19,add=2;
     const s=slips.find(x=>x.tratt&&x.tratt.length&&x.lordo);if(s){const c=s.tratt.find(r=>/ivs|contribut\w*\s+inps/i.test(r[0])&&r[2]&&r[1]);if(c)inps=Math.round(c[1]/c[2]*10000)/100;const a=tot(s.tratt.filter(r=>/addiz/i.test(r[0])));if(a>0)add=Math.round(a/lE(s)*1000)/10}
@@ -1562,8 +1587,78 @@ function expSheet(){
   <div class="op" onclick="expPdf()"><span><b>Riepilogo in PDF</b><small>Una tabella da stampare o inviare, per mutuo, ISEE o commercialista</small></span>${CHEV}</div>
   <div class="op" onclick="expCsv()"><span><b>Tabella per Excel</b><small>File CSV che si apre con Excel, Fogli Google o Numbers</small></span>${CHEV}</div></div></div>
   <div class="mu" style="margin:14px 8px">I file contengono gli importi in chiaro, anche se in app li hai nascosti: condividili solo con chi deve vederli.</div></div></div>`}
+/* ---------- Risparmi Pers. ---------- */
+const rsKey=s=>s.y+"-"+(s.tipo||s.m),rsIx=k=>{const[y,m]=k.split("-");return y*12+(m=="13a"?12:m=="14a"?6:+m)},rsEx=k=>/a$/.test(k);
+const rsLab=k=>{const[y,m]=k.split("-");return lab({y:+y,m:+m||0,tipo:rsEx(k)?m:""})};
+const rsF=n=>n.toLocaleString("it-IT",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2,useGrouping:"always"})+" €",rsE=n=>priv?"•••• €":rsF(n);
+const rsTot=()=>Math.round((rs.start+rs.mv.reduce((t,m)=>t+(m.k=="p"?-m.a:m.a),0))*100)/100;
+const rsUsed=()=>!!(rs.mv.length||rs.start||rs.on||rs.gt||rs.goal);
+/* importo dell'ultima busta: le mensilità aggiuntive guardano prima quelle dello stesso tipo */
+function rsLast(k){const B=rs.mv.filter(m=>m.k=="b"&&m.a>0&&m.s!=k).sort((a,b)=>rsIx(b.s)-rsIx(a.s)),x=B.find(m=>rsEx(m.s)==rsEx(k))||(rsEx(k)?B[0]:null);return x?x.a:rs.amt}
+/* dopo un caricamento: chiede solo per la busta più recente (e per la 13ª/14ª arrivata insieme), mai per gli arretrati */
+function rsNew(prima,nuove){if(!rs.on)return;const d=new Date(),oggi=d.getFullYear()*12+d.getMonth()+1,top=Math.max(...slips.map(s=>s.m||s.tipo?rsIx(rsKey(s)):0)),add=[];
+  [false,true].forEach(x=>{const f=k=>rsEx(k)==x,N=nuove.filter(s=>s.m||s.tipo).map(rsKey).filter(k=>f(k)&&!prima.has(k)).sort((a,b)=>rsIx(b)-rsIx(a))[0];if(!N)return;
+    const v=[...prima].filter(k=>f(k)&&!/-0$/.test(k)).map(rsIx),i=rsIx(N);if(i>Math.max(0,...v)&&top-i<=1&&oggi-i<=3&&!rs.asked.includes(N)&&!rs.pend.includes(N))add.push(N)});
+  if(add.length){rs.pend=add.concat(rs.pend).slice(0,2);rsSave();setTimeout(rsNext,1500)}}
+function rsNext(){if(!rs.on||rsD||lk||tu!=null||ex||pMore||bkEnc)return;const n=rs.pend.length;rs.pend=rs.pend.filter(k=>slips.some(s=>rsKey(s)==k)&&!rs.asked.includes(k));if(rs.pend.length!=n)rsSave();const k=rs.pend.find(k=>!rsNext.later.has(pid+k));if(k)rsAsk(k)}
+rsNext.later=new Set();
+function rsAsk(k){const s=slips.find(x=>rsKey(x)==k);if(!s)return;const net=rsNum(s.netto);rsD={t:"b",s:k,net,v:rs.mode=="pct"&&net?Math.round(net*rs.pct/100):rsLast(k)};hap();drawX()}
+function rsOpen(t){rsD={t,v:0,n:""};drawX();setTimeout(()=>{const e=document.getElementById("rsv");if(e)e.focus()},200)}
+function rsEdit(id){const m=rs.mv.find(x=>x.id==id);if(m){rsD={t:"e",id,k:m.k,s:m.s,v:m.a,n:m.n};drawX()}}
+function rsClose(){if(rsD&&rsD.t=="b")rsNext.later.add(pid+rsD.s);rsD=null;drawX()}
+const rsW=v=>{const n=String(v||0).length;return[n<5?36:n<7?28:n<9?20:17,Math.max(1,n)+.4]};
+const rsSg=()=>{const d=rsD,k=d.t=="e"?d.k:d.t;return k=="p"?-1:1};
+/* totale che risulterebbe confermando */
+function rsAft(){const m=rsD.t=="e"&&rs.mv.find(x=>x.id==rsD.id);return Math.round((rsTot()-(m?(m.k=="p"?-m.a:m.a):0)+rsSg()*rsNum(rsD.v))*100)/100}
+function rsSet(v,q){rsD.v=rsNum(v);rsD.err="";if(q)rsUpd();else{hap();drawX()}}
+function rsStep(d){const v=rsNum(rsD.v);rsSet(d>0?(Math.floor(v/25)+1)*25:Math.max(0,(Math.ceil(v/25)-1)*25))}
+function rsUpd(){const e=document.getElementById("rsa");if(e)e.innerHTML=rsNote();document.querySelectorAll(".rs-ch button").forEach(b=>b.classList.toggle("on",+b.dataset.v==rsD.v))}
+function rsNote(){const a=rsAft();return rsD.err?`<span style="color:var(--dn)">${rsD.err}</span>`:a<0?`<span style="color:var(--dn)">Hai da parte solo ${rsE(rsTot())}</span>`:`Da parte in tutto: ${rsE(rsTot())} → <b>${rsE(a)}</b>`+(rsD.t=="b"&&rsD.net&&rsD.v>rsD.net?"<br>È più del netto di questa busta":"")}
+function rsDlg(){const d=rsD,b=d.t=="b",e=d.t=="e",kb=e&&d.k=="b",T=b?"Busta di "+rsLab(d.s).toLowerCase():e?(kb?rsLab(d.s):d.k=="p"?"Prelievo":"Versamento"):d.t=="p"?"Quanto prelevi?":"Quanto aggiungi?";
+  const ch=b?[...new Set([100,rsLast(d.s)])].sort((x,y)=>x-y):[];
+  return`<div class="alrt wd rs-d" onclick="if(event.target==this)rsClose()"><div role="dialog" aria-modal="true" aria-label="${T}"><b>${T}</b>${b?`<p>${d.net?`Netto ${E(d.net)}. `:""}Quanto metti da parte?</p>`:""}
+  <div class="rs-am"><button onclick="rsStep(-1)" aria-label="Meno">−</button><label style="font-size:${rsW(d.v)[0]}px"><input id="rsv" style="width:${rsW(d.v)[1]}ch" maxlength="10" inputmode="decimal" autocomplete="off" aria-label="Importo in euro" value="${d.v?String(d.v).replace(".",","):""}" placeholder="0" oninput="const w=rsW(this.value);this.style.width=w[1]+'ch';this.parentNode.style.fontSize=w[0]+'px';rsSet(rsP(this.value),1)" onfocus="this.select()"><i>€</i></label><button onclick="rsStep(1)" aria-label="Più">+</button></div>
+  ${ch.length?`<div class="rs-ch">${ch.map(v=>`<button data-v="${v}" class="${v==d.v?"on":""}" onclick="rsSet(${v})">${rsF(v)}</button>`).join("")}</div>`:""}
+  ${b||kb?"":`<div style="padding:0 20px"><input class="fi" maxlength="40" value="${esc(d.n||"")}" placeholder="Per cosa (facoltativo)" aria-label="Per cosa" oninput="rsD.n=this.value"></div>`}
+  <p id="rsa" class="rs-n" aria-live="polite">${rsNote()}</p>
+  <div class="ab">${b?`<button style="font-weight:400" onclick="rsNo()">Questo mese no</button>`:e?`<button style="color:var(--dn);font-weight:400" onclick="rsDel()">Elimina</button>`:`<button style="font-weight:400" onclick="rsClose()">Annulla</button>`}<button onclick="rsOk()">${b?"Metti da parte":e?"Salva":d.t=="p"?"Preleva":"Aggiungi"}</button></div></div></div>`}
+function rsEnd(t){rsD=null;rsSave();drawX();lt=tab;draw();if(t)toast(t,"ok");setTimeout(rsNext,700)}
+function rsPut(a){const d=rsD;rs.mv=rs.mv.filter(m=>!(m.k=="b"&&m.s==d.s));rs.mv.push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:"b",a,d:new Date().toISOString(),s:d.s,net:d.net,n:""});if(!rs.asked.includes(d.s))rs.asked.push(d.s);rs.pend=rs.pend.filter(k=>k!=d.s)}
+function rsNo(){rsPut(0);rsEnd("Va bene, questo mese niente")}
+function rsOk(){const d=rsD,v=rsNum(d.v);if(!v&&!(d.t=="e"&&d.k=="b")){d.err="Scrivi un importo";rsUpd();return}if(rsAft()<0){rsUpd();shake(document.querySelector(".rs-am"));return}
+  if(d.t=="b"){rsPut(v);rsEnd(rsE(v)+" messi da parte");return}
+  const n=SAFE(d.n||"").trim().slice(0,40);
+  if(d.t=="e"){const m=rs.mv.find(x=>x.id==d.id);if(m){m.a=v;m.n=n}rsEnd("Movimento aggiornato");return}
+  rs.mv.push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:d.t,a:v,d:new Date().toISOString(),s:"",net:0,n});rsEnd(d.t=="p"?"Prelievo segnato":rsE(v)+" aggiunti")}
+function rsDel(){const m=rs.mv.find(x=>x.id==rsD.id);if(!m)return;if(m.k!="p"&&rsTot()-m.a<0){rsD.err="Prima togli i prelievi: il totale andrebbe sotto zero";rsUpd();return}rs.mv=rs.mv.filter(x=>x!=m);rsEnd("Movimento eliminato")}
+/* unisce i risparmi di un backup senza raddoppiare i movimenti già presenti */
+function rsMerge(o){const b=safeR(o);if(!rsUsed()){rs=b;rs.pend=[]}else{const I=new Set(rs.mv.map(m=>m.id)),S=new Set(rs.mv.filter(m=>m.k=="b").map(m=>m.s));rs.mv=rs.mv.concat(b.mv.filter(m=>!I.has(m.id)&&!(m.k=="b"&&S.has(m.s))));rs.asked=[...new Set(rs.asked.concat(b.asked))];if(!rs.gt){rs.gt=b.gt;rs.goal=rs.goal||b.goal}if(!rs.start)rs.start=b.start}rsSave()}
+function rsCfg(k,v){if(k=="start"){v=rsNum(v);if(rsTot()-rs.start+v<0){toast("Il totale andrebbe sotto zero","er");drawO();return}}else if(k=="gt")v=rsNum(v);else if(k=="amt")v=rsNum(v)||200;else if(k=="pct")v=Math.min(100,Math.max(1,Math.round(+v)||10));else if(k=="goal")v=SAFE(v).trim().slice(0,40);
+  rs[k]=v;if(k=="on"&&!v){rs.pend=[]}hap();rsSave();draw()}
+let rsAll=false,rsZ=false;
+function rsZero(){if(!rsZ){rsZ=true;drawO();return}rsZ=false;const on=rs.on,a=rs.asked;rs=Object.assign(rs0(),{on,asked:a});rsSave();draw();toast("Conto azzerato")}
+function rsGoal(){const t=rsTot();if(!rs.gt)return"";const p=Math.max(0,Math.min(100,Math.floor(t/rs.gt*100))),man=Math.round((rs.gt-t)*100)/100,B=rs.mv.filter(m=>m.k=="b"&&!rsEx(m.s)).sort((a,b)=>rsIx(b.s)-rsIx(a.s)).slice(0,6),me=B.length>1?B.reduce((x,m)=>x+m.a,0)/B.length:0;
+  let q=man<=0?"Obiettivo raggiunto":"Ti mancano "+rsE(man);if(man>0&&me>0){const n=Math.ceil(man/me);if(n<=120){const i=rsIx(B[0].s)+n-1;q=`Di questo passo ci arrivi a ${MESI[i%12]} ${Math.floor(i/12)}`}}
+  return`<div class="row" style="padding:0;border:0"><b>${p}%</b><span class="mu">${rsE(t)} di ${rsE(rs.gt)}</span></div><div class="rs-b" role="progressbar" aria-label="Obiettivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><div class="mu">${q}</div>`}
+function rsSub(){const m=rs.mv.slice().sort((a,b)=>a.d<b.d?1:-1)[0];if(!m)return rs.start?"Importo di partenza":"Non hai ancora messo da parte niente";return m.k=="p"?`Ultimo prelievo: ${rsE(m.a)}`:m.k=="a"?`Ultimo versamento: ${rsE(m.a)}`:m.a?`+${rsE(m.a)} con la busta di ${rsLab(m.s).toLowerCase()}`:`Con la busta di ${rsLab(m.s).toLowerCase()} niente`}
+function rsHome(){const u=rs.mv.length||rs.start;return`<div class="ps"><h1>Risparmi Pers.</h1><div class="card" role="button" tabindex="0" style="cursor:pointer" onclick="toolOpen('rsp')" onkeydown="if(event.key=='Enter')this.click()"><div class="k">Da parte in tutto</div><div class="v">${rsE(rsTot())}</div><div class="mu" style="margin-top:4px">${u?rsSub():"Tocca per iniziare"}</div>${u&&rs.gt?`<div style="margin-top:12px">${rsGoal()}</div>`:""}</div></div>`}
+function rsTool(){const u=rs.mv.length||rs.start,H=(t,b)=>`<div class="ps rs-h"><h1>${t}</h1>${b}</div>`,F=(l,k,v,x)=>`<div class="row"><span>${l}</span><input class="f" ${x||'inputmode="decimal"'} aria-label="${l}" value="${v}" onchange="rsCfg('${k}',${k=="goal"?"this.value":"rsP(this.value)"})"></div>`,N=v=>v?String(v).replace(".",","):"";
+  const s0=slips.filter(s=>s.m&&!s.tipo)[0],da=rs.on&&s0&&!rs.asked.includes(rsKey(s0))?rsKey(s0):"";
+  const M=rs.mv.slice().sort((a,b)=>a.d<b.d?1:-1),V=rsAll?M:M.slice(0,12);
+  const mv=m=>{const net=m.net,t=m.k=="b"?rsLab(m.s):m.k=="p"?"Prelievo":"Versamento",dt=new Date(m.d).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}),q=m.k=="b"?(m.a?(net&&!priv?Math.round(m.a/net*100)+"% del netto":"Con la busta"):"Questo mese no"):dt+(m.n?" · "+esc(m.n):"");
+    return`<button class="rs-m" onclick="rsEdit('${m.id}')"><span><b>${t}</b><small>${q}</small></span><b style="${m.k=="p"?"color:var(--dn)":m.a?"color:var(--ac)":""}">${m.k=="p"?"−":m.a?"+":""}${rsE(m.a)}</b></button>`};
+  return(u?hero("Da parte in tutto",rsTot(),rsSub())+`<div class="rs-2"><button class="btn" onclick="rsOpen('a')">Aggiungi</button><button class="btn s" onclick="rsOpen('p')">Preleva</button></div>`
+    :`<div class="card"><b style="font-size:20px;line-height:1.25;display:block">Metti da parte un po’ a ogni busta</b><div class="mu" style="margin-top:8px">Decidi tu quanto. Paga+ tiene il conto, mese per mese, e ti dice quanto hai accantonato.</div></div>`)
+  +(da?`<div class="bn"><span>${rsLab(da)}: non hai ancora segnato niente.</span><button onclick="rsAsk('${da}')">Segna</button></div>`:"")
+  +(u&&rs.gt?H(esc(rs.goal)||"Obiettivo",`<div class="card">${rsGoal()}</div>`):"")
+  +(M.length?H("Movimenti",`<div class="card" style="padding:4px 18px">${V.map(mv).join("")}</div>${M.length>12?`<button class="link" onclick="rsAll=!rsAll;drawO()">${rsAll?"Mostra meno":"Mostra tutti ("+M.length+")"}</button>`:""}`):"")
+  +H("A ogni busta",`<div class="card" style="padding:4px 18px"><div class="op" role="switch" tabindex="0" aria-checked="${rs.on}" onclick="rsCfg('on',!rs.on)"><span><b>Chiedimi quanto mettere da parte</b><small>Un avviso quando arriva una busta nuova</small></span><span class="sw ${rs.on?"on":""}"></span></div>
+    ${rs.on?`<div class="opc"><b>Importo proposto</b><small>Lo puoi cambiare ogni volta</small><div class="seg"><button class="${rs.mode=="last"?"on":""}" onclick="rsCfg('mode','last')">Come l’ultima busta</button><button class="${rs.mode=="pct"?"on":""}" onclick="rsCfg('mode','pct')">% del netto</button></div></div>${rs.mode=="pct"?F("Percentuale","pct",rs.pct,'inputmode="numeric"'):rs.mv.some(m=>m.k=="b"&&m.a)?"":F("La prima volta","amt",N(rs.amt))}`:""}</div>`)
+  +H(`Obiettivo <span class="mu" style="font-size:14px;font-weight:400">facoltativo</span>`,`<div class="card" style="padding:4px 18px"><div class="row"><span>Per cosa</span><input class="f" style="width:170px" maxlength="40" aria-label="Per cosa" placeholder="Es. Auto nuova" value="${esc(rs.goal)}" onchange="rsCfg('goal',this.value)"></div>${F("Quanto ti serve","gt",N(rs.gt),'inputmode="decimal" placeholder="0 €"')}</div>`)
+  +`<div class="card" style="padding:4px 18px">${F(u?"Importo di partenza":"Hai già qualcosa da parte?","start",N(rs.start),'inputmode="decimal" placeholder="0 €"')}</div>
+  <div class="mu" style="margin:6px 6px 0">È un promemoria: Paga+ non sposta soldi e non si collega alla banca.</div>${u?`<button class="link" style="margin-top:14px;color:var(--dn)" onclick="rsZero()">${rsZ?"Tocca ancora per azzerare tutto":"Azzera il conto"}</button>`:""}`}
 /* ---------- aggiornamenti dall'app ---------- */
-const APPV=31; // versione delle schermate: cambia a ogni uscita
+const APPV=33; // versione delle schermate: cambia a ogni uscita
 const UP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PagaUpdate||null};
 let us=null,uB="",uE="",uP=-1,uS=false;
 const updV=()=>us&&us.v||APPV,updMB=n=>n?" ("+Math.max(1,Math.round(n/1048576))+" MB)":"";
@@ -1769,11 +1864,13 @@ let pMore=0;
 async function pMoreGo(){pMore=0;drawX();if(sx!="portal")await portalOpen();portalNow()}
 function drawX(){const el=document.getElementById("ex");if(!el)return;
   if(!ex&&bkEnc){el.innerHTML=bkPinSheet();return}
+  if(!ex&&rsD&&!lk&&tu==null){el.innerHTML=rsDlg();return}
   if(!ex&&pMore){el.innerHTML=`<div class="alrt" onclick="if(event.target==this){pMore=0;drawX()}"><div><b>Altre ${pMore} buste sul portale</b><p>In un controllo Paga+ ne scarica al massimo 45. Vuoi continuare con le prossime?</p><div class="ab"><button onclick="pMore=0;drawX()">Più tardi</button><button style="color:var(--ac);font-weight:600" onclick="pMoreGo()">Continua il download</button></div></div></div>`;return}
   el.innerHTML=ex?`<div class="alrt" onclick="if(event.target==this){ex=false;drawX()}"><div><b>Uscire da Paga+?</b><p>I tuoi dati restano salvati su questo telefono.</p><div class="ab"><button onclick="ex=false;drawX()">Annulla</button><button onclick="exitGo()">Esci</button></div></div></div>`:""}
 function goBack(){
   if(plusOn){plusClose();return}
   if(ex){ex=false;drawX();return}
+  if(rsD&&!lk){rsClose();return}
   if(pMore){pMore=0;drawX();return}
   if(bkEnc){bkEnc=null;drawX();return}
   if(lk){if(lk.mode=="forgot"){lk.mode="unlock";lk.v="";drawL();return}if(lk.mode!="unlock"){lkCancel();return}ex=true;drawX();return}
