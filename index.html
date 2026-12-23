@@ -169,6 +169,14 @@ nav.nop .pill{opacity:0}
 .pth b{display:block;width:52%;height:9px;border-radius:5px;background:#fff}.pth i{display:block;width:30%;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin-top:6px}
 .ptr{display:flex;align-items:center;gap:7px;background:var(--card);border-radius:12px;padding:7px 9px;margin-top:7px}.ptr svg{width:20px;height:20px}.ptr em{margin-left:auto;width:34px;height:15px;border-radius:9px;background:var(--ac)}
 .pdots{display:flex;margin-left:auto;margin-right:8px}.pdots i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}.pdots i+i{margin-left:-6px}
+.icg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;justify-items:center}.icg button{border:0;background:none;padding:0;width:60px;height:60px;border-radius:16px}.icg svg{display:block;width:60px;height:60px;border-radius:16px}.icg button.on{box-shadow:0 0 0 2.5px var(--card),0 0 0 5px var(--ac)}
+.tth{width:100%;max-width:420px;display:flex;justify-content:space-between;position:relative;z-index:1}.tth .sk{min-height:44px;align-self:auto}
+.tut .tsl{overflow-y:auto;min-height:0;justify-content:safe center;padding:6px 2px}.til{width:100%;display:flex;justify-content:center;flex:none}.til .tic{animation:flo 4s ease-in-out infinite alternate}
+.tdm{width:100%;text-align:left;margin:0;padding:14px 18px;border:1px solid var(--ln)}.tdm .psb{margin:16px 0 4px}
+.tfl{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:.5px solid var(--ln)}.tfl:last-child{border:0}.tfl>i{width:40px;height:40px;border-radius:13px;background:var(--tint);color:var(--ac);display:flex;align-items:center;justify-content:center;flex:none}.tfl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tfl span{flex:1}.tfl b{display:block;font-size:15px;font-weight:600}.tfl small{display:block;font-size:13px;color:var(--mu);margin-top:1px}.tfl em{color:var(--up)}
+.tgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.tgr div{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px 4px 13px;font-size:13px;font-weight:500;text-align:center}.tgr i{display:flex;width:44px;height:44px;border-radius:15px;background:var(--tint);color:var(--ac);align-items:center;justify-content:center;margin:0 auto 9px}.tgr svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tpl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;width:100%}.tpl button{border:0;background:none;color:var(--tx);font:inherit;font-size:12.5px;padding:0;text-align:center}.tpl span{display:block;width:62px;height:62px;border-radius:18px;overflow:hidden;margin:0 auto 8px;box-shadow:0 0 0 1px var(--ln)}.tpl svg{display:block;width:100%;height:100%}.tpl .on span{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ac)}.tpl .on{font-weight:600}
+@media(max-height:700px){.tsl h2{margin-top:20px;font-size:24px}.tsl p{font-size:15px}.tdm{padding:8px 16px}.tut{padding-left:20px;padding-right:20px}}
 .ctb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ctb button{border:0;font:inherit;font-size:13px;font-weight:500;color:var(--tx);background:var(--fill);border-radius:14px;padding:10px 4px 9px;min-height:44px}.ctb button.on{box-shadow:0 0 0 2px var(--ac) inset}.ctb i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 1px var(--ln)}
 .csw{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0;margin:14px 0 2px;justify-items:center}.csw button{width:44px;height:44px;border-radius:50%;border:7px solid var(--card);background-clip:padding-box!important;padding:0}
 .csl{display:block;margin-top:14px;font-size:13px;color:var(--mu)}.csl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:2px 0 0;background:none}
@@ -270,6 +278,7 @@ button.gs{border:0;background:none;font:inherit}
 .pchip i{background:var(--ac);color:var(--onac)}
 .hero{box-shadow:0 16px 34px -20px rgba(var(--acr),.35)}
 .sw.on{background:var(--ac)}
+.updn{padding:12px 14px;border-radius:14px;background:var(--fill);line-height:1.4}.updl{margin:12px 0 0;padding-left:20px;line-height:1.45}.updl li{margin:4px 0}.updl li::marker{color:var(--ac)}
 .lav{box-shadow:0 14px 30px -16px rgba(var(--acr),.45)}
 
 /* ---------- Micro-interazioni Paga+ ---------- */
@@ -332,6 +341,8 @@ let ak="",ck=false;const rc=k=>ak==k?" re":"";
 let slips=[],tab="ov",yr=null,sel=null,msg="";
 let cfg={hd:8,mens:13,theme:"dark",acc:0,bkRem:true};try{Object.assign(cfg,JSON.parse(localStorage.getItem("cfg")||"{}"))}catch(e){}
 if(!cfg.pp){cfg.pp=1;cfg.theme="dark";cfg.acc=0;try{localStorage.setItem("cfg",JSON.stringify(cfg))}catch(e){}}
+/* installata su iPhone con l'icona di un abbinamento: parte gia' con quei colori */
+try{if(!cfg.pal){const c=new URLSearchParams(location.search).get("c");if(/^[a-z]{3,9}$/.test(c||""))cfg.pal=c}}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem("cfg",JSON.stringify(cfg))}catch(e){}};
 let profs=[{id:"p0",name:"Principale"}],pid="p0";
 try{const p=JSON.parse(localStorage.getItem("profs")||"null");if(Array.isArray(p)&&p.length&&p.every(x=>x&&x.id&&x.name)){profs=p;if(!profs.some(x=>x.id=="p0"))profs.unshift({id:"p0",name:"Principale"})}const c=localStorage.getItem("pid");if(c&&profs.some(x=>x.id==c))pid=c}catch(e){}
@@ -758,7 +769,7 @@ const SF={check:sCheck,prev:sPrev,hero:sHero,anni:sAnni,disp:sDisp,media:sMedia,
 function overview(){
   if(!slips.length)return`<div class="card emp"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12.5 17v-6M9.8 13.4l2.7-2.7 2.7 2.7"/></svg></i><b>Aggiungi la tua prima busta</b><p>Paga+ legge il PDF e ti spiega netto, trattenute, ferie e TFR. ${DOVE}</p><button class="btn" onclick="navTo('up')">Carica un PDF</button>${PS()?`<button class="btn s" onclick="portalOpen()">Scaricale dal portale aziendale</button>`:""}<button class="link" onclick="bkOpen()">Ho un backup da ripristinare</button></div>`;
   const on=pan.filter(p=>p.on);
-  return bkBanner()+(on.length?on.map(p=>SF[p.id]()).join(""):`<div class="card mu">Tutti i riquadri sono nascosti. Apri il menu e scegli Riquadri della Home.</div>`);
+  return (updBanner()||bkBanner())+(on.length?on.map(p=>SF[p.id]()).join(""):`<div class="card mu">Tutti i riquadri sono nascosti. Apri il menu e scegli Riquadri della Home.</div>`);
 }
 function editSheet(){
   const nm=p=>SECS.find(x=>x[0]==p.id)[1],ch=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
@@ -904,7 +915,7 @@ function drawO(){
   const el=document.getElementById("o");if(!el)return;let h="",st=0;
   try{const q=el.querySelector(".sl");if(q&&lastSx==sx)st=q.scrollTop}catch(e){}
   if(mo){const n=slips.length,ys=new Set(slips.map(x=>x.y)).size,p=curProf();
-    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div class="pbrand"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:26px;font-weight:700;letter-spacing:-.03em">Paga+</div></div>
+    h+=`<div class="scrim" onclick="closeUI()"></div><aside class="drawer"><div class="pbrand"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="${ICB[icoKey()]}"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:26px;font-weight:700;letter-spacing:-.03em">Paga+</div></div>
     <button class="pchip" onclick="sxOpen('prof')" aria-label="Cambia profilo"><i>${esc(p.name.slice(0,1).toUpperCase())}</i>${esc(p.name)}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--mu)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mu" style="margin:-4px 4px 12px">${n?`${n} ${n==1?"busta":"buste"} · ${ys} ${ys>1?"anni":"anno"}`:"Nessuna busta salvata"}</div>`
     +`<div class="mgr">`+MI("sxOpen('tools')","Strumenti","Ferie, straordinari, simulatore, TFR",'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>')+MI("fq='';fo=null;sxOpen('find')","Cerca voce","Trova una voce in tutte le buste",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')
@@ -921,7 +932,7 @@ let tool=null;function toolOpen(k){tool=k;sx="tool";mo=false;drawO()}
 function toolsSheet(){const it=k=>`<div class="item" onclick="${k=="sim"?"simOpen()":`toolOpen('${k}')`}"><span>${k=="sim"?"Simulatore netto":SECS.find(x=>x[0]==k)[1]}${TDS[k]?`<br><span class="mu">${TDS[k]}</span>`:""}</span>${CHEV}</div>`,cd=a=>`<div class="card" style="padding:4px 18px">${a.map(it).join("")}</div>`;
   return`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Strumenti</b><span style="min-width:78px"></span></div><div class="sl"><div class="ps"><h1>I più utili</h1>${cd(TOOLS.slice(0,TOPN))}</div><div class="ps"><h1>Storico e confronti</h1>${cd(TOOLS.slice(TOPN))}</div><div class="mu" style="margin:10px 6px 0">Puoi anche mettere uno strumento fisso in Home da Menu → Riquadri della Home.</div></div></div>`}
 function toolSheet(){let b="";try{b=slips.length&&SF[tool]?SF[tool]():""}catch(e){b=""}return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('tools')">Indietro</button><b>${(SECS.find(x=>x[0]==tool)||[0,""])[1]}</b><button onclick="closeUI()">Fine</button></div><div class="sl tsh">${b||'<div class="card mu">Carica almeno una busta.</div>'}</div></div>`}
-const SX={tools:toolsSheet,tool:toolSheet,col:colSheet,portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
+const SX={tools:toolsSheet,tool:toolSheet,col:colSheet,upd:()=>updSheet(),portal:()=>portalSheet(),plog:()=>plogSheet(),cfg:cfgSheet,prof:profSheet,edit:ebSheet,sim:simSheet,find:findSheet,exp:expSheet,pdf:pdfSheet};
 function menu(){mo=true;drawO()}
 function closeUI(){if(sx=="portal"||sx=="plog"){portalStop();plogStop()}mo=false;dm=false;em=false;bm=false;ss=false;sx=null;gl=null;pdl=null;drawO()}
 function delOpen(){mo=false;dm=true;dsel=new Set();dc=false;drawO()}
@@ -1056,7 +1067,7 @@ const locked=()=>Date.now()<fail.until;
 function drawL(){
   const el=document.getElementById("lk");if(!el)return;
   clearTimeout(lkT);
-  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}autoBk();reread()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
+  if(!lk){el.innerHTML="";if(shQ.length)setTimeout(shFlush,300);if(!drawL.done){drawL.done=1;setTimeout(()=>{try{widgetUpd()}catch(e){}icoSync();autoBk();reread()},2500)}try{document.body.style.overflow=mo||dm||em||bm||ss||sx?"hidden":""}catch(e){}return}
   try{document.body.style.overflow="hidden"}catch(e){}
   if(lk.mode=="forgot"){
     el.innerHTML=`<div class="lock"><div class="lt"></div><div class="lav"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -1228,11 +1239,24 @@ function applyTheme(){
     const C=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;if(C&&C.setStyle){const q=C.setStyle({style:dk?"DARK":"LIGHT"});if(q&&q.catch)q.catch(()=>{})}
   }catch(e){}}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(cfg.theme=="auto")applyTheme()})}catch(e){}
+/* ---------- icona dell'app: segue l'abbinamento o una scelta a mano ---------- */
+const ICB={lime:"#0E0E0E",oceano:"#0A2233",ametista:"#1C1432",smeraldo:"#0A2A20",tramonto:"#2C150E",fucsia:"#2A0F1F",oro:"#262010",ghiaccio:"#1C212B"};
+/* con i colori personali uso l'icona di tinta piu' vicina */
+function icoNear(c){const[h,S]=toHsl(c);if(S<18)return"ghiaccio";return PALS.filter(P=>P[0]!="ghiaccio").map(P=>{const d=Math.abs(toHsl(P[2])[0]-h);return[Math.min(d,360-d),P[0]]}).sort((a,b)=>a[0]-b[0])[0][1]}
+const icoKey=()=>ICB[cfg.ico]?cfg.ico:cfg.pal=="cust"&&cfg.cust?icoNear(cfg.cust.a):ICB[cfg.pal]?cfg.pal:"lime";
+function icoSync(){const k=icoKey(),x=k=="lime"?"":"-"+k;
+  try{const P=PS();if(P&&P.setIcon){const q=P.setIcon({key:k});if(q&&q.catch)q.catch(()=>{})}}catch(e){}
+  [["apple-touch-icon",`icon-180${x}.png`],["icon",`icon-192${x}.png`],["manifest",`manifest${x}.webmanifest`]].forEach(([r,h])=>{const l=document.querySelector(`link[rel="${r}"]`);if(l&&l.getAttribute("href")!=h)l.setAttribute("href",h)})}
+function setIco(k){cfg.ico=k;saveCfg();hap();icoSync();drawO()}
+const icoSvg=k=>`<svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" fill="${ICB[k]}"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="${PALS.find(P=>P[0]==k)[2]}" stroke="${ICB[k]}" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="#0E0E0E" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+function icoCard(){const au=!ICB[cfg.ico],k=icoKey(),nat=!!PS(),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=navigator.standalone||(()=>{try{return matchMedia("(display-mode: standalone)").matches}catch(e){return false}})();
+  return`<div class="ps"><h1>Icona dell'app</h1><div class="card"><div class="op" style="padding-top:2px" onclick="setIco(${au?`'${k}'`:"''"})"><span><b>Segue i colori</b><small>Cambia insieme all'abbinamento</small></span><span class="sw ${au?"on":""}"></span></div><div class="icg">${PALS.map(P=>`<button class="${k==P[0]?"on":""}" onclick="setIco('${P[0]}')" aria-label="Icona ${P[1]}" aria-pressed="${k==P[0]}">${icoSvg(P[0])}</button>`).join("")}</div>
+  <div class="mu" style="margin-top:12px">${nat?"L'icona cambia quando esci da Paga+. Su alcuni telefoni può spostarsi: se non la vedi più sulla Home, la ritrovi nell'elenco delle app.":ios?(app?"L'iPhone non permette di cambiare l'icona di un'app già aggiunta. Per averne un'altra: fai un backup, apri Paga+ in Safari, scegli i colori e aggiungila di nuovo alla schermata Home.":"Scegli i colori prima di toccare Condividi → Aggiungi alla schermata Home: dopo, l'iPhone non permette più di cambiare l'icona."):"Vale quando aggiungi Paga+ alla schermata Home. Se l'hai già aggiunta, il browser può impiegare qualche giorno."}</div></div></div>`}
 /* ---------- schermata Colori ---------- */
 let cT="a";
 const cvS=(P,dk)=>{const v=theme(P,dk);return Object.keys(v).map(k=>k+":"+v[k]).join(";")};
 function setPal(k){cfg.pal=k;saveCfg();applyTheme();hap();drawO();palDone()}
-function palDone(){clearTimeout(palDone.t);palDone.t=setTimeout(()=>{try{widgetUpd()}catch(e){}},500)}
+function palDone(){clearTimeout(palDone.t);palDone.t=setTimeout(()=>{try{widgetUpd()}catch(e){}icoSync()},500)}
 function custGo(){if(cfg.pal!="cust"){if(!cfg.cust){const P=curPal();cfg.cust={a:P[2],b:P[3],d:P[4],l:P[5]}}cfg.pal="cust"}saveCfg();applyTheme()}
 const cK=()=>cT=="s"?(isDk()?"d":"l"):cT;
 function setCol(hex,full){if(!isHex(hex))return;custGo();let c=hex.toUpperCase();if(cT=="s"){const[h,S,L]=toHsl(c),dk=isDk();c=hsl(h,Math.min(S,dk?70:80),dk?Math.min(L,14):Math.max(L,90));cfg.cust[dk?"l":"d"]=hsl(h,S?(dk?45:50):0,dk?96:5)}
@@ -1249,6 +1273,7 @@ function colSheet(){const dk=isDk(),P=curPal(),raw=cT=="a"?P[2]:cT=="b"?P[3]:P[d
   return`<div class="sheet"><div class="sh2"><button onclick="sxOpen('cfg')">Indietro</button><b>Colori</b><button onclick="closeUI();lt=null;draw()">Fine</button></div><div class="sl">
   <div class="ps"><h1>Tema</h1><div class="card">${seg}</div></div>
   <div class="ps"><h1>Abbinamenti</h1><div class="ptg">${PALS.map(X=>mini(X,X[0])).join("")}</div></div>
+  ${icoCard()}
   <div class="ps"><h1>I tuoi colori</h1><div class="card cbx"><div class="ctb">${[["a","Principale",P[2]],["b","Secondario",P[3]],["s","Sfondo",P[dk?4:5]]].map(o=>`<button data-ct="${o[0]}" class="${cT==o[0]?"on":""}" onclick="cT='${o[0]}';drawO()"><i style="background:${o[2]}"></i>${o[1]}</button>`).join("")}</div>
   ${cT!="s"?`<div class="csw">${sw.map(c=>`<button style="background:${c}" onclick="setCol('${c}',1)" aria-label="Colore ${c}"></button>`).join("")}</div>`:""}
   <label class="csl"><span>Tinta</span><input type="range" id="cs0" min="0" max="359" value="${h}" oninput="colSl()"></label>
@@ -1257,7 +1282,7 @@ function colSheet(){const dk=isDk(),P=curPal(),raw=cT=="a"?P[2]:cT=="b"?P[3]:P[d
   <div class="row"><span>Codice colore</span><input class="f" id="chex" value="${raw}" maxlength="7" autocapitalize="characters" autocomplete="off" aria-label="Codice colore" onchange="const v=this.value.trim();setCol(v[0]=='#'?v:'#'+v,1);if(!isHex(v[0]=='#'?v:'#'+v)){toast('Codice non valido','er');drawO()}"></div>
   <div class="mu" id="cnote" style="min-height:18px;margin-top:6px"></div>
   <button class="btn s" style="width:100%;margin-top:8px" onclick="colAuto()">Abbina gli altri colori al principale</button></div></div>
-  <div class="mu" style="margin:4px 6px 0">I testi si adattano da soli per restare leggibili. Rosso, arancione e verde degli avvisi non cambiano. L'icona dell'app sul telefono resta lime.</div></div></div>`}
+  <div class="mu" style="margin:4px 6px 0">I testi si adattano da soli per restare leggibili. Rosso, arancione e verde degli avvisi non cambiano.</div></div></div>`}
 function setCfg(k,v){cfg[k]=v;saveCfg();if(k=="theme"||k=="pal")applyTheme();hap();lt=null;draw()}
 function cfgSheet(){
   const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button class="${cfg[k]==o[0]?"on":""}" onclick="setCfg('${k}',${typeof o[0]=="string"?"'"+o[0]+"'":o[0]})">${o[1]}</button>`).join("")}</div>`;
@@ -1269,7 +1294,8 @@ function cfgSheet(){
   <div class="op" onclick="sxOpen('col')"><span><b>Tema e colori</b><small>${curPal()[1]} · ${{auto:"automatico",light:"chiaro",dark:"scuro"}[cfg.theme]||"scuro"}</small></span><span class="pdots"><i style="background:var(--s1)"></i><i style="background:var(--b2)"></i></span>${CHEV}</div></div></div>
   <div class="ps"><h1>Altro</h1><div class="card" style="padding:4px 18px">
   <div class="op" onclick="setCfg('bkRem',!cfg.bkRem)"><span><b>Promemoria backup</b><small>Ti avvisa in Home se non fai un backup da 30 giorni</small></span><span class="sw ${cfg.bkRem?"on":""}"></span></div>
-  <div class="op" onclick="closeUI();tutOpen()"><span><b>Rivedi il tutorial</b><small>Il giro delle funzioni dell'app</small></span>${CHEV}</div></div></div>
+  <div class="op" onclick="closeUI();tutOpen()"><span><b>Rivedi il tutorial</b><small>Il giro delle funzioni dell'app</small></span>${CHEV}</div>
+  <div class="op" onclick="updOpen()"><span><b>Aggiornamenti</b><small>${us&&(us.ready||us.apk)?"C'è una versione nuova":"Versione "+updV()}</small></span>${CHEV}</div></div></div>
   </div></div>`}
 /* ---------- profili ---------- */
 const curProf=()=>profs.find(p=>p.id==pid)||profs[0];
@@ -1536,6 +1562,37 @@ function expSheet(){
   <div class="op" onclick="expPdf()"><span><b>Riepilogo in PDF</b><small>Una tabella da stampare o inviare, per mutuo, ISEE o commercialista</small></span>${CHEV}</div>
   <div class="op" onclick="expCsv()"><span><b>Tabella per Excel</b><small>File CSV che si apre con Excel, Fogli Google o Numbers</small></span>${CHEV}</div></div></div>
   <div class="mu" style="margin:14px 8px">I file contengono gli importi in chiaro, anche se in app li hai nascosti: condividili solo con chi deve vederli.</div></div></div>`}
+/* ---------- aggiornamenti dall'app ---------- */
+const APPV=31; // versione delle schermate: cambia a ogni uscita
+const UP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PagaUpdate||null};
+let us=null,uB="",uE="",uP=-1,uS=false;
+const updV=()=>us&&us.v||APPV,updMB=n=>n?" ("+Math.max(1,Math.round(n/1048576))+" MB)":"";
+function updDraw(){if(sx=="upd")drawO();else if(tab=="ov"&&!sx&&!lk){lt=null;draw()}}
+async function updBoot(){const P=UP();if(!P)return;
+  try{us=await P.ok()}catch(e){return}
+  if(!us||!us.available){us=null;return}
+  try{const o=+localStorage.getItem("updV")||0;localStorage.setItem("updV",us.v);if(us.undone)setTimeout(()=>toast("L'aggiornamento non partiva: sono tornata alla versione di prima","er"),1200);else if(o&&us.v>o)setTimeout(()=>toast("Paga+ aggiornata alla versione "+us.v,"ok"),1200)}catch(e){}
+  if(P.addListener)try{P.addListener("progress",e=>{uP=e.p;const b=document.getElementById("updp");if(b)b.textContent="Scarico… "+uP+"%"})}catch(e){}
+  if(us.ready||us.apk)updDraw();
+  updAuto()}
+async function updAuto(){const P=UP();if(!P||!us||uB||cfg.upd===false)return;const a=us.ready+"|"+us.apk;try{us=await P.check({force:false})}catch(e){return}if(us.ready+"|"+us.apk!=a){uS=false;updDraw()}}
+async function updCheck(){const P=UP();if(!P||uB)return;uB="check";uE="";drawO();try{us=await P.check({force:true})}catch(e){uE=e&&e.message||"Non riesco a controllare: verifica la connessione"}uB="";uS=false;if(sx=="upd")drawO()}
+async function updApply(){const P=UP();if(!P||uB)return;uB="apply";updDraw();try{await svQ;await P.apply()}catch(e){uB="";toast(e&&e.message||"Aggiornamento non riuscito","er");updDraw()}}
+async function updInstall(){const P=UP();if(!P||uB)return;uB="apk";uE="";uP=-1;if(sx!="upd")updOpen();else drawO();
+  try{const q=await P.install();uB="";if(q&&q.need){uE="need"}}catch(e){uB="";uE=e&&e.message||"Download non riuscito"}if(sx=="upd")drawO()}
+function updOpen(){mo=false;sxOpen("upd")}
+function updBanner(){if(!us||uS||!(us.ready||us.apk))return"";
+  return us.ready?`<div class="bn"><span>Aggiornamento pronto: basta riavviare Paga+.</span><button onclick="updApply()">${uB=="apply"?"Riavvio…":"Riavvia"}</button><button class="x" onclick="uS=true;draw()">Più tardi</button></div>`
+    :`<div class="bn"><span>È uscita la versione ${us.apk} di Paga+.</span><button onclick="updInstall()">Aggiorna</button><button class="x" onclick="uS=true;draw()">Più tardi</button></div>`}
+function updSheet(){const P=UP(),n=us&&(us.ready||us.apk),nt=(us&&us.notes||[]).filter(x=>typeof x=="string"),top=`<div class="sheet"><div class="sh2"><button onclick="closeUI()">Chiudi</button><b>Aggiornamenti</b><span style="min-width:78px"></span></div><div class="sl">`;
+  if(!P||!us)return top+`<div class="card"><b>Paga+ ${updV()}</b><div class="mu" style="margin-top:6px">${P?"Gli aggiornamenti arrivano dal negozio da cui hai installato l'app.":"La versione web si aggiorna da sola quando la apri con la connessione attiva."}</div></div></div></div>`;
+  const L=us.last?new Date(us.last):null;
+  return top+`<div class="card"><b style="font-size:20px">${n?"Paga+ "+n:"Paga+ "+us.v}</b><div class="mu" style="margin-top:6px">${us.ready?"È già scaricata. Paga+ si riavvia e non devi installare niente.":us.apk?"Si scarica qui"+updMB(us.size)+" e poi Android ti chiede di confermare l'installazione. Buste e impostazioni restano.":"Hai la versione più recente"+(L?", controllata il "+L.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+L.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):" che conosco")+"."}</div>
+  ${n&&nt.length?`<ul class="updl">${nt.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  ${uE=="need"?`<div class="updn" style="margin-top:12px">Attiva "Consenti da questa origine" per Paga+, poi torna qui e tocca Installa.</div>`:uE?`<div class="updn" role="alert" style="margin-top:12px">${esc(uE)}</div>`:""}
+  ${us.ready?`<button class="btn" style="margin-top:14px" onclick="updApply()">${uB=="apply"?"Riavvio…":"Riavvia e aggiorna"}</button>`:us.apk?`<button class="btn" style="margin-top:14px" id="updp" onclick="updInstall()">${uB=="apk"?(uP>=0?"Scarico… "+uP+"%":"Scarico…"):uE=="need"?"Installa":"Scarica e installa"}</button>`:`<button class="btn s" style="margin-top:14px;width:100%" onclick="updCheck()">${uB=="check"?"Controllo…":"Controlla adesso"}</button>`}</div>
+  <div class="card" style="padding:4px 18px"><div class="op" onclick="setCfg('upd',cfg.upd===false);drawO();updAuto()"><span><b>Cerca da sola</b><small>Una volta al giorno, quando apri Paga+</small></span><span class="sw ${cfg.upd!==false?"on":""}"></span></div></div>
+  <div class="mu" style="margin:4px 6px 0">Paga+ legge solo l'elenco delle versioni e non invia le tue buste. Usa un aggiornamento solo se ha la stessa firma dell'app.</div></div></div>`}
 /* ---------- promemoria backup ---------- */
 let bkSnz=false;
 function bkBanner(){
@@ -1543,24 +1600,34 @@ function bkBanner(){
   const d=lb?Math.floor((Date.now()-new Date(lb).getTime())/864e5):null;if(d!=null&&d<30)return"";
   return`<div class="bn"><span>${d==null?"Non hai ancora fatto un backup delle tue buste.":`Non fai un backup da ${d} giorni.`}</span><button onclick="bkOpen()">Backup</button><button class="x" onclick="bkSnz=true;draw()" aria-label="Più tardi">Più tardi</button></div>`}
 /* ---------- tutorial della prima apertura ---------- */
+/* ogni pagina: titolo, testo, illustrazione. Le illustrazioni usano gli stessi componenti dell'app, con dati di esempio */
+const tI=x=>`<svg viewBox="0 0 24 24">${x}</svg>`;
 const TUT=[
-["Benvenuto in Paga+","Le tue buste paga, finalmente chiare. Ecco un giro veloce di quello che puoi fare.",'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',[]],
-["Carica le buste","Tocca ＋ Carica in alto a destra e scegli uno o più PDF.",'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',["Su Android le scarica anche da solo dal portale aziendale, o le ricevi con Condividi","L'app riconosce da sola il formato della busta","Legge lordo, netto, voci, ferie, permessi e TFR","Il PDF originale resta archiviato e lo riapri quando vuoi"]],
-["Home: tutto a colpo d'occhio","Il netto, cosa è cambiato, ferie e permessi che ti restano.",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',["Paga+ rifà i conti della busta e ti avvisa se non tornano","L'icona dell'occhio nasconde tutti gli importi","Dal menu scegli quali riquadri vedere e in che ordine"]],
-["Dettaglio e controllo","Ogni busta voce per voce, con un controllo automatico rispetto al mese prima.",'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/>',["In parole semplici: quanto prendi e dove va il resto","Tocca la lente accanto a una voce per la spiegazione","Scorri a destra e sinistra per cambiare mese"]],
-["Annuale e strumenti","I totali anno per anno, più gli strumenti nel menu in alto a sinistra.",'<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',["Ferie, straordinari, tredicesima, TFR e simulatore del netto","Ricerca di una voce in tutte le buste","Esportazione in PDF o in tabella per Excel"]],
-["Privati e al sicuro","Paga+ non ha un server: nessun altro riceve le tue buste. "+DOVE,'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',["Con il PIN i dati vengono cifrati","Sblocco con impronta o volto","Fai un backup ogni tanto: l'app te lo ricorda"]]];
+ ()=>["Benvenuto in Paga+","Carichi la busta paga e capisci subito quanto prendi, dove va il resto e se i conti tornano.",`<div class="tic lg"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="${ICB[icoKey()]}"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg></div>`],
+ ()=>PS()?["Le buste arrivano da sole","Se la tua azienda usa il portale Zucchetti Infinity, Paga+ scarica le buste nuove e ti avvisa. Oppure tocca ＋ Carica e scegli i PDF.",
+   `<div class="card tdm"><div class="psh"><i class="psi g">${tI(CKI.g)}</i><div><b>1 busta nuova scaricata</b><small>Controllato oggi alle 9:20</small></div></div><div class="psb">${PST.map(t=>`<span class="ok"><em><u style="width:100%"></u></em>${t}</span>`).join("")}</div></div>`]
+  :["Carica le tue buste","Tocca ＋ Carica e scegli uno o più PDF, anche di anni passati. Paga+ riconosce il formato e legge tutto da sola.",
+   `<div class="card tdm">${["Novembre","Ottobre","Settembre"].map(m=>`<div class="tfl"><i>${tI('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>')}</i><span><b>${m}</b><small>PDF letto</small></span><em>${tI(CKI.g)}</em></div>`).join("")}</div>`],
+ ()=>["Sai perché cambia","In Home trovi cosa è cambiato dal mese prima, dal più importante. Paga+ rifà anche i calcoli della busta e ti avvisa se una riga non torna.",
+   `<div class="card tdm">${[["g","I conti tornano","15 calcoli rifatti"],["i","Premio produttività: +550,00 €","Il mese prima non c'era"],["w","Saldo ferie da controllare","Mancano 8 ore rispetto al mese prima"]].map(c=>`<div class="chk ${c[0]}"><i>${tI(CKI[c[0]])}</i><span><b>${c[1]}</b><small>${c[2]}</small></span></div>`).join("")}</div>`],
+ ()=>["Gli strumenti giusti","Li trovi nel menu in alto a sinistra. Quelli che usi di più puoi metterli in Home.",
+   `<div class="tgr">${[["Ferie",'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'],["Straordinari",'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],["Tredicesima",'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>'],["TFR",'<path d="M4 9.5 12 5l8 4.5M5 20h14M7 10v7M12 10v7M17 10v7"/>'],["Netto da lordo",'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'],["Andamento",'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>']].map(t=>`<div><i>${tI(t[1])}</i>${t[0]}</div>`).join("")}</div>`],
+ ()=>["Scegli i tuoi colori",PS()?"Tocca un abbinamento: cambiano l'app, il widget e l'icona sul telefono.":"Tocca un abbinamento e l'app cambia subito. Fallo prima di aggiungerla alla schermata Home: l'icona prende gli stessi colori.",
+   `<div class="tpl">${PALS.map(P=>`<button class="${cfg.pal==P[0]?"on":""}" onclick="tutPal('${P[0]}')" aria-pressed="${cfg.pal==P[0]}"><span>${icoSvg(P[0])}</span>${P[1]}</button>`).join("")}</div>`],
+ ()=>["Le buste restano tue","Paga+ non ha un server: nessun altro le riceve. "+DOVE,
+   `<div class="card tdm">${[["Proteggile con un PIN","Dati e backup vengono cifrati",'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'],["Nascondi gli importi","Tocca l'occhio accanto al netto",'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],["Tieni una copia",PS()?"Backup automatico ogni mese in Download":"Fai un backup dal menu: l'app te lo ricorda",'<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5"/><path d="M12 11v8M9 16l3 3 3-3"/>']].map(r=>`<div class="tfl"><i>${tI(r[2])}</i><span><b>${r[0]}</b><small>${r[1]}</small></span></div>`).join("")}</div>`]];
 let tu=null,tud="r";
-function drawT(){const el=document.getElementById("tu");if(!el)return;
+function drawT(still){const el=document.getElementById("tu");if(!el)return;
   if(tu==null){el.innerHTML="";return}
-  const s=TUT[tu],lastS=tu==TUT.length-1;
-  el.innerHTML=`<div class="tut"><button class="sk" onclick="tutEnd()">${lastS?"":"Salta"}</button>
-  <div class="tsl ${tud}">${tu==0?`<div class="tic lg"><svg class="plogo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#0E0E0E"/><rect x="14" y="22" width="48" height="34" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M15 25 L38 42 L61 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="52" r="13" fill="var(--brand)" stroke="#0E0E0E" stroke-width="3"/><path d="M42.6 46.6a7 7 0 1 0 0 10.8M31 50.2h9M31 53.8h9" fill="none" stroke="var(--onbr)" stroke-width="2.4" stroke-linecap="round"/></svg></div>`:`<div class="tic"><svg viewBox="0 0 24 24">${s[2]}</svg></div>`}<h2>${s[0]}</h2><p>${s[1]}</p>${s[3].length?`<div class="tul">${s[3].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div>`:""}</div>
-  <div class="tdots">${TUT.map((_,i)=>`<i class="${i==tu?"on":""}"></i>`).join("")}</div>
-  <button class="btn" onclick="tutGo(1)">${lastS?(slips.length?"Inizia":"Carica la prima busta"):"Avanti"}</button></div>`}
+  const s=TUT[tu](),lastS=tu==TUT.length-1,two=lastS&&!slips.length&&PS();
+  el.innerHTML=`<div class="tut" role="dialog" aria-label="Guida iniziale, pagina ${tu+1} di ${TUT.length}"><div class="tth"><button class="sk" onclick="tutGo(-1)" ${tu?"":'style="visibility:hidden"'}>Indietro</button><button class="sk" onclick="tutEnd()" ${lastS?'style="visibility:hidden"':""}>Salta</button></div>
+  <div class="tsl ${still?"":tud}"><div class="til">${s[2]}</div><h2>${s[0]}</h2><p>${s[1]}</p></div>
+  <div class="tdots" aria-hidden="true">${TUT.map((_,i)=>`<i class="${i==tu?"on":""}"></i>`).join("")}</div>
+  <button class="btn" onclick="${two?"tutEnd('portal')":"tutGo(1)"}">${two?"Collega il portale aziendale":lastS?(slips.length?"Inizia":"Carica la prima busta"):"Avanti"}</button>${two?`<button class="btn s" style="margin-top:10px" onclick="tutEnd(true)">Carica un PDF</button>`:""}</div>`}
+function tutPal(k){cfg.pal=k;saveCfg();applyTheme();hap();palDone();drawT(1)}
 function tutOpen(){tu=0;tud="r";drawT()}
 function tutGo(d){if(tu==null)return;const n=tu+d;if(n<0)return;if(n>=TUT.length){tutEnd(true);return}tud=d>0?"r":"l";tu=n;hap();drawT()}
-function tutEnd(done){tu=null;try{localStorage.setItem("tut","1")}catch(e){}drawT();if(done&&!slips.length&&!lk){tab="up";draw()}}
+function tutEnd(done){tu=null;try{localStorage.setItem("tut","1")}catch(e){}drawT();if(done=="portal"&&PS()&&!lk){portalOpen();return}if(done&&!slips.length&&!lk){tab="up";draw()}else if(sx||mo)drawO()}
 
 function tip(e){e.stopPropagation();const el=e.currentTarget,w=el.closest(".cw"),d=w.querySelector(".tip"),b=el.getBoundingClientRect(),r=w.getBoundingClientRect();
   document.querySelectorAll(".tip").forEach(x=>x.style.display="none");d.textContent=el.dataset.t;d.style.display="block";
@@ -1693,7 +1760,7 @@ async function portalNow(show,full){const P=PS();if(!P||!pc||!pf||pc.running)ret
   pPoll=setTimeout(step,900)}
 async function portalNotif(){try{await PS().requestNotifications()}catch(e){}setTimeout(async()=>{try{pc=await PS().getConfig()}catch(e){}if(sx=="portal")drawO()},2500)}
 async function portalForget(){try{await PS().forget()}catch(e){}pEd=false;pf=null;await portalLoad();drawO();toast("Portale scollegato: le buste restano")}
-if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(portalImport,600)});
+if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden){setTimeout(portalImport,600);setTimeout(updAuto,2500)}});
 setTimeout(portalImport,1500);
 /* ---------- Tasto indietro ---------- */
 let ex=false,guard=false;
@@ -1782,6 +1849,7 @@ draw();
 try{if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js")}catch(e){}
 if(sec)startLock("unlock");else drawL();
 try{if(!localStorage.getItem("tut"))tutOpen()}catch(e){}
+updBoot(); // per ultimo: conferma ad Android che le schermate sono partite
 </script>
 </body>
 </html>

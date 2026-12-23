@@ -1,6 +1,6 @@
 // Cedolino: funzionamento senza connessione. Cambia V per forzare l'aggiornamento della cache.
-const V = "cedolino-v20";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "lib/pdf6.min.js", "lib/pdf6.worker.min.js"];
+const V = "cedolino-v21";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-180-oceano.png", "manifest-oceano.webmanifest", "icon-180-ametista.png", "manifest-ametista.webmanifest", "icon-180-smeraldo.png", "manifest-smeraldo.webmanifest", "icon-180-tramonto.png", "manifest-tramonto.webmanifest", "icon-180-fucsia.png", "manifest-fucsia.webmanifest", "icon-180-oro.png", "manifest-oro.webmanifest", "icon-180-ghiaccio.png", "manifest-ghiaccio.webmanifest", "lib/pdf6.min.js", "lib/pdf6.worker.min.js"];
 const CDN = [];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE).then(() => Promise.all(CDN.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
